@@ -136,6 +136,19 @@ print(pesaTotal(caja))  // 8
 print(caja.pesoTotal()) // 8
 ```
 
+Los parámetros pueden traer defecto: `class Caja<T = str>` se usa como `Caja`
+a secas y `T` vale `str`.
+
+```ts
+class Caja<T = str> {
+    etiqueta: T
+    constructor(etiqueta: T) { this.etiqueta = etiqueta }
+}
+
+const c: Caja = new Caja("tornillos")
+print(c.etiqueta)  // tornillos
+```
+
 ## Preguntar el tipo: `::type`
 
 `valor::type` devuelve el nombre del tipo en runtime como `str`. Útil para

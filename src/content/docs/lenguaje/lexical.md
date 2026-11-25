@@ -60,7 +60,8 @@ print((12 & 10) == 8)  // true
 print(1 << 4 == 16)  // true
 ```
 
-Soporta notación decimal. Las operaciones son: `+`, `-`, `*`, `/`, `%`, `**` (potencia), `&`, `|`, `^`, `~`, `<<`, `>>`.
+Soporta notación decimal. `0xFF` (hex), `0b101` (binario) y `0o17` (octal)
+valen 255, 5 y 15; `_` separa dígitos (`1_000_000`). Las operaciones son: `+`, `-`, `*`, `/`, `%`, `**` (potencia), `&`, `|`, `^`, `~`, `<<`, `>>`.
 
 ### 4.2 Literales flotantes (`float`)
 

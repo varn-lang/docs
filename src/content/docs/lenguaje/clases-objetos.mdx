@@ -6,7 +6,18 @@ description: "Clases, herencia, interfaces, extensiones y clases abstractas en V
 ## Clases
 
 Una clase agrupa estado (campos) y comportamiento (métodos). Se instancia con
-`new` y se construye con `constructor`:
+`new` y se construye con `constructor`. Sin constructor escrito, los campos
+con valor por defecto bastan:
+
+```ts
+class Almacen {
+    pasillos: int[] = []
+    nombre: str = "central"
+}
+
+const a = new Almacen()
+print(a.nombre)  // central
+```
 
 ```ts
 class Mascota {
