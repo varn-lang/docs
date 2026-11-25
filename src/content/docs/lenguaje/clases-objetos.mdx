@@ -21,7 +21,32 @@ print(firulais.presentarse())  // Soy Firulais
 ```
 
 Los campos pueden llevar valor por defecto y `private` los oculta fuera de la
-clase. Los métodos `get`/`set` definen propiedades calculadas.
+clase. Los métodos `get`/`set` definen propiedades calculadas; `static`
+pertenece a la clase, no a la instancia:
+
+```ts
+class Deposito {
+    _litros: float = 0.0
+    get litros(): float { return this._litros }
+    set litros(v: float) { this._litros = v }
+}
+
+const d = new Deposito()
+d.litros = 1.5
+print(d.litros)  // 1.5
+
+class ContadorGlobal {
+    static total: int = 0
+    static crear(): ContadorGlobal {
+        ContadorGlobal.total = ContadorGlobal.total + 1
+        return new ContadorGlobal()
+    }
+}
+
+ContadorGlobal.crear()
+ContadorGlobal.crear()
+print(ContadorGlobal.total)  // 2
+```
 
 ## Herencia
 
