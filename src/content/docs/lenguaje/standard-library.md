@@ -51,7 +51,15 @@ await inventario()
 
 ## Datos
 
-- **`std:encoding`**: `Json`, `Csv`, `msgpack`.
+- **`std:encoding`**: `Json`, `Csv`, `Base64`, `Toml`, `msgpack`.
+
+```ts
+import { Csv, Base64 } from "std:encoding"
+
+const filas = Csv.parse("nombre,stock\ntornillos,120")
+print(filas[0]["nombre"])  // tornillos
+print(Base64.decode(Base64.encode("tornillo-120")))  // tornillo-120
+```
 - **`std:crypto`**: hash, KDF, UUID.
 - **`std:time`**: fechas, duraciones y parseo estricto.
 - **`std:math`**: avanzada (`sin`, `cos`, `sqrt`).
