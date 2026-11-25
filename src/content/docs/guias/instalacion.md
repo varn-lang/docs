@@ -81,5 +81,5 @@ Matriz de CI: std `dev-checkout` / `@embedded` × JIT / `VN_NO_JIT=1`. En local,
 | `VN_GC_TRACE=1` | Línea por colección menor |
 | `RUST_BACKTRACE=1\|full` | Stack trace pánico Rust |
 
-Lista completa de variables: [variables de entorno](/guias/cli/#variables-de-entorno).
+Lista completa de variables: [variables de entorno](/guias/cli/entorno/).
 
