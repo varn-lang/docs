@@ -3,337 +3,242 @@ title: "Glosario"
 description: "Términos y palabras clave del lenguaje."
 ---
 
-Este glosario define los términos clave del lenguaje Varn. Las entradas están ordenadas alfabéticamente.
-
----
-
 ## A
 
-**`abstract`**  
-Modificador de clase o método. Una clase abstracta no puede instanciarse directamente; un método abstracto no tiene cuerpo y debe ser sobreescrito por subclases.
+**`abstract`**
+Clase que no se instancia directamente; un método abstracto no tiene cuerpo y cada hija lo implementa.
 
-**`Array<T>` / `T[]`**  
-Colección mutable y ordenada de elementos del tipo `T`. Las dos sintaxis son equivalentes e intercambiables.
+**`Array<T>` / `T[]`**
+Colección mutable y ordenada. Las dos sintaxis son equivalentes.
 
-**`as`**  
-Operador de cast explícito (narrowing). Ejemplo: `(obj as dynamic).field`.
-
-**`assertTrue(label, condition)`**  
-Función de testing. Lanza un error si `condition` es `false`.
+**`as`**
+Conversión explícita entre tipos numéricos (`x as u64`).
 
 **`async`**
-Modificador de función. La función devuelve un valor awaitable; permite
-`await` dentro del cuerpo (`tests/async.test.vn`).
+La función devuelve `Task<T>` y admite `await` dentro. También vale a nivel de módulo.
 
-**`await`**  
-Operador que pausa la ejecución de la función asíncrona actual hasta que la `Future` se resuelva. También válido a nivel de módulo (top-level await).
-
----
+**`await`**
+Espera una `Task`; pausa solo la tarea actual.
 
 ## B
 
-**`bigint`**  
-Tipo primitivo de entero con precisión arbitraria. Literal: `100n`. Sin overflow.
+**`bigint`**
+Entero arbitrario. Literal con sufijo `n`: `100n`.
 
-**`bool`**  
-Tipo primitivo booleano. Valores: `true`, `false`.
+**`bool`**
+`true` o `false`.
 
-**`break`**  
-Sentencia que sale del bucle más cercano o del bloque `switch`.
-
----
+**`break`**
+Sale del bucle más cercano (o del etiquetado). Un `break` dentro de un `match` sale del bucle que lo rodea, no del `match`.
 
 ## C
 
-**`catch`**  
-Bloque que captura errores lanzados en el bloque `try` correspondiente.
+**`catch`**
+Captura lo lanzado en su `try`. Admite tipo (`catch (e: MiError)`), unión (`catch (e: A | B)`) y general.
 
-**`channel<T>(capacity)`**  
-Función que crea un canal tipado `{ tx: Sender<T>, rx: Receiver<T> }` para comunicación entre tareas e isolates.
+**`channel<T>(capacity)`**
+Crea un canal tipado `{ tx, rx }` para tareas e isolates.
 
-**`char`**  
-Tipo primitivo de carácter Unicode. Literal: `'a'`. Distinto de `str`.
+**`char`**
+Punto de código. Literal entre comillas simples: `'a'`. Distinto de `str`.
 
-**`ChannelClosed`**  
-Error lanzado al intentar enviar o recibir en un canal que ha sido cerrado.
+**`ChannelClosed`**
+Error al operar sobre un canal cerrado.
 
-**`class`**  
-Declaración de tipo con campos, métodos, constructores y herencia. Soporta modificadores `public`, `private`, `abstract`, `override`, `static`.
+**`class`**
+Campos, métodos, constructor y herencia. Modificadores: `public`, `private`, `abstract`, `override`, `static`.
 
-**`const`**  
-Declaración de variable inmutable (sinónimo de `const` y equivalente a JavaScript's `const`).
+**`const`**
+Variable inmutable. Reasignar es error de compilación.
 
-**`continue`**  
-Salta a la siguiente iteración del bucle más cercano.
-
----
+**`continue`**
+Siguiente iteración del bucle más cercano.
 
 ## D
 
-**`decimal`**  
-Tipo primitivo de número decimal con precisión exacta. Literal: `1.5d`. Para uso financiero.
+**`decimal`**
+Decimal exacto con sufijo `d`: `1.5d`. Para dinero.
 
-**`dynamic`**  
-Tipo que acepta cualquier valor en tiempo de ejecución. Desactiva el chequeo estático de tipos para ese valor.
-
----
+**`dynamic`**
+Frontera explícita (FFI, JSON sin esquema). Contagia: en cuanto toca un valor, el resultado es `dynamic`.
 
 ## E
 
-**`enum`**  
-Declaración de tipo enumerado. Puede ser simple (sin payload), con payload (ADT), con campos compartidos, con constructor, con métodos y con implementación de interfaces.
+**`enum`**
+Simple, con payload, con métodos o implementando interfaces. `match` debe cubrir todas las variantes.
 
-**`export`**  
-Marca una función o símbolo como accesible desde fuera del módulo. Requerido para usar con `spawnIsolate`.
+**`export`**
+Hace visible un símbolo fuera del módulo. Requerido para workers de isolates.
 
-**`extends`**  
-Especifica herencia de una clase base. Solo herencia simple de clase.
+**`extends`**
+Herencia simple de clase.
 
-**`extension`**  
-Declara métodos adicionales en un tipo existente sin modificar su definición original.
-
----
+**`extension`**
+Métodos nuevos sobre un tipo existente sin tocar su definición.
 
 ## F
 
-**`finally`**  
-Bloque que se ejecuta siempre después de `try/catch`, independientemente de si hubo error o `return`.
+**`finally`**
+Corre siempre tras `try`/`catch`, haya error o `return`.
 
 **`float`**
-Tipo primitivo de número flotante de 64 bits (IEEE 754 doble precisión).
-`int / int` es `int`; la división flotante usa operandos `float`
-(`tests/int-division.test.vn`).
+Flotante de 64 bits. `int / int` es `int`; con operandos `float` es `float`.
 
-**`for`**  
-Bucle de tres partes estilo C: `for (init; condition; step) { }`.
+**`for`**
+Clásico (`init; cond; paso`) o `for...in`, la única forma recorrible: arrays por valor, registros por clave, `Map` por entrada, generadores y canales. No existe `for...of`.
 
-**`for...in`**  
-Itera sobre las claves de un objeto.
+**`for await`**
+Consume async generators y canales (`for await (const v in rx)`).
 
-**`for...of`**  
-Itera sobre elementos de arrays, rangos, generadores e iterables.
-
-**`for await...of`**  
-Itera asincrónicamente sobre canales, async generators u otros iterables asíncronos.
-
-**`function`**  
-Declaración de función. Con `*` se convierte en generador. Con `async` se convierte en función asíncrona.
-
----
+**`function`**
+Con `*` es generador; con `async` devuelve `Task<T>`.
 
 ## G
 
-**`get`**  
-Modificador de propiedad de solo lectura (getter) en una clase o extensión.
+**`get`**
+Getter: propiedad calculada de lectura.
 
-**Generator**  
-Función marcada con `*` que puede hacer `yield` de valores. Devuelve `{ value, done }` en cada llamada a `.next()`.
-
----
-
-## H
-
-**HIR (High-Level IR)**  
-Representación intermedia de alto nivel usada durante la fase de compilación, posterior al AST y anterior al SSA.
-
----
+**Generator**
+Función `function*`. `next()` devuelve el valor cedido o `null` al terminar; `close()` ejecuta los `finally`.
 
 ## I
 
-**`if / else`**  
-Sentencia condicional. Puede usarse con narrowing de tipos.
+**`if / else`**
+Condicional. Estrecha tipos con `is`.
 
-**`implements`**  
-Indica que una clase o enum implementa una o más interfaces.
+**`implements`**
+La clase cumple el contrato de la interfaz.
 
-**`import`**  
-Importa símbolos de otro módulo o de la stdlib (`"std:name"`).
+**`import`**
+`import { x } from "./mod.vn"` para vecinos; `import { readText } from "std:fs"` para la estándar (por esquema, sin ruta).
 
-**`in`**  
-Operador usado en `for...in` para iterar claves de objeto.
+**`in`**
+`for...in` y pertenencia (`k in mapa`, `k in conjunto`).
 
 **`is`**
-Operador de verificación de tipo en runtime. Devuelve `bool` y estrecha el tipo
-en la rama donde es verdad. La alternativa dinámica es `::type`, que devuelve
-el nombre del tipo como `str`.
+Pregunta el tipo en runtime y lo estrecha en la rama. La alternativa descriptiva es `::type`.
 
 **`int`**
-Tipo primitivo de entero de 64 bits con signo (`-2^63 .. 2^63-1`).
-La aritmética fuera de rango lanza `IntegerOverflow`; no envuelve
-(`tests/int-division.test.vn`, `tests/int-overflow-102.test.vn`).
+Entero de 64 bits con signo. Desbordar lanza `IntegerOverflow`; no envuelve.
 
-**`interface`**  
-Contrato estructural sin implementación. Los campos opcionales se marcan con `?`. Varn usa tipado estructural.
+**`interface`**
+Contrato sin implementación. Campos opcionales con `?`.
 
-**`is`**  
-Operador de verificación de tipo (type assertion). Ejemplo: `v is decimal`.
-
-**`import.meta.main`**  
-Expresión `bool`: `true` solo en el módulo de entrada del proceso; `false` en módulos importados y en los que carga un isolate.
-
----
+**`import.meta.main`**
+`true` solo en el módulo de entrada; `false` en importados y en isolates.
 
 ## J
 
-**JIT (Just-In-Time Compilation)**  
-Backend de Cranelift x86-64 que compila funciones calientes a código nativo.
-
----
+**JIT**
+Compila funciones calientes a nativo (Cranelift). `vn debug -p tiers` muestra qué rutea.
 
 ## L
 
-**`let`**  
-Declaración de variable mutable.
-
----
+**`let`**
+Variable mutable. Usa `const` por defecto.
 
 ## M
 
-**`Map<K, V>`**  
-Contenedor asociativo dinámico clave→valor mutable. Se crea con `new Map([(k, v)])`. Soporta acceso indexado por corchetes (`m[k]`, `m[k] = v`) y API de métodos (`.get()`, `.set()`, `.has()`, `.delete()`, `.clear()`). Igualdad por referencia. Un literal `{...}` nunca es `Map`.
+**`Map<K, V>`**
+`new Map([(k, v)])`. Acceso `m[k]`, `m.get(k)`, `k in m`, `.size`. Un literal `{...}` nunca es `Map`.
 
-**`match`**  
-Expresión de pattern matching. Puede coincidir con valores literales, enums, payload de enums y wildcards (`_`). También puede usarse con multi-valor (`2 | 3`).
-
-**`MetaKey`**  
-API de metadatos tipados (`std:reflect`). Asocia valores arbitrarios a clases a través de claves únicas.
-
----
+**`match`**
+Compara de arriba abajo y exige cubrir todos los casos (`_` comodín). Vale como expresión y como sentencia.
 
 ## N
 
-**`new`**  
-Crea una instancia de clase o de colección (`new Map<str, int>()`, `new Box<str>()`).
+**`new`**
+Instancia clases y colecciones.
 
-**`null`**  
-Valor que representa ausencia de un valor. Sólo asignable a tipos nulables (`T?`).
-
-**Null Safety**  
-Sistema de tipos que distingue `T` (no-nulo) de `T?` (nulable). El operador `?.` accede de forma segura y `??` provee valores por defecto.
-
----
+**`null`**
+Ausencia. Solo en tipos `T?`.
 
 ## O
 
-**`of`**  
-Operador usado en `for...of` y `for await...of`.
-
-**`override`**  
-Modificador de método que indica explícitamente que sobreescribe un método de la clase padre.
-
----
+**`override`**
+Obligatorio al redefinir y prohibido sin nada que redefinir.
 
 ## P
 
-**Pipeline (`|>`)**  
-Operador que pasa el valor de la izquierda como argumento a la función de la derecha. El marcador `_` indica la posición del valor.
+**Pipe (`|>`)**
+Pasa la izquierda como primer argumento de la derecha. `_` marca la posición.
 
-**Primary Constructor**  
-Sintaxis compacta de constructor declarada en la firma de la clase: `class User(public id: int, public name: str)`.
-
----
+**Primary Constructor**
+`class User(public id: int, public name: str)`: los parámetros con `public`/`private` se vuelven campos.
 
 ## R
 
-**`raw string` (`"""…"""`)**  
-Literal de cadena delimitado por triple comilla. No procesa secuencias de escape.
+**Raw string (`"""…"""`)**
+Triple comilla, sin escapes, multilínea. Tipo `str`.
 
-**Struct (`struct`)**
-Tipo valor nominal con campos inmutables e igualdad profunda (`==`); par de
-`Tuple` (`(…)`) (`tests/tuples-structs.test.vn`).
-
-**`return`**  
-Devuelve un valor desde una función y termina su ejecución.
-
----
+**`return`**
+Devuelve y termina la función.
 
 ## S
 
-**`set`**  
-Modificador de propiedad de escritura (setter) en una clase o extensión.
+**`set`**
+Setter: propiedad calculada de escritura.
 
-**Spread (`...`)**  
-Operador que expande elementos de un array u objeto en otro array u objeto.
+**Spread (`...`)**
+Expande arrays y registros; `...resto: T[]` recoge argumentos sobrantes.
 
-**SSA (Static Single Assignment)**  
-Forma de representación intermedia usada por el compilador donde cada variable se asigna exactamente una vez.
+**SSA**
+Representación intermedia del compilador tras el TIR tipado.
 
-**`static`**  
-Modificador de campo o método de clase que pertenece a la clase misma, no a instancias individuales.
+**`static`**
+De la clase, no de la instancia.
 
-**`str`**  
-Tipo primitivo de cadena de texto inmutable. **Nunca** usar alias como `string` o `String` (excepto la clase stdlib).
+**`str`**
+Texto UTF-8 inmutable. Nunca `string`.
 
-**`super`**  
-Referencia a la clase padre. Usado para llamar al constructor (`super(args)`) o métodos padre (`super.method()`).
-
----
+**`super`**
+Constructor (`super(args)`) o método padre (`super.metodo()`).
 
 ## T
 
-**Tagged Template**  
-Template literal prefijado con una función: `tag\`texto ${expr}\``. La función recibe `strings: str[]` y `...values: dynamic[]`.
+**Tagged Template**
+``tag`texto ${expr}` ``: la función recibe `strings: str[]` y los valores.
 
-**`this`**  
-Referencia a la instancia actual dentro de métodos de clase o extensiones.
+**`this`**
+Instancia actual (métodos) o receptor (extensiones).
 
-**`throw`**  
-Lanza un error o excepción.
+**`throw`**
+Lanza un error.
 
-**Tuple (`(…)`)**  
-Colección heterogénea inmutable con igualdad estructural profunda (`==`).
+**Tuple (`(…)`)**
+Heterogénea, tamaño fijo, igualdad estructural.
 
-**`try`**  
-Inicia un bloque de código protegido para captura de errores.
+**`try`**
+Protege un bloque; `try EXPR` desenvuelve `Result` o nulos con retorno temprano.
 
-**`type`**  
-Declaración de alias de tipo. Ejemplo: `type StringOrInt = str | int`.
-
-**TypeScript Parameter Properties**  
-Parámetros de constructor con `public`/`private` que se convierten automáticamente en campos: `constructor(public id: int)`.
-
----
+**`type`**
+Alias: `type Id = str`. Mismo tipo, otro nombre.
 
 ## U
 
-**Union Type**  
-Tipo que puede ser uno de varios tipos posibles. Ejemplo: `str | int`, `T | null`.
+**Unión (`A | B`)**
+Uno de varios tipos. Se distingue con `is`.
 
 **`using`**
-Declaración de recurso con disposición automática (`dispose()`) al salir del
-bloque (`tests/async.test.vn`, `tests/channels.test.vn`,
-`tests/opt-unsupported-phase3.test.vn`).
-
----
+Recurso con disposición automática al salir del bloque.
 
 ## V
 
-**`var`**  
-Palabra reservada sin uso: el compilador la rechaza (VN2002, «use `let` or `const`»).
+**`var`**
+Reservada sin uso: el compilador la rechaza (usa `let` o `const`).
 
-**`void`**  
-Tipo de retorno de funciones que no devuelven ningún valor significativo.
-
----
+**`void`**
+Función que no devuelve nada útil.
 
 ## W
 
-**Widening**
-Conversión implícita exacta: `int → bigint`, `int → decimal`. Un **literal**
-entero adopta `float`/`decimal`/`bigint` del contexto si es representable.
-`int → float` de variable NO es implícito: se escribe con `as`
-(`tests/numeric-conversions.test.vn`).
+**`with`**
+`base with { campo: valor }`: clona con campos cambiados, original intacto.
 
-**`with` Expression**  
-Expresión que clona un objeto o instancia sobreescribiendo solo los campos especificados, manteniendo el original inmutable. Ejemplo: `u1 with { name: "Bob" }`.
-
-**`while`**  
-Bucle que repite mientras la condición sea `true`.
-
----
+**`while`**
+Repite mientras la condición sea verdad.
 
 ## Y
 
-**`yield`**  
-Sentencia dentro de un generador que produce un valor y suspende la ejecución hasta el próximo `.next()`.
-
+**`yield`**
+En un generador, produce un valor y suspende hasta el próximo `next()`. Solo como sentencia.
