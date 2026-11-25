@@ -1,104 +1,63 @@
 ---
 title: "Identificadores"
-description: "Identificadores y palabras reservadas."
+description: "Reglas, convenciones y nombres predefinidos."
 ---
 
----
+## Reglas
 
-## 1. Reglas de Identificadores
+- Empiezan con letra Unicode o `_`; pueden contener letras, dígitos y `_`.
+- No empiezan con dígito.
+- `_` solitario es descarte (destructuring, placeholders de pipe).
+- Sensibles a mayúsculas: `Foo` ≠ `foo`.
 
-- Deben comenzar con una **letra Unicode** o **guión bajo** (`_`).
-- Pueden contener letras, dígitos y `_`.
-- **No** pueden comenzar con un dígito.
-- El identificador `_` solitario se usa como **marcador de descarte** en destructuring y placeholders de pipeline.
-- Son sensibles a mayúsculas: `Foo` ≠ `foo`.
-
----
-
-## 2. Convenciones de Nomenclatura
-
-> NO-VERIFICADO como regla: solo estilo observado en `tests/*.vn`.
+## Convenciones
 
 | Ámbito | Convención | Ejemplo |
-|--------|-----------|---------|
-| Variables y funciones | `camelCase` | `makeCounter`, `forOfSum` |
-| Clases, interfaces, enums, tipos | `PascalCase` | `Animal`, `Direction`, `TokenKind` |
-| Constantes de módulo | `UPPER_SNAKE_CASE` o `camelCase` | `str.EMPTY`, `tval` |
+|---|---|---|
+| Variables y funciones | `camelCase` | `makeCounter`, `sumAll` |
+| Clases, interfaces, enums, tipos | `PascalCase` | `Animal`, `Direction` |
+| Constantes de módulo | `UPPER_SNAKE_CASE` o `camelCase` | `MAX_RETRIES`, `tval` |
 | Parámetros | `camelCase` | `firstName`, `maxRetries` |
 | Campos privados | `_camelCase` | `_celsius`, `_next` |
 
----
+## Reservadas
 
-## 3. Palabras Reservadas
+La lista exacta está en [sintaxis léxica](/lenguaje/lexical/); incluye `let`, `const`, `function`, `class`, `match`, `async`, `await`, `yield` y también `switch`, `case`, `default` (reservadas aunque no hay sentencia `switch`: se usa `match`). `_` es token `Placeholder`, no identificador.
 
-Lista exacta del lexer (`crates/vn-core/src/token/keywords.rs:19-85`):
+No son keywords: `record`, `spawn`, `parallel`, `dynamic`.
 
-```
-let  const  var  function  class  struct  interface  type  enum
-namespace  extension  on
-if  else  switch  case  default  while  for  do  break  continue
-return  throw  try  catch  finally  using  with
-import  export  from  as
-async  await  yield
-new  this  super  delete  in  of  void  is
-true  false  null
-public  private  protected  static  abstract  override  readonly  mut  out
-declare  native  extends  implements  get  set  constructor
-match
-```
+## Predefinidos (no reservados)
 
-`_` es token `Placeholder`, no identificador. NO son keywords:
-`record`, `spawn`, `parallel` (imports de `std:task`), `dynamic` (nombre
-de tipo contextual).
-
----
-
-## 4. Identificadores Predefinidos (no reservados)
-
-Estos identificadores tienen significado especial pero **no** son palabras reservadas (pueden usarse como nombres en otros contextos, aunque no se recomienda):
+Tienen significado especial pero pueden usarse como nombres en otros contextos (no recomendado):
 
 | Identificador | Descripción |
-|--------------|-------------|
-| `str` | Tipo primitivo de cadena |
-| `int` | Tipo primitivo entero |
-| `float` | Tipo primitivo flotante |
-| `bool` | Tipo primitivo booleano |
-| `char` | Tipo primitivo carácter |
-| `decimal` | Tipo numérico de precisión exacta |
-| `bigint` | Tipo entero de precisión arbitraria |
-| `void` | Tipo de retorno sin valor |
-| `null` | Valor nulo (sí es reservado) |
-| `assert` | Función de testing integrada |
-| `print` | Función de salida integrada |
-| `Range` | Clase integrada de rangos |
-| `Array` | Alias de tipo array |
-| `Map` | Colección de clave-valor |
-| `Set` | Colección de valores únicos |
-| `Error` | Clase base de errores |
+|---|---|
+| `str` | Texto UTF-8 |
+| `int` | Entero de 64 bits |
+| `float` | Punto flotante de 64 bits |
+| `bool` | Booleano |
+| `char` | Punto de código |
+| `decimal` | Decimal exacto |
+| `bigint` | Entero arbitrario |
+| `print` | Salida integrada |
+| `Range` | Rangos |
+| `Array` | Alias de array |
+| `Map` | Clave-valor |
+| `Set` | Valores únicos |
+| `Error` | Base de errores |
 | `TypeError` | Error de tipo |
 | `RangeError` | Error de rango |
 
----
+Los tests viven en `std:test`; no hay `assert` global.
 
-## 5. Marcador de Descarte (`_`)
-
-En destructuring y en el operador pipeline, `_` tiene significado especial:
+## Descarte (`_`)
 
 ```ts
-// Descarte en destructuring de array
-const [skip1, _, skip3] = [100, 200, 300]
-print(skip1 == 100 && skip3 == 300)  // true
-
-// Placeholder en pipeline
-print(7 |> addN(_, 3) == 10)  // true
-print(4 |> addN(_, _) == 8)  // true
+const [primero, _, tercero] = [100, 200, 300]
+print(primero == 100 && tercero == 300)  // true
 ```
 
----
-
-## 6. Nombres de tipos con `::type`
-
-El operador `::type` devuelve el nombre del tipo en runtime como `str`:
+## `::type`
 
 ```ts
 print("abc"::type)   // str
@@ -110,6 +69,4 @@ print(10n::type)     // bigint
 print(null::type)    // null
 ```
 
-Nombres canónicos: `"str"` nunca `"string"`, `"int"` nunca `"integer"`. Las
-clases devuelven su nombre (`"Gato"`), los arrays `"Array"`.
-
+Nombres canónicos: `"str"` nunca `"string"`, `"int"` nunca `"integer"`. Las clases devuelven su nombre, los arrays `"Array"`.
