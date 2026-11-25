@@ -1,5 +1,6 @@
 ---
 title: "Primeros pasos"
+description: "Instala vn, corre tu primer programa y entiende el flujo run, check y test en cinco minutos."
 sidebar:
   order: 0
 ---
@@ -12,7 +13,7 @@ cd varn
 cargo build --profile quick --bin vn      # ~3 min; binario en target/quick/vn
 ```
 
-Toolchain, perfiles y PATH: [`INSTALL.md`](/guias/instalacion/).
+Toolchain, perfiles y PATH: [instalación](/guias/instalacion/).
 
 ## 2. Hola mundo
 
@@ -43,7 +44,7 @@ class Contador {
     }
 }
 
-async function doble(n: int): int {
+async function doble(n: int): Task<int> {
     return n * 2
 }
 
@@ -63,7 +64,7 @@ Puntos clave:
 - `async`/`await`, generadores (`function*`), `match`, enums con payload, clases, interfaces, extensiones.
 - La std se importa por esquema: `std:fs`, `std:http`, `std:task`, `std:test`…
 
-Guía del lenguaje: [`lang/README.md`](/lenguaje/indice/).
+Guía del lenguaje: [índice del lenguaje](/lenguaje/indice/).
 
 ## 4. Un proyecto
 
@@ -85,17 +86,12 @@ vn test                    # todos los .test.vn del proyecto
 vn test ruta/al/archivo.vn # uno solo
 ```
 
-El framework de aserciones vive en el módulo `std:test` (su referencia completa
-llegará con la página de la `biblioteca-estandar`).
+El framework de aserciones vive en el módulo `std:test`; referencia en
+[biblioteca estándar](/lenguaje/standard-library/).
 
 ## Siguiente
 
-- [`CLI_REFERENCE.md`](/guias/cli/) — todos los comandos y variables de entorno.
-- [`CLI_INSPECT.md`](/guias/inspeccion/) — `vn debug -p …` para ver cada fase.
-- [`ARCHITECTURE.md`](/arquitectura/architecture/) — cómo está hecho el compilador.
-
-
-
-
-
+- [Referencia del CLI](/guias/cli/) — todos los comandos y variables de entorno.
+- [Inspección](/guias/inspeccion/) — `vn debug -p …` para ver cada fase.
+- [Arquitectura](/arquitectura/architecture/) — cómo está hecho el compilador.
 
