@@ -132,6 +132,22 @@ struct PuntoEntrega {
 const a: PuntoEntrega = { calle: "Mayor", numero: 7 }
 print(a.piso)  // bajo (defecto)
 print(a == new PuntoEntrega("Mayor", 7, "bajo"))  // true
+
+Los structs también tienen métodos:
+
+```ts
+struct Punto {
+    x: int
+    y: int
+    manhattan(): int {
+        const ax = this.x < 0 ? 0 - this.x : this.x
+        const ay = this.y < 0 ? 0 - this.y : this.y
+        return ax + ay
+    }
+}
+
+print(new Punto(3, -4).manhattan())  // 7
+```
 ```
 
 ## Enums con datos y métodos
@@ -156,6 +172,8 @@ enum Urgencia {
 
 print(Urgencia.Alta.nivel)    // 3
 print(Urgencia.Alta.etiqueta) // hoy mismo
+print(Urgencia.Baja.name)     // Baja (.name da la variante)
+print(Urgencia.Alta.rawValue) // 2 (índice desde 0)
 print(Urgencia.Baja.name)     // Baja
 ```
 
@@ -204,7 +222,7 @@ print(stock.size)              // 0
 ```ts
 const parte = "  EJE-42  "
 print(parte.trim())               // EJE-42
-print(parte.trim().toLowerCase()) // eje-42
+print("eje-42".at(-1))            // 2 (índices negativos desde el final)
 print("eje-42".startsWith("eje")) // true
 print("eje-42".indexOf("42"))     // 4
 print("eje-42".indexOf("zz"))     // null (no -1 como en JS)

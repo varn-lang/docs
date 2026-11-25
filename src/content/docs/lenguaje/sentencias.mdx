@@ -78,8 +78,9 @@ print(total)  // 2
 ```
 
 El `for...in` recorre colecciones (arrays por valor, registros por clave,
-`Map` por entrada desestructurada). No existe `for...of`: en Varn todo lo
-recorrible se recorre con `in`.
+`Map` por entrada desestructurada, strings por carácter `char`). No existe
+`for...of`: en Varn todo lo recorrible se recorre con `in`. Ojo: `char` no se
+concatena con `+` directamente, usa `.toString()`:
 
 ## `using`: recursos con cierre automático
 
