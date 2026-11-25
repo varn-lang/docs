@@ -25,6 +25,30 @@ Todo se importa por esquema: `import { x } from "std:modulo"`. Sin rutas.
 - **`std:net`**: TCP/UDP y utilidades (`urlsearchparams`).
 - **`std:ws`**: websockets.
 
+Servidor y cliente en el mismo programa (puerto `0` = aleatorio). La red exige
+capability: sin `@capability("net.server", "net.client")` el checker lo rechaza
+con `VN4302`:
+
+```ts
+import { fetch, HttpServer, json, Request } from "std:http"
+import { delay } from "std:task"
+
+@capability("net.server", "net.client")
+async function inventario(): Task<void> {
+    let almacen = new HttpServer()
+    almacen.get("/stock", async (req: Request) =>
+        json({ tornillos: 120, tuercas: 80 }))
+    almacen.listen(0)
+    await delay(150)
+
+    let res = await fetch(`http://127.0.0.1:${almacen.port}/stock`)
+    print(res.status)  // 200
+    almacen.close()
+}
+
+await inventario()
+```
+
 ## Datos
 
 - **`std:encoding`**: `Json`, `Csv`, `msgpack`.
@@ -35,7 +59,20 @@ Todo se importa por esquema: `import { x } from "std:modulo"`. Sin rutas.
 - **`std:markdown`**: parseo y render.
 - **`std:compress`**: compresión y binario.
 - **`std:sqlite`**: base embebida.
-- **`std:db`**: `db.sql`, `db.sqlOne` con tagged templates.
+- **`std:db`**: `db.sql`, `db.sqlOne` con tagged templates (parametriza solo).
+
+```ts
+import { Database } from "std:sqlite"
+
+const db = new Database(":memory:")
+db.exec("CREATE TABLE repuestos (id INTEGER PRIMARY KEY, nombre TEXT, stock INTEGER);")
+db.exec("INSERT INTO repuestos VALUES (1, 'tornillo', 120);")
+
+const nombre = "tornillo"
+const filas = db.sql`SELECT id, nombre, stock FROM repuestos WHERE nombre = ${nombre};`
+print(filas[0]["stock"])  // 120
+db.close()
+```
 
 `Json.parse<T>` valida la forma: campos desconocidos o mal tipados son error,
 no `undefined` silencioso. El parseo de tiempo es estricto (un `2023-02-29` no
