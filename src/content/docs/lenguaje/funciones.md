@@ -69,7 +69,12 @@ function suma(primero: int, ...resto: int[]): int {
     return total
 }
 print(suma(1, 2, 3, 4))  // 10
+
+function suma3(a: int, b: int, c: int): int { return a + b + c }
+print(suma3(...[10, 20, 30]))  // 60
 ```
+
+`...` también desempaqueta al llamar.
 
 ## Flechas y closures
 

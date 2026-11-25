@@ -41,7 +41,8 @@ function sumaImpares(max: int): int {
 print(sumaImpares(10))  // 25
 ```
 
-`while` repite mientras la condición sea verdad:
+`while` repite mientras la condición sea verdad; `do...while` ejecuta al
+menos una vez:
 
 ```ts
 function primeroMayor(lista: int[], tope: int): int {
@@ -54,6 +55,26 @@ function primeroMayor(lista: int[], tope: int): int {
     }
     return -1
 }
+
+let n = 0
+do {
+    n = n + 1
+} while (n < 3)
+print(n)  // 3
+```
+
+Con etiqueta, `break` y `continue` apuntan al bucle que nombras:
+
+```ts
+let total = 0
+externa: for (let i = 1; i <= 3; i = i + 1) {
+    for (let j = 1; j <= 3; j = j + 1) {
+        if (j == 2) { continue externa }
+        if (i == 3) { break externa }
+        total = total + 1
+    }
+}
+print(total)  // 2
 ```
 
 El `for...in` recorre colecciones (arrays por valor, registros por clave,
