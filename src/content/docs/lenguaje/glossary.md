@@ -1,7 +1,7 @@
 ---
-title: "Varn Language — Glosario"
+title: "Glosario"
+description: "Términos y palabras clave del lenguaje."
 ---
-# Varn Language — Glosario
 
 Este glosario define los términos clave del lenguaje Varn. Las entradas están ordenadas alfabéticamente.
 

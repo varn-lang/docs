@@ -1,9 +1,8 @@
 ---
-title: "Varn — Comportamiento en tiempo de ejecución (links)"
+title: "Comportamiento en runtime"
+description: "Cómo se ejecuta lo que declaras."
 ---
-# Varn — Comportamiento en tiempo de ejecución (links)
 
-> Fuentes: `tests/async.test.vn`, `tests/isolates-multithread.test.vn`, `../VM_ARCHITECTURE.md`, `../RUNTIME_ARCHITECTURE.md`, `../COMPILER_ARCHITECTURE.md`.
 
 Sin cifras: FrameStore, GC, JIT y pipeline ya están documentados en esos archivos.
 No duplicarlos aquí.

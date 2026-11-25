@@ -1,9 +1,8 @@
 ---
-title: "Varn Language — Módulos y Paquetes"
+title: "Módulos y paquetes"
+description: "`import`, `export` y el sistema de paquetes."
 ---
-# Varn Language — Módulos y Paquetes
 
-> Fuentes: `tests/async.test.vn`, `tests/decorators.test.vn`, `tests/stdlib-comprehensive-test.test.vn`, `tests/isolates-multithread.test.vn`, `tests/channels.test.vn`, `tests/module-locals.test.vn`, `tests/capabilities-security.test.vn`, `tests/std-csv.test.vn`, `tests/canonical-types-regex-uuid-time.test.vn`, `tests/stdlib-process-compress-cli-env.test.vn`, `tests/stdlib-sqlite-ws-archive.test.vn`, `tests/tagged-templates.test.vn`.
 
 ---
 

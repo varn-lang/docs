@@ -1,9 +1,8 @@
 ---
-title: "Varn Language — Clases y Objetos"
+title: "Clases y objetos"
+description: "Clases, interfaces, herencia y extensiones."
 ---
-# Varn Language — Clases y Objetos
 
-> Fuentes: `tests/errors.test.vn`, `tests/classes.test.vn`, `tests/interfaces.test.vn`, `tests/objects.test.vn`, `tests/record.test.vn`, `tests/extensions.test.vn`, `tests/decorators.test.vn`, `tests/extensions-comprehensive.test.vn`, `tests/advanced-generics.test.vn`, `tests/primary-constructors-nullish-assign.test.vn`, `tests/raw-strings-and-with-expressions.test.vn`.
 
 ---
 

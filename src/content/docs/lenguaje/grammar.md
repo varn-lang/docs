@@ -1,7 +1,7 @@
 ---
-title: "Gramática de Varn"
+title: "Gramática"
+description: "Gramática formal de Varn."
 ---
-# Gramática de Varn
 
 Gramática sintáctica del lenguaje en EBNF, derivada de `vn-lexer` y `vn-parser`.
 Describe lo que el parser **acepta**. Los errores semánticos (tipos, nombres, modificadores

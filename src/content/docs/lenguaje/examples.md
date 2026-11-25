@@ -1,9 +1,9 @@
 ---
-title: "Varn Language — Ejemplos Integrados"
+title: "Ejemplos"
+description: "Programas cortos que corren."
 ---
 > Verificado contra tests/*.vn citados. Código manda.
 
-# Varn Language — Ejemplos Integrados
 
 Colección de ejemplos completos extraídos directamente de los archivos de prueba `tests/*.vn` (347 archivos, 345 importados por `tests/main.vn`).
 

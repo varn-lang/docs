@@ -1,7 +1,7 @@
 ---
-title: "Varn Language Specification (índice verificado)"
+title: "Especificación"
+description: "Índice verificado de la especificación."
 ---
-# Varn Language Specification (índice verificado)
 
 Fuente única: `tests/*.vn` (347 archivos; `tests/main.vn` importa 345). Código manda.
 

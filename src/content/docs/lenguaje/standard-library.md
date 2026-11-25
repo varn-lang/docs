@@ -1,7 +1,7 @@
 ---
-title: "Varn — Biblioteca estándar (puntero)"
+title: "Biblioteca estándar"
+description: "Referencia de los módulos `std`."
 ---
-# Varn — Biblioteca estándar (puntero)
 
 Mapa completo de paquetes: `../STDLIB_ARCHITECTURE.md` (30 dirs en `std/`, incl. `gpu`, `ui`, `text`).
 Este archivo no duplica esa lista; solo ancla lo ejercitado por la suite.

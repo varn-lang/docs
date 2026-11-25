@@ -1,9 +1,8 @@
 ---
-title: "Varn Language — Concurrencia Asíncrona"
+title: "Concurrencia async"
+description: "Tareas, `async`/`await`, canales e isolates."
 ---
-# Varn Language — Concurrencia Asíncrona
 
-> Fuentes: `tests/async.test.vn`, `tests/isolates-multithread.test.vn`, `tests/channels.test.vn`, `tests/async-shapes.test.vn`, `tests/async-generators.test.vn`.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
-title: "Varn — Overview (desde tests)"
+title: "Panorama"
+description: "Mapa de la referencia del lenguaje."
 ---
-# Varn — Overview (desde tests)
 
 Fuente única: `tests/*.vn`. Código manda.
 

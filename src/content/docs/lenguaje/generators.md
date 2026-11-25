@@ -1,9 +1,8 @@
 ---
-title: "Varn Language — Generadores"
+title: "Generadores"
+description: "`function*`, `yield` y protocolos de iteración."
 ---
-# Varn Language — Generadores
 
-> Fuentes: `tests/generators.test.vn`, `tests/generator-values.test.vn`, `tests/async-generators.test.vn`.
 
 ---
 

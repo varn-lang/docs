@@ -1,7 +1,7 @@
 ---
-title: "Varn — Núcleo y plataforma (índice)"
+title: "Núcleo y plataforma"
+description: "Núcleo del lenguaje y plataforma de ejecución."
 ---
-# Varn — Núcleo y plataforma (índice)
 
 Documento histórico de 3000 líneas reducido a índice. Era propuesta arquitectónica,
 no spec vigente. La mayoría de sus §§ (StringView, Span, intersecciones, literales

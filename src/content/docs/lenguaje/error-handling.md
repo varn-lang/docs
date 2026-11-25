@@ -1,7 +1,7 @@
 ---
-title: "Varn — Manejo de errores (desde tests)"
+title: "Manejo de errores"
+description: "`try`/`catch`, `Result` y el operador `try` prefijo."
 ---
-# Varn — Manejo de errores (desde tests)
 
 ## 1. `throw` + `try/catch/finally`
 

@@ -1,9 +1,8 @@
 ---
-title: "Varn Language — Sentencias y Control de Flujo"
+title: "Sentencias"
+description: "Control de flujo: `if`, bucles, `match` y más."
 ---
-# Varn Language — Sentencias y Control de Flujo
 
-> Fuentes: `tests/control-flow.test.vn`, `tests/match.test.vn`, `tests/errors.test.vn`, `tests/ranges.test.vn`, `tests/char-type.test.vn`, `tests/isolates-multithread.test.vn`, `tests/channels.test.vn`, `tests/try-early-exit.test.vn`, `tests/control-flow-narrowing.test.vn`.
 
 ---
 

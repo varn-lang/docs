@@ -1,9 +1,8 @@
 ---
-title: "Varn Language — Lexical Syntax"
+title: "Sintaxis léxica"
+description: "Comentarios, literales y tokens."
 ---
-# Varn Language — Lexical Syntax
 
-> Fuentes: `tests/arithmetic.test.vn`, `tests/boolean.test.vn`, `tests/strings.test.vn`, `tests/templates.test.vn`, `tests/char-type.test.vn`, `tests/decimal-bigint.test.vn`, `tests/raw-strings-and-with-expressions.test.vn`.
 
 ---
 

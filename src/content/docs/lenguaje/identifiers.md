@@ -1,9 +1,8 @@
 ---
-title: "Varn Language — Identificadores y Palabras Reservadas"
+title: "Identificadores"
+description: "Identificadores y palabras reservadas."
 ---
-# Varn Language — Identificadores y Palabras Reservadas
 
-> Fuentes: todos los archivos `tests/*.vn`.
 
 ---
 

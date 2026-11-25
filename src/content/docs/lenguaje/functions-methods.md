@@ -1,9 +1,8 @@
 ---
-title: "Varn Language — Funciones y Métodos"
+title: "Funciones y métodos"
+description: "Funciones, métodos, closures y genéricos."
 ---
-# Varn Language — Funciones y Métodos
 
-> Fuentes: `tests/closures.test.vn`, `tests/control-flow.test.vn`, `tests/generics.test.vn`, `tests/pipeline.test.vn`, `tests/recursion.test.vn`, `tests/advanced-generics.test.vn`, `tests/complex-closures.test.vn`, `tests/advanced-higher-order.test.vn`, `tests/named-arguments.test.vn`, `tests/tagged-templates.test.vn`.
 
 ---
 
