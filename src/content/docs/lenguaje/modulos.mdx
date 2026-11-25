@@ -41,7 +41,9 @@ import { spawn } from "std:task"
 ```
 
 Solo se puede importar lo exportado. Importar un nombre inexistente —o una ruta
-que no existe— es error de compilación, no un `undefined` en runtime.
+que no existe— es error de compilación, no un `undefined` en runtime. Los
+ciclos también son error: `a.vn → b.vn → a.vn` se rechaza con
+`circular dependency detected`.
 
 ## Namespaces
 

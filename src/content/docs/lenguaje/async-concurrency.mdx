@@ -108,7 +108,18 @@ const joined = await group.join()
 print(joined)  // [15, 19]
 ```
 
-`cancel()` marca el grupo y descarta los joins en vuelo; `join()` posterior lanza error. Los hijos ya completados no se ven afectados.
+`cancel()` marca el grupo y descarta los joins en vuelo; `join()` posterior lanza error. Los hijos ya completados no se ven afectados. `finally()` registra un cierre que corre al disponer el grupo:
+
+```ts
+using grupo = new TaskGroup<int>()
+grupo.finally(() => { print("cerrado") })
+const _a = grupo.spawn(caja(1))
+const _b = grupo.spawn(caja(2))
+print((await grupo.join()).length)  // 2, luego "cerrado"
+```
+
+Una `Task` no se puede abandonar: crearla y soltarla sin `await` ni `spawn`
+es error (`VN3031`).
 
 ```ts
 using g = new TaskGroup<int>()
