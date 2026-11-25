@@ -207,7 +207,8 @@ print(Forma.Circulo(2.0).area())  // 12.56636
   `.values()`; también `m[k]` y `k in m`. Nunca un literal de objeto: `{...}` es
   registro, no `Map`.
 - **Set**: `new Set([...])`, pertenencia sin duplicados: `.add`, `.has`,
-  `.delete`, `.clear()`, `.size`.
+  `.delete`, `.clear()`, `.size`. Ojo: `in` solo vale en `Map`; en `Set`
+  usa `.has` (`VN3010` si lo intentas).
 
 ```ts
 const stock = new Map<str, int>()

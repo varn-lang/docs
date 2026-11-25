@@ -14,3 +14,10 @@ El editor habla con `vn` por stdio. La extensión oficial usa `lsp` por defecto;
 | `dap` | `vn dap` (adaptador de depuración por stdio) |
 | `completions` | `vn completions bash\|zsh\|fish\|power-shell\|elvish` |
 | `explain` | `vn explain CODE` (explica un código de diagnóstico `VNxxxx`) |
+
+```bash
+$ vn explain VN3001
+VN3001 type-mismatch (error, TypeChecker)
+
+A value of one type is used where an incompatible type is required.
+```
