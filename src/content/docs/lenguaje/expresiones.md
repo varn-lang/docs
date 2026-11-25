@@ -33,6 +33,28 @@ print(`hola ${usuario.nombre}, tienes ${usuario.edad}`)
 print(`mayor: ${usuario.edad >= 18}`)  // mayor: true
 ```
 
+## Plantillas etiquetadas
+
+Prefijar con una función la convierte en etiqueta: recibe los fragmentos fijos
+(`strings: str[]`) y los valores interpolados. Sirve para escapar, formatear o
+parametrizar (como `db.sql` en `std:sqlite`, que parametriza sola):
+
+```ts
+function etiqueta(strings: str[], ...values: (str | int)[]): str {
+    let res = "[ENVIO] "
+    for (let i = 0; i < strings.length; i = i + 1) {
+        res = res + strings[i]
+        if (i < values.length) {
+            res = res + `<${values[i]}>`
+        }
+    }
+    return res
+}
+
+print(etiqueta`Destino ${"Burgos"}, peso ${12}kg`)
+// [ENVIO] Destino <Burgos>, peso <12>kg
+```
+
 ## `|>` (pipe) y rangos
 
 `|>` pasa el valor de la izquierda como primer argumento de la derecha:
