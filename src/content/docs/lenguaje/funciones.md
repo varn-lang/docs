@@ -20,7 +20,22 @@ compilación, no un `undefined` en runtime.
 ## Parámetros por defecto y opcionales
 
 Un parámetro con valor por defecto puede omitirse; puede referirse a los
-anteriores:
+anteriores. Además, al llamar puedes nombrarlos (`nombre:`), en orden o no,
+y mezclar posicionales con nombrados:
+
+```ts
+function ficha(nombre: str, edad: int, ciudad: str | null = null): str {
+    const donde = ciudad ?? "desconocida"
+    return `${nombre}, ${edad} anios, ${donde}`
+}
+
+print(ficha(nombre: "Ada", edad: 36, ciudad: "Burgos"))
+// Ada, 36 anios, Burgos
+print(ficha(edad: 20, nombre: "Iker"))
+// Iker, 20 anios, desconocida
+print(ficha("Luz", edad: 41))
+// Luz, 41 anios, desconocida
+```
 
 ```ts
 function omitir(n: int, k: int = 2): int { return n + k }

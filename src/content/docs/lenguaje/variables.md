@@ -66,7 +66,8 @@ print(potencias[2]())  // 33
 
 ## Desestructuración
 
-Tuplas, arrays y registros se desempacan en la declaración:
+Tuplas, arrays y registros se desempacan en la declaración. Vale renombrar,
+dar defecto, anidar y recoger el resto con `...`:
 
 ```ts
 const (codigo, mensaje) = (200, "ok")
@@ -75,6 +76,15 @@ print(codigo)   // 200
 const punto = { x: 1, y: 2 }
 const { x, y } = punto
 print(x + y)    // 3
+
+const { total: base, iva = 0 } = { total: 150 }
+print(base + iva)  // 150
+
+const { zona: { pasillo } } = { zona: { pasillo: "A", estante: 3 } }
+print(pasillo)  // A
+
+const [primero, ...resto] = [10, 20, 30, 40]
+print(resto.length)  // 3
 
 for (const (_, v) in new Map([("a", 1)])) {
     print(v)    // 1 (`_` descarta la clave)
