@@ -140,7 +140,7 @@ Variable mutable. Usa `const` por defecto.
 ## M
 
 **`Map<K, V>`**
-`new Map([(k, v)])`. Acceso `m[k]`, `m.get(k)`, `k in m`, `.size`. Un literal `{...}` nunca es `Map`.
+`new Map([#["a", 1]])`. Acceso `m[k]`, `m.get(k)`, `k in m`, `.size`. Un literal `#{...}` nunca es `Map`.
 
 **`match`**
 Compara de arriba abajo y exige cubrir todos los casos (`_` comodín). Vale como expresión y como sentencia.
@@ -208,8 +208,8 @@ Instancia actual (métodos) o receptor (extensiones).
 **`throw`**
 Lanza un error.
 
-**Tuple (`(…)`)**
-Heterogénea, tamaño fijo, igualdad estructural.
+**Tuple (`#[…]`)**
+Heterogénea, tamaño fijo, igualdad estructural. `#[ ]` es la unidad.
 
 **`try`**
 Protege un bloque; `try EXPR` desenvuelve `Result` o nulos con retorno temprano.

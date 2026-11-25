@@ -144,7 +144,7 @@ no tienen forma JSON y `Json.stringify` lanza. El parseo de tiempo es estricto
 import { Json } from "std:encoding"
 import { fromISO, toISOString } from "std:time"
 
-const albaran = Json.parse<{ id: int; cliente: str }>(
+const albaran = Json.parse<#{ id: int, cliente: str }>(
     "{\"id\": 7, \"cliente\": \"Taller Ruiz\"}")
 print(albaran.cliente)  // Taller Ruiz
 print(toISOString(fromISO("2024-02-29T12:00:00Z")))

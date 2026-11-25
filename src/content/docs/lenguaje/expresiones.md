@@ -40,7 +40,7 @@ números y cadenas.
 Los backticks interpolan con `${...}` y admiten varias líneas:
 
 ```ts
-const usuario = { nombre: "Ada", edad: 36 }
+const usuario = #{ nombre: "Ada", edad: 36 }
 print(`hola ${usuario.nombre}, tienes ${usuario.edad}`)
 // hola Ada, tienes 36
 print(`mayor: ${usuario.edad >= 18}`)  // mayor: true
@@ -74,7 +74,7 @@ print(etiqueta`Destino ${"Burgos"}, peso ${12}kg`)
 original queda intacto:
 
 ```ts
-const ficha = { nombre: "Iker", ruta: 7, turno: "manana" }
+const ficha = #{ nombre: "Iker", ruta: 7, turno: "manana" }
 const cambio = ficha with { turno: "tarde" }
 
 print(cambio.turno)  // tarde
@@ -107,10 +107,11 @@ print((0..4).toArray().length)  // 4
 Indexación con `[]` (arrays, tuplas, `Map`), `.` para campos y métodos:
 
 ```ts
-const mapa = new Map([("a", 1), ("b", 2)])
+const mapa = new Map([#["a", 1], #["b", 2]])
 print(mapa["a"])      // 1
 print("b" in mapa)    // true
 print("z" in mapa)    // false
 ```
 
-`in` también pregunta pertenencia en `Set` y claves de registro.
+`in` pregunta pertenencia en `Map` y claves de registro (`in` no vale en
+`Set`: ahí es `.has`).

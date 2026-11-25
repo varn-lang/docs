@@ -315,9 +315,8 @@ NewCallee     = "new" NewCallee | Primary { "." Name | "[" Expression "]" } ;
 ```text
 Primary       = Literal
               | Identifier | "_" | "this" | "super"
-              | "(" ")"                                  (* tupla vacía / unit *)
-              | "(" SeqExpression ")"
-              | ArrayLiteral | ObjectLiteral | TupleLiteral | RecordLiteral
+              | "(" Expression ")"                         (* solo agrupación *)
+              | ArrayLiteral | TupleLiteral | RecordLiteral | ObjectLiteral
               | Template
               | "new" NewCallee [ TypeArgs ] [ Arguments ]
               | FunctionExpr | ClassExpr
@@ -329,9 +328,9 @@ Literal       = IntLiteral | FloatLiteral | BigIntLiteral | DecimalLit | BinLit 
               | "true" | "false" | "null" ;
 
 ArrayLiteral  = "[" { "," | [ "..." ] AssignExpr [ "," ] } "]" ;      (* huecos permitidos *)
-TupleLiteral  = "(" [ AssignExpr "," [ AssignExpr { "," AssignExpr } [ "," ] ] ] ")" ;
-RecordLiteral = "#" ObjectLiteral ;
-ObjectLiteral = "{" ObjectBody "}" ;
+TupleLiteral  = "#[" [ AssignExpr { "," AssignExpr } [ "," ] ] "]" ;       (* #[ ] es la unidad *)
+RecordLiteral = "#" "{" ObjectBody "}" ;                                  (* #{...} *)
+ObjectLiteral = "{" ObjectBody "}" ;                                      (* struct: solo con tipo nominal *)
 ObjectBody    = { ObjectProp [ "," ] } ;
 ObjectProp    = "..." AssignExpr
               | [ "async" ] [ "*" ] PropKey Params [ ":" Type ] Block        (* método *)
@@ -352,15 +351,15 @@ exploración previa (`could_be_arrow`) y un intento con retroceso.
 ### `match`
 
 ```text
-MatchExpr     = "match" ( "(" Expression ")" | Binary ) "{" { MatchCase } "}" ;
+MatchExpr     = "match" "(" Expression ")" "{" { MatchCase } "}" ;   (* un solo sujeto; para tupla: `match (#[a, b])` *)
 MatchCase     = MatchPattern { "|" MatchPattern } [ "if" Conditional ] "=>" ( Block | Expression ) [ "," ] ;
 MatchPattern  = "_"
               | Identifier "(" [ MatchPattern { "," MatchPattern } ] ")"   (* variante con payload posicional *)
               | Identifier "{" [ Field { "," Field } [ "," "..." ] ] "}"   (* variante con payload nombrado *)
               | Identifier "." Identifier                                  (* Enum.Miembro *)
-              | "(" MatchPattern "," [ MatchPattern { "," MatchPattern } ] ")"  (* tupla *)
-              | "[" [ MatchPattern { "," MatchPattern } ] [ "..." [ Identifier ] ] "]"  (* array *)
-              | "{" Field { "," Field } [ "," "..." ] "}"                  (* record: objeto, struct o clase *)
+              | "#[" [ MatchPattern { "," MatchPattern } ] [ "..." [ Identifier ] ] "]"  (* tupla *)
+              | "[" [ MatchPattern { "," MatchPattern } ] [ "..." [ Identifier ] ] "]"   (* array *)
+              | "#{" Field { "," Field } [ "," "..." ] "}"                  (* record *)
               | Identifier
               | Primary ;                                                  (* literal *)
 Field         = Identifier [ ":" MatchPattern ] ;
@@ -371,9 +370,9 @@ lea `=>` como separador del brazo.
 
 Los patrones se anidan sin límite y cada sub-patrón se comprueba de verdad:
 
-- `Circle(1.0)` solo casa con un círculo de radio `1.0`; `Rect { h }` liga el campo **por nombre**, no por posición.
-- Una tupla `(a, b)` exige una tupla de esa aridad (`VN3016`); `[a, b]` exige un array (`VN3001`). Un array sin `...` casa por longitud exacta; con `...` por longitud mínima, y `...r` liga el resto.
-- Un record `{ x, y: 0 }` lee campos por nombre sobre cualquier tipo con esos campos (`VN3004` si no existen).
+- `Circle(1.0)` solo casa con un círculo de radio `1.0`; `Rect { h }` liga el campo **por nombre**, no por posición (los patrones de variante conservan `{...}`; el `#` es para records).
+- Una tupla `#[a, b]` exige una tupla de esa aridad (`VN3016`); `[a, b]` exige un array (`VN3001`). Un array sin `...` casa por longitud exacta; con `...` por longitud mínima, y `...r` liga el resto.
+- Un record `#{ x, y: 0 }` lee campos por nombre sobre cualquier tipo con esos campos (`VN3004` si no existen).
 - Exhaustividad: un brazo cubre una variante solo si sus sub-patrones son irrefutables; las combinaciones de tuplas y variantes anidadas se resuelven con el algoritmo de matrices de patrones. Booleanos dentro de tuplas y literales numéricos siguen necesitando un brazo `_`.
 
 ### Patrones de destructuración
@@ -381,7 +380,8 @@ Los patrones se anidan sin límite y cada sub-patrón se comprueba de verdad:
 ```text
 Pattern       = Identifier | "_"
               | "[" { Pattern [ "=" Expression ] [ "," ] } [ "..." Pattern ] "]"
-              | "{" { PatProp [ "," ] } [ "..." Pattern ] "}"
+              | "#[" { Pattern [ "=" Expression ] [ "," ] } [ "..." Pattern ] "]"
+              | "#{" { PatProp [ "," ] } [ "..." Pattern ] "}"
               | "..." Pattern ;
 PatProp       = Name ( ":" Pattern | "as" Identifier )? [ "=" Expression ] ;
 ```
@@ -411,18 +411,17 @@ ArrayType     = PrimaryType { "[" "]" | "[" Type "]" | "?" } ;        (* T[] , T
 
 PrimaryType   = Name { "." Identifier } [ TypeArgs ]                  (* nombrado / genérico *)
               | "this"
-              | "keyof" ArrayType
-              | "infer" Identifier
               | "null" | "void"
               | LiteralType
               | TemplateType
               | "(" ")" "=>" Type                                     (* función sin parámetros *)
               | "(" FnTypeParam { "," FnTypeParam } ")" "=>" Type
               | "(" Type ")"                                          (* agrupación *)
-              | "[" [ Type { "," Type } ] "]"                         (* tupla *)
-              | "#" "[" [ Type { "," Type } ] "]"                     (* tupla inmutable *)
-              | "{" { InterfaceMember [ ";" | "," ] } "}"             (* tipo objeto *)
-              | "{" [ "readonly" ] "[" Identifier "in" Type "]" [ "?" ] ":" Type "}" ;  (* mapeado *)
+              | "#[" [ Type { "," Type } [ "," ] ] "]"                (* tupla; `#[]` es la unidad *)
+              | "#{" [ RecordField { "," RecordField } [ "," ] ] "}"  (* record *)
+              | "#{" [ "readonly" ] "[" Identifier "in" Type "]" [ "?" ] ":" Type "}" ;  (* mapeado *)
+
+RecordField   = Identifier [ "?" ] ":" Type ;
 
 FnTypeParam   = [ "..." ] [ Identifier ":" ] Type ;
 LiteralType   = IntLiteral | "-" IntLiteral | StrLiteral | CharLiteral | "true" | "false" ;

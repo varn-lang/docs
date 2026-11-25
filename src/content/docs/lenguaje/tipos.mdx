@@ -97,18 +97,19 @@ documentar intención (`type UsuarioId = str`).
 
 ## Tuplas y registros
 
-La tupla agrupa valores heterogéneos de tamaño fijo; se indexa por posición:
+La tupla agrupa valores heterogéneos de tamaño fijo con `#[...]`; se indexa
+por posición (`#[]` es la unidad):
 
 ```ts
-const par: (int, str) = (1, "uno")
+const par: #[int, str] = #[1, "uno"]
 print(par[0])  // 1
 print(par[1])  // uno
 ```
 
-El registro agrupa por nombre; la interfaz le pone contrato:
+El registro agrupa por nombre con `#{...}`; la interfaz le pone contrato:
 
 ```ts
-const registro = { nombre: "Ada", edad: 36 }
+const registro = #{ nombre: "Ada", edad: 36 }
 print(registro.nombre)  // Ada
 
 interface Direccion {
@@ -202,7 +203,7 @@ print(Forma.Circulo(2.0).area())  // 12.56636
 
 - **Array**: `[1, 2, 3]`, tipo `int[]` o `Array<int>`. `.length`, `.map`, `.filter`,
   `.reduce`, `.find`, `.includes`, `.slice`, `.join`, `.concat`.
-- **Map**: `new Map([("a", 1), ("b", 2)])`, tipo `Map<str, int>`. `.get(k)`,
+- **Map**: `new Map([#["a", 1], #["b", 2]])`, tipo `Map<str, int>`. `.get(k)`,
   `.set(k, v)`, `.has(k)`, `.delete(k)`, `.clear()`, `.size`, `.keys()`,
   `.values()`; también `m[k]` y `k in m`. Nunca un literal de objeto: `{...}` es
   registro, no `Map`.
@@ -266,7 +267,7 @@ const lista: int[] = [1, 2, 3]
 print(lista.length)              // 3
 print(lista.map((n) => n * 2))   // [2, 4, 6]
 
-const edades = new Map([("ann", 30)])
+const edades = new Map([#["ann", 30]])
 print(edades.get("ann"))         // 30
 print("ann" in edades)           // true
 ```

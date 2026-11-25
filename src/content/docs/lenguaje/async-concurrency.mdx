@@ -151,7 +151,7 @@ export async function parteWorker(tx: Sender<str>, nombre: str, cantidad: int): 
 }
 ```
 
-Programa principal. Ojo: los argumentos van en **tupla** `(a, b)`, no en array `[a, b]` (la tupla conserva cada tipo; el array los une y no compila):
+Programa principal. Ojo: los argumentos van en **tupla** `#[a, b]`, no en array `[a, b]` (la tupla conserva cada tipo; el array los une y no compila):
 
 ```ts
 import { spawnIsolate, channel } from "std:task"

@@ -61,7 +61,7 @@ print(1 << 4 == 16)  // true
 ```
 
 Soporta notación decimal. `0xFF` (hex), `0b101` (binario) y `0o17` (octal)
-valen 255, 5 y 15; `_` separa dígitos (`1_000_000`). Las operaciones son: `+`, `-`, `*`, `/`, `%`, `**` (potencia), `&`, `|`, `^`, `~`, `<<`, `>>`.
+valen 255, 5 y 15; `_` separa dígitos (`1_000_000`). Las operaciones son: `+`, `-`, `*`, `/`, `%`, `**` (potencia), `&`, `|`, `^`, `~`, `<<`, `>>`, `>>>`. `>>` y `>>>` se parten cuando cierran argumentos de tipo (`Map<K, List<V>>`).
 
 ### 4.2 Literales flotantes (`float`)
 
