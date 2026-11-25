@@ -90,7 +90,25 @@ print(Uuid.isValid(Uuid.v4()))  // true
 print(new Duration(5000).seconds)  // 5
 ```
 - **`std:math`**: avanzada (`sin`, `cos`, `sqrt`).
-- **`std:collections`**: `PriorityQueue`, `LRUCache`.
+- **`std:collections`**: `List`, `Stack`, `Queue`, `PriorityQueue`, `LRUCache`.
+
+```ts
+import { Stack } from "std:collections/stack"
+
+const bandeja = new Stack<str>()
+bandeja.push("tornillos")
+bandeja.push("tuercas")
+print(bandeja.pop())  // tuercas (LIFO)
+```
+
+- **`std:compress`**: `Compress` (gzip/deflate), `Tar`, `Zip`.
+
+```ts
+import { Compress } from "std:compress/gzip"
+
+const datos = Compress.gzip("tornillos:120")
+print(Compress.gunzip(datos).length > 0)  // true
+```
 - **`std:markdown`**: parseo y render (`Markdown.render`, `slugify`,
   `extractHeadings`).
 - **`std:compress`**: compresión y binario.
@@ -131,7 +149,7 @@ print(toISOString(fromISO("2024-02-29T12:00:00Z")))
 - **`std:ui`**: ventanas y widgets (headless por defecto; `VN_UI_REAL=1` para real).
 - **`std:gpu`**: cómputo.
 - **`std:cli`**: color, tablas y prompts.
-- **`std:log`**: niveles y destinos.
+- **`std:log`**: niveles y destinos: `trace`, `debug`, `info`, `warn`, `error`, o `getLogger(nombre, nivel)`.
 
 ## Herramientas
 
