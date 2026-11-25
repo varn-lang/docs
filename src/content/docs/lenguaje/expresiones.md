@@ -1,0 +1,68 @@
+---
+title: "Expresiones"
+description: "Operadores, precedencia, plantillas, pipe, rangos y acceso en Varn, con ejemplos verificados."
+---
+
+## Aritmética y comparación
+
+```ts
+print(2 + 3 * 4)    // 14 (`*` antes que `+`)
+print((2 + 3) * 4)  // 20
+print(10 % 3)       // 1
+print(2 ** 10)      // 1024
+```
+
+Comparar es con `==` y `!=` (por valor; no existen `===` ni `!==`):
+
+```ts
+print("abc" == "abc")  // true
+print("abc" != "def")  // true
+```
+
+`&&`, `||` y `!` son lógicos con cortocircuito; `<`, `<=`, `>`, `>=` ordenan
+números y cadenas.
+
+## Plantillas
+
+Los backticks interpolan con `${...}` y admiten varias líneas:
+
+```ts
+const usuario = { nombre: "Ada", edad: 36 }
+print(`hola ${usuario.nombre}, tienes ${usuario.edad}`)
+// hola Ada, tienes 36
+print(`mayor: ${usuario.edad >= 18}`)  // mayor: true
+```
+
+## `|>` (pipe) y rangos
+
+`|>` pasa el valor de la izquierda como primer argumento de la derecha:
+
+```ts
+const doblar = (n: int) => n * 2
+print(5 |> doblar)             // 10
+print(15 |> doblar |> doblar)  // 60
+```
+
+`a..b` (excluido) y `a..=b` (incluido) construyen rangos:
+
+```ts
+const r = 0..5
+print(r.start)       // 0
+print(r.end)         // 5
+print(r.length)      // 5
+print(r.contains(3)) // true
+print((0..4).toArray().length)  // 4
+```
+
+## Acceso y pertenencia
+
+Indexación con `[]` (arrays, tuplas, `Map`), `.` para campos y métodos:
+
+```ts
+const mapa = new Map([("a", 1), ("b", 2)])
+print(mapa["a"])      // 1
+print("b" in mapa)    // true
+print("z" in mapa)    // false
+```
+
+`in` también pregunta pertenencia en `Set` y claves de registro.
