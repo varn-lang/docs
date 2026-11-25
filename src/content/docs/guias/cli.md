@@ -1,12 +1,11 @@
 ---
 title: "Referencia del CLI"
+description: "Todos los comandos de vn, permisos, manifiesto y variables de entorno."
 sidebar:
   order: 2
 ---
-# Referencia del CLI `vn`
 
-Fuente: `crates/vn-cli/src/cli.rs` (clap). `vn <comando> --help` es la referencia
-viva; esta página la resume.
+`vn <comando> --help` es la referencia viva; esta página la resume.
 
 ## Ejecutar y comprobar
 
@@ -24,7 +23,7 @@ viva; esta página la resume.
 
 Sin ningún `--allow-*` el programa corre con todos los permisos. Con alguno, solo
 lo pedido. `--sandbox` lo niega todo. Detalle en
-[`HOST_BOUNDARY_SPEC.md`](/arquitectura/host-boundary-spec/).
+[frontera con el host](/arquitectura/host-boundary-spec/).
 
 `-A/--allow-all`, `--allow-read[=PATHS]`, `--allow-write[=PATHS]`,
 `--allow-net[=HOSTS]`, `--allow-env[=VARS]`, `--allow-ffi`, `--allow-ui`,
@@ -85,6 +84,7 @@ para el `std` de `vn.toml`. `vn task` entra en la raíz del proyecto después de
 | `lsp` | `vn lsp [-p PORT] [--tcp HOST:PORT] [--stdio]` (stdio por defecto) |
 | `dap` | `vn dap` (adaptador de depuración por stdio) |
 | `completions` | `vn completions bash\|zsh\|fish\|power-shell\|elvish` |
+| `explain` | `vn explain CODE` (explica un código de diagnóstico `VNxxxx`) |
 
 ## Variables de entorno
 
