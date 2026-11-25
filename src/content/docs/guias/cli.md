@@ -18,13 +18,13 @@ viva; esta página la resume.
 | `repl` | `vn repl [--debug-bytecode] [permisos]` | Bucle interactivo; cada línea es un programa aparte |
 | `test` | `vn test [PATH] [-f FILTER] [-j JOBS] [--fail-fast] [-v] [permisos]` | Ejecuta cada `.vn` de PATH (por defecto `tests/`, un nivel). PATH admite globs (`tests/*jit*.vn`); cada fichero corre aislado en su propio directorio temporal, así que los tests en paralelo no comparten disco |
 | `bench` | `vn bench [FILE] [-e CODE] [--runs N=10] [--show-output] [-v] [--all-rows] [--min-clif-coverage PCT] [permisos]` | Tiempos por fase; `--min-clif-coverage` falla si la cobertura JIT queda por debajo |
-| `debug` | `vn debug [FILE] [-e CODE] [-p PHASE=all] [--fn NAME] [--list-phases] [--natives] [permisos]` | Inspección por fase; `--natives` imprime la tabla de operaciones nativas; ver [`CLI_INSPECT.md`](../cli_inspect/) |
+| `debug` | `vn debug [FILE] [-e CODE] [-p PHASE=all] [--fn NAME] [--list-phases] [--natives] [permisos]` | Inspección por fase; `--natives` imprime la tabla de operaciones nativas; ver [inspección](/guias/inspeccion/) |
 
 ### Permisos (`run`, `eval`, `repl`, `test`, `debug`, `bench`)
 
 Sin ningún `--allow-*` el programa corre con todos los permisos. Con alguno, solo
 lo pedido. `--sandbox` lo niega todo. Detalle en
-[`HOST_BOUNDARY_SPEC.md`](../arquitectura/host_boundary_spec/).
+[`HOST_BOUNDARY_SPEC.md`](/arquitectura/host_boundary_spec/).
 
 `-A/--allow-all`, `--allow-read[=PATHS]`, `--allow-write[=PATHS]`,
 `--allow-net[=HOSTS]`, `--allow-env[=VARS]`, `--allow-ffi`, `--allow-ui`,

@@ -11,7 +11,7 @@ Colección de ejemplos completos extraídos directamente de los archivos de prue
 
 ## 01 — Aritmética (`tests/arithmetic.test.vn`)
 
-```vn
+```ts
 assertTrue("int add",          1 + 2 === 3)
 assertTrue("int sub negative", 3 - 5 === -2)
 assertTrue("int mul zero",     42 * 0 === 0)
@@ -33,7 +33,7 @@ assertTrue("right shift",      64 >> 2 === 16)
 
 ## 02 — Booleanos (`tests/boolean.test.vn`)
 
-```vn
+```ts
 assertTrue("and short-circuit", (false && (1/0 === 0)) === false)
 assertTrue("or short-circuit",  true  || (1/0 === 0) === true)
 assertTrue("not not",           !!true === true)
@@ -46,7 +46,7 @@ assertTrue("triple eq null",    null === null)
 
 ## 03 — Cadenas de Texto (`tests/strings.test.vn`)
 
-```vn
+```ts
 const s = "  Hello, World!  "
 assertTrue("trim",           s.trim() === "Hello, World!")
 assertTrue("toUpperCase",    "hello".toUpperCase() === "HELLO")
@@ -74,7 +74,7 @@ assertTrue("str.join sep",   str.join(["a", "b", "c"], "-") === "a-b-c")
 
 ## 04 — Template Literals (`tests/templates.test.vn`)
 
-```vn
+```ts
 const tval = 42
 assertTrue("simple template",   `answer = ${tval}` === "answer = 42")
 assertTrue("expr in template",  `${tval * 2}` === "84")
@@ -86,7 +86,7 @@ assertTrue("template + concat", `a${1 + 1}b` + "c" === "a2bc")
 
 ## 05 — Arrays (`tests/arrays.test.vn`)
 
-```vn
+```ts
 const nums = [3, 1, 4, 1, 5, 9, 2, 6]
 assertTrue("length",  nums.length === 8)
 assertTrue("indexOf", nums.indexOf(5) === 4)
@@ -123,7 +123,7 @@ assertTrue("Array<T> to T[]", explicitBracket[1] === 20)
 
 ## 06 — Destructuring (`tests/destructuring.test.vn`)
 
-```vn
+```ts
 const obj1 = { a: 1, b: 2, c: 3 }
 const { a, b } = obj1
 assertTrue("obj destr basic", a === 1 && b === 2)
@@ -149,7 +149,7 @@ assertTrue("obj spread z", ext.z === 3)
 
 ## 07 — Closures (`tests/closures.test.vn`)
 
-```vn
+```ts
 function makeAdder(n: int): (a: int) => int {
     return (x: int) => x + n
 }
@@ -178,7 +178,7 @@ assertTrue("compose", doubleInc(4) === 10)
 
 ## 08 — Null Safety (`tests/null-safety.test.vn`)
 
-```vn
+```ts
 interface Profile { name: str; address?: Address }
 
 const p1: Profile? = { name: "Alice", address: { city: "NY" } }
@@ -197,7 +197,7 @@ assertTrue("?? chained",        (null ?? null ?? 7) === 7)
 
 ## 09 — Control de Flujo (`tests/control-flow.test.vn`)
 
-```vn
+```ts
 function classify(n: int): str {
     return n < 0 ? "neg" : n === 0 ? "zero" : "pos"
 }
@@ -239,7 +239,7 @@ assertTrue("for-in key count", keyCount === 3)
 
 ## 10 — Match (`tests/match.test.vn`)
 
-```vn
+```ts
 function describeNum(n: int): str {
     return match (n) {
         0 => "zero",
@@ -256,7 +256,7 @@ assertTrue("match other", describeNum(99) === "other")
 
 ## 11 — Manejo de Errores (`tests/errors.test.vn`)
 
-```vn
+```ts
 // try/catch
 try {
     throw new TypeError("bad type")
@@ -286,7 +286,7 @@ assertTrue("finally ran",          finallyRan)
 
 ## 16 — Enums (`tests/enums.test.vn`)
 
-```vn
+```ts
 enum Direction { North, South, East, West }
 enum HttpMethod { GET = 0, POST = 1, PUT = 2, DELETE = 3 }
 
@@ -309,7 +309,7 @@ function describeDir(d: Direction): str {
 
 ## 19 — Pipeline (`tests/pipeline.test.vn`)
 
-```vn
+```ts
 assertTrue("pipe simple",      5 |> double2 === 10)
 assertTrue("pipe placeholder", 7 |> addN(_, 3) === 10)
 assertTrue("pipe multi _",     4 |> addN(_, _) === 8)
@@ -322,7 +322,7 @@ assertTrue("pipe chained", piped === 12)
 
 ## 20 — Generadores (`tests/generators.test.vn`)
 
-```vn
+```ts
 function* range_gen(start: int, end: int) {
     let i = start
     while (i < end) { yield i; i = i + 1 }
@@ -348,7 +348,7 @@ assertTrue("fib gen [7]", fibs[7] === 13)
 
 ## 21 — Async/Await (`tests/async.test.vn`)
 
-```vn
+```ts
 import { sleep, TaskGroup, spawn, parallel } from "std:task"
 
 async function asyncAdd(a: int, b: int): int { return a + b }
@@ -371,7 +371,7 @@ await runAsync()
 
 ## 25 — Extension Methods (`tests/extensions.test.vn`)
 
-```vn
+```ts
 extension StringUtils on str {
     shout(): str { return this + "!" }
     times(n: int): str {
@@ -399,7 +399,7 @@ assertTrue("int clamp lo", (2).clamp(5, 10) === 5)
 
 ## 41 — Enums Avanzados (`tests/advanced-enums.test.vn`)
 
-```vn
+```ts
 // Payload variant
 enum Token {
     Identifier(name: str),
@@ -442,7 +442,7 @@ assertTrue("generic enum Ok", valOk === 42)
 
 ## 47 — Isolates (`tests/isolates-multithread.test.vn`)
 
-```vn
+```ts
 import { spawnIsolate, channel, Sender, Receiver } from "std:task"
 
 export async function workerMain(rx: Receiver<ValueMsg>, tx: Sender<int>) {
@@ -462,7 +462,7 @@ await h1.join()
 
 ## 69 — Tuples y Structs (`tests/tuples-structs.test.vn`)
 
-```vn
+```ts
 let t1 = (1, "hello", true)
 assertTrue("tuple elem 0", t1[0] == 1)
 assertTrue("tuple length", t1.length == 3)
@@ -485,7 +485,7 @@ assertTrue("nested eq true", nested1 == nested2)
 
 ## 86 — Tagged Templates (`tests/tagged-templates.test.vn`)
 
-```vn
+```ts
 function customTag(strings: str[], ...values: dynamic[]): str {
     let res = ""
     for (let i = 0; i < strings.length; i = i + 1) {
@@ -508,7 +508,7 @@ let rows = db.sql`SELECT * FROM users WHERE role = ${targetRole} AND active = ${
 
 ## 87 — Primary Constructors y `??=` (`tests/primary-constructors-nullish-assign.test.vn`)
 
-```vn
+```ts
 // C# style primary constructor
 class User(public id: int, public name: str, private role: str = "guest") {
     greet(): str { return `User #${this.id}: ${this.name} [${this.role}]` }
@@ -533,7 +533,7 @@ assertEqual(a, 42)
 
 ## 88 — Range Indexing (`tests/range-indexing.test.vn`)
 
-```vn
+```ts
 let text = "Hello, World!"
 let greeting = text[0..5]
 assertEqual(greeting, "Hello")
@@ -556,7 +556,7 @@ assertEqual(picked[0], "banana")
 
 ## 89 — Raw Strings y `with` (`tests/raw-strings-and-with-expressions.test.vn`)
 
-```vn
+```ts
 // Raw String Literals
 let jsonStr = """{
   "name": "Varn",

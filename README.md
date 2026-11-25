@@ -1,38 +1,51 @@
 # varn-docs — página oficial y documentación de Varn
 
-Sitio Astro + Starlight (bilingüe es/en). Es es el idioma por defecto; en vive bajo `/en/`.
+Sitio [Blume](https://useblume.dev) (antes Astro Starlight, migrado el 2026-11-25;
+ver commit `baseline pre-blume`). Es es el idioma por defecto; en vive bajo `/en/`.
 
 ## Comandos (usar `pnpm`, nunca `npm`)
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:4321
-pnpm build    # compila a dist/
+pnpm dev       # http://localhost:4321
+pnpm build     # compila a dist/
 pnpm preview
+pnpm blume validate --strict  # enlaces, anclas, redirects; debe pasar en verde
 ```
 
 ## Estructura
 
+- `blume.config.ts` — título, descripción, `content.root`, i18n es/en, `github`,
+  `deployment.site` (Pages). Solo lo declarado; el resto son defaults de Blume.
 - `src/content/docs/` — contenido español (idioma por defecto).
-  - `guias/` — primeros pasos, instalación, CLI, inspección, estabilidad, roadmap.
+  - `guias/` — primeros pasos, instalación, cli, inspección, estabilidad, roadmap.
   - `lenguaje/` — especificación del lenguaje (migrada de `varn-lang/docs/lang/`).
   - `arquitectura/` — arquitectura del compilador/VM/JIT (migrada de `varn-lang/docs/internals/`).
-- `src/content/docs/en/` — espejo inglés. Traducido: landing, primeros pasos, instalación.
-  El resto son stubs ("Translation in progress" → enlazan a la página española).
-- `astro.config.mjs` — locales, sidebar (autogenerate por sección), social.
-- `site` es `https://varn-lang.github.io/varn-docs/` (Pages del repo `varn-lang/varn-docs`).
-  Si el dominio cambia, es una línea en `astro.config.mjs`.
-
-## Resaltado de código
-
-Los bloques ` ```vn ` se resaltan como TypeScript (alias temporal en
-`markdown.shikiConfig.langAlias` de `astro.config.mjs`) y los ` ```ebnf `
-como texto plano. El TODO es registrar la gramática TextMate real de
-`varn-extension/syntaxes/vn.tmLanguage.json` como lenguaje `vn` y quitar el alias.
+  - Cada sección lleva su `meta.ts` (título con acentos + icono Lucide + orden);
+    cada idioma espeja el suyo (`en/*/meta.ts`).
+- `src/content/docs/en/` — espejo inglés. Traducido de verdad: landing, primeros
+  pasos, instalación. El resto **no existe como archivo**: Blume sirve el fallback
+  español automáticamente (canónico al original, fuera del índice en inglés).
+- `public/favicon.svg` — favicon (Blume lo detecta por nombre).
 
 ## Reglas de contribución
 
-- Fuente de verdad: `varn-lang/docs/` y el código. Si la doc contradice al código, manda el código.
-- Cada página necesita `title` en el frontmatter (lo exige Starlight).
-- Los stubs `en/` se reemplazan por traducción real, nunca se borran sin traducir.
-- No commitear `node_modules/` ni `dist/` (ver `.gitignore`).
+- Fuente de verdad: `varn-lang/docs/` ya no existe (ver `docs/README.md` allí);
+  el código manda. Si la doc contradice al código, manda el código.
+- Cada página necesita `title` en el frontmatter (esquema estricto: claves
+  desconocidas rompen el build).
+- Enlaces internos en raíz (`/guias/instalacion/`): Blume los mueve al locale
+  (`/en/...`) solo. No usar relativos `../`.
+- Los bloques ` ```ts ` con código Varn son TypeScript por resaltado (no hay
+  gramática Shiki para `vn`; ver TODO abajo). ` ```text ` para EBNF y salida plana.
+- `blume translate` rellena traducciones pendientes; `blume translate --check`
+  en CI falla si el español avanza sin su traducción.
+- No commitear `node_modules/`, `dist/` ni `.blume/` (ver `.gitignore`).
+
+## TODO editorial (la migración trajo el contenido tal cual)
+
+- Reescribir las páginas (bilingüe real con `blume translate --check` en CI).
+- Registrar la gramática TextMate de `varn-extension/syntaxes/vn.tmLanguage.json`
+  como lenguaje Shiki propio y revertir los fences `ts` a `vn`.
+- Dominio final: hoy `site` apunta a `https://varn-lang.github.io/varn-docs/`
+  (Pages del futuro repo `varn-lang/varn-docs`, aún sin crear).

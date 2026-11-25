@@ -1,0 +1,80 @@
+{
+  "hash": "a097d880",
+  "configHash": "a1823e3c",
+  "lockfileHash": "4daa7356",
+  "browserHash": "27314cb6",
+  "optimized": {
+    "astro > aria-query": {
+      "src": "../../../../../node_modules/.pnpm/aria-query@5.3.2/node_modules/aria-query/lib/index.js",
+      "file": "astro_n_aria-query.js",
+      "fileHash": "c1e8f373",
+      "needsInterop": true
+    },
+    "astro > axobject-query": {
+      "src": "../../../../../node_modules/.pnpm/axobject-query@4.1.0/node_modules/axobject-query/lib/index.js",
+      "file": "astro_n_axobject-query.js",
+      "fileHash": "b424498e",
+      "needsInterop": true
+    },
+    "astro > html-escaper": {
+      "src": "../../../../../node_modules/.pnpm/html-escaper@3.0.3/node_modules/html-escaper/esm/index.js",
+      "file": "astro_n_html-escaper.js",
+      "fileHash": "9aea283d",
+      "needsInterop": false
+    },
+    "astro/runtime/client/dev-toolbar/entrypoint.js": {
+      "src": "../../../../../node_modules/.pnpm/astro@7.4.13_@types+node@22_c5de0453cb9acac5f6e6552697f72e10/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+      "file": "astro_runtime_client_dev-toolbar_entrypoint__js.js",
+      "fileHash": "f0803a80",
+      "needsInterop": false
+    },
+    "blume > @orama/orama": {
+      "src": "../../../../../node_modules/.pnpm/@orama+orama@3.1.18/node_modules/@orama/orama/dist/browser/index.js",
+      "file": "blume_n_@orama_orama.js",
+      "fileHash": "ce730b9e",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "astro-CsBLwGME": {
+      "file": "astro-CsBLwGME.js",
+      "isDynamicEntry": true
+    },
+    "audit-DjdeLjUQ": {
+      "file": "audit-DjdeLjUQ.js",
+      "isDynamicEntry": true
+    },
+    "highlight-Cn6jKIeS": {
+      "file": "highlight-Cn6jKIeS.js",
+      "isDynamicEntry": false
+    },
+    "icons-BjJZmezA": {
+      "file": "icons-BjJZmezA.js",
+      "isDynamicEntry": false
+    },
+    "rolldown-runtime-C-UrYobY": {
+      "file": "rolldown-runtime-C-UrYobY.js",
+      "isDynamicEntry": false
+    },
+    "settings-BWFFuQ4U": {
+      "file": "settings-BWFFuQ4U.js",
+      "isDynamicEntry": true
+    },
+    "toolbar-C62towNe": {
+      "file": "toolbar-C62towNe.js",
+      "isDynamicEntry": true
+    },
+    "ui-library-VGLyE8q4": {
+      "file": "ui-library-VGLyE8q4.js",
+      "isDynamicEntry": true
+    },
+    "window-tXCsZgUB": {
+      "file": "window-tXCsZgUB.js",
+      "isDynamicEntry": false
+    },
+    "xray-D834YUZf": {
+      "file": "xray-D834YUZf.js",
+      "isDynamicEntry": true
+    }
+  }
+}

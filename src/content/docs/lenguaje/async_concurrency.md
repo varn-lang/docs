@@ -11,7 +11,7 @@ title: "Varn Language — Concurrencia Asíncrona"
 
 ### Funciones asíncronas
 
-```vn
+```ts
 import { sleep, spawn, parallel } from "std:task"
 // tests/async.test.vn
 
@@ -38,7 +38,7 @@ await runAsync()   // top-level await en módulo
 
 ### Manejo de errores en async
 
-```vn
+```ts
 async function asyncError(): str {
     try {
         throw new Error("async fail")
@@ -54,7 +54,7 @@ assertTrue("async catch", r3 === "caught:async fail")
 
 ## 2. `spawn` — Tareas concurrentes
 
-```vn
+```ts
 const h1 = spawn(asyncAdd(1, 2))
 assertTrue("spawn handle await", await h1 === 3)   // tests/async.test.vn
 ```
@@ -63,7 +63,7 @@ assertTrue("spawn handle await", await h1 === 3)   // tests/async.test.vn
 
 ## 3. `parallel` — Ejecución paralela
 
-```vn
+```ts
 const all = await parallel([
     asyncSquare(2),
     asyncSquare(3),
@@ -81,7 +81,7 @@ Ejecuta todas las tareas en paralelo y devuelve los resultados en el mismo orden
 
 ### Combinadores (`Task.all`, `allSettled`, `race`)
 
-```vn
+```ts
 import { Task, delay } from "std:task"
 
 let winner = await Task.race([fastTask, slowTask])   // tests/stdlib-task-combinators.test.vn
@@ -96,7 +96,7 @@ let settled = await Task.allSettled([okTask, errTask])   // tests/stdlib-task-co
 
 ## 4. `TaskGroup` — Grupos de tareas
 
-```vn
+```ts
 using group = new TaskGroup<int>()   // tests/async.test.vn
 const g1 = group.spawn(asyncAdd(7, 8))
 const g2 = group.spawn(asyncAdd(9, 10))
@@ -115,7 +115,7 @@ Timeout en `join(ms)` y mensaje de error: NO-VERIFICADOS (sin test).
 se descartan en vez de seguir consumiendo drive). Los hijos ya completados no
 se ven afectados; `join()` posterior lanza `Error("TaskGroup is cancelled")`.
 
-```vn
+```ts
 using cancelGroup = new TaskGroup<int>()
 const c1 = cancelGroup.spawn(asyncAdd(10, 20))
 cancelGroup.cancel()
@@ -129,7 +129,7 @@ try {
 
 ### Disposición asíncrona (`disposeAsync`, `tests/async.test.vn`)
 
-```vn
+```ts
 using disposeGroup = new TaskGroup<int>()
 const d1 = disposeGroup.spawn(asyncAdd(30, 40))
 await disposeGroup.disposeAsync()
@@ -146,7 +146,7 @@ try {
 
 Un **isolate** es una unidad de ejecución aislada con su propio heap, GC y espacio de memoria. Se comunica con el hilo principal y otros isolates exclusivamente a través de **canales tipados**.
 
-```vn
+```ts
 import { spawnIsolate, channel, Sender, Receiver, ChannelClosed } from "std:task"
 // tests/isolates-multithread.test.vn
 
@@ -168,7 +168,7 @@ await h1.join()
 
 ### Restricciones de `spawnIsolate`
 
-```vn
+```ts
 // Solo funciones top-level exportadas son válidas
 let threwAnon = false
 try {
@@ -188,7 +188,7 @@ try {
 
 ### Worker con múltiples argumentos
 
-```vn
+```ts
 export async function workerArgs(tx: Sender<str>, num: int, text: str, arr: Array<int>, obj: { x: str }) {
     assertTrue("num arg",    num === 42)
     assertTrue("text arg",   text === "hello")
@@ -208,7 +208,7 @@ así el hijo no re-ejecuta la suite. `import.meta.main` es `true` solo en el
 módulo de entrada del proceso; en módulos importados y en los que carga un
 isolate es `false` (`tests/import-meta-main.test.vn`).
 
-```vn
+```ts
 if (import.meta.main) {
     await run()
 }
@@ -218,7 +218,7 @@ if (import.meta.main) {
 
 ## 6. Canales Tipados (`channel`)
 
-```vn
+```ts
 import { channel, ChannelClosed, Sender, Receiver } from "std:task"
 // tests/channels.test.vn
 
@@ -231,7 +231,7 @@ assertTrue("ch recv 2", await ch.rx.receive() === 2)
 
 ### Close y `ChannelClosed`
 
-```vn
+```ts
 const ch = channel<str>(1)
 ch.tx.close()
 let typed = false
@@ -253,7 +253,7 @@ assertTrue("send closed typed", sendClosed)
 
 ### `for await` sobre canal
 
-```vn
+```ts
 const ch = channel<int>(4)
 await ch.tx.send(10)
 await ch.tx.send(20)
@@ -267,7 +267,7 @@ assertTrue("for-await drains", sum === 30)
 
 ### `using` para auto-close del Sender
 
-```vn
+```ts
 const ch = channel<int>(1)
 {
     using tx = ch.tx      // tx.dispose() cierra el canal al salir del bloque
@@ -281,7 +281,7 @@ assertTrue("closed after dispose", closed)
 
 ### Canal cross-isolate
 
-```vn
+```ts
 export async function echoWorker(rx: Receiver<int>, tx: Sender<int>) {
     for await (const v in rx) {
         await tx.send(v * 2)
@@ -304,7 +304,7 @@ await handle.join()
 
 Para comunicaciones con ciclo de vida bien definido:
 
-```vn
+```ts
 enum Msg { Val(int), Exit }
 
 export async function workerDialog(rx: Receiver<Msg>, tx: Sender<int>) {
@@ -330,7 +330,7 @@ await h3.join()
 
 ## 8. `sleep`
 
-```vn
+```ts
 await sleep(1)    // pausa de ~1ms (disponible en pruebas como tests/async.test.vn)
 ```
 
@@ -340,7 +340,7 @@ await sleep(1)    // pausa de ~1ms (disponible en pruebas como tests/async.test.
 
 Varn soporta `await` a nivel de módulo:
 
-```vn
+```ts
 await runAsync()          // tests/async.test.vn
 await runAsyncGenerators()   // tests/async-generators.test.vn
 await testIsolates()         // tests/isolates-multithread.test.vn

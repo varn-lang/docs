@@ -8,11 +8,11 @@ sidebar:
 Documentación del lenguaje escrita **desde la suite**: cada rasgo cita el test de
 `tests/` que lo ejercita. Lo que no tiene test citado no es contrato.
 
-- [`overview.md`](../overview/) — panorama de la suite y rasgos probados.
-- [`specification.md`](../specification/) — índice por área con su test canónico.
-- [`grammar.md`](../grammar/) — gramática formal (EBNF) de léxico, sentencias, expresiones y tipos.
-- [`examples.md`](../examples/) — programas cortos que corren.
-- [`glossary.md`](../glossary/) — términos y palabras clave.
+- [`overview.md`](/lenguaje/overview/) — panorama de la suite y rasgos probados.
+- [`specification.md`](/lenguaje/specification/) — índice por área con su test canónico.
+- [`grammar.md`](/lenguaje/grammar/) — gramática formal (EBNF) de léxico, sentencias, expresiones y tipos.
+- [`examples.md`](/lenguaje/examples/) — programas cortos que corren.
+- [`glossary.md`](/lenguaje/glossary/) — términos y palabras clave.
 
 Convención de los ejemplos: usan `assertTrue("etiqueta", condición)` y
 `assertEqual(a, b)` de `std:test`; se asume

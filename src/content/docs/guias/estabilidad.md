@@ -7,7 +7,7 @@ sidebar:
 
 Varn está en **pre-1.0**. Mientras la versión mayor sea `0`:
 
-- Un cambio incompatible sube la versión *minor* (`0.1` → `0.2`). Se acepta cuando trae una ganancia medible (ver Ley 10 de [`AGENTS.md`](../agents/)).
+- Un cambio incompatible sube la versión *minor* (`0.1` → `0.2`). Se acepta cuando trae una ganancia medible (ver Ley 10 de `AGENTS.md`).
 - Un fix compatible sube la *patch*.
 - Todo cambio incompatible aparece en [`CHANGELOG.md`](https://github.com/varn-lang/varn/blob/main/CHANGELOG.md) bajo `Changed` o `Removed`, con la migración.
 
@@ -15,9 +15,9 @@ Varn está en **pre-1.0**. Mientras la versión mayor sea `0`:
 
 | Superficie | Compromiso |
 |---|---|
-| Sintaxis y semántica del lenguaje ([`docs/lang/`](../lenguaje/indice/)) | Estable dentro de una *edición* |
+| Sintaxis y semántica del lenguaje ([`docs/lang/`](/lenguaje/indice/)) | Estable dentro de una *edición* |
 | Biblioteca estándar `std:*` | Estable salvo módulos marcados `experimental` |
-| CLI (`vn`) | Subcomandos y flags documentados en [`CLI_REFERENCE`](../cli/) |
+| CLI (`vn`) | Subcomandos y flags documentados en [`CLI_REFERENCE`](/guias/cli/) |
 | Formatos internos (bytecode, `std.vnb`, caché JIT) | **No** estables: se invalidan por versión del binario |
 | Crates de Rust | **No** son API pública |
 
@@ -25,7 +25,7 @@ Varn está en **pre-1.0**. Mientras la versión mayor sea `0`:
 
 Los cambios incompatibles del lenguaje posteriores a 1.0 se agrupan en ediciones
 nombradas por año. Un proyecto declara su edición en su manifiesto y el compilador
-acepta las anteriores. Cada edición nueva pasa por el proceso de [`rfcs/`](../rfcs/readme/).
+acepta las anteriores. Cada edición nueva pasa por el proceso de [`rfcs/`](https://github.com/varn-lang/varn/tree/main/rfcs/).
 
 
 

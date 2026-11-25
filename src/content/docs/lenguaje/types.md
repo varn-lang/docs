@@ -42,7 +42,7 @@ Todos son tipos canónicos únicos; **nunca** se aceptan aliases como `string`, 
 
 ### 2.1 Arrays
 
-```vn
+```ts
 const nums: int[] = [3, 1, 4, 1, 5]       // tests/arrays.test.vn
 let explicitGeneric: Array<int> = [10, 20, 30]  // tests/arrays.test.vn
 let explicitBracket: int[] = explicitGeneric     // Asignable mutuamente
@@ -55,7 +55,7 @@ let nested: int[][] = [[1, 2], [3, 4]]           // 2D array
 
 Colecciones heterogéneas inmutables con igualdad estructural:
 
-```vn
+```ts
 let t1 = (1, "hello", true)    // tests/tuples-structs.test.vn
 assertTrue("tuple elem 0", t1[0] == 1)
 assertTrue("tuple length", t1.length == 3)
@@ -68,7 +68,7 @@ assertTrue("tuple eq true", t1 == t2)   // igualdad estructural profunda
 
 Tipo valor nominal con igualdad por contenido (ver `docs/lang/classes_objects.md`, sección Structs):
 
-```vn
+```ts
 struct Release { name: str; version: int }   // tests/tuples-structs.test.vn
 
 let r1 = new Release("Varn", 1)
@@ -95,7 +95,7 @@ Colección asociativa mutable (`tests/map-set.test.vn`,
 `tests/map-literals.test.vn`):
 Un literal `{...}` nunca es un `Map`.
 
-```vn
+```ts
 // Map: colección con clave; el literal {...} es objeto/record
 const scores = new Map([("alice", 95),
     "alice": 95,
@@ -112,14 +112,13 @@ assertTrue("map set dave",    scores["dave"] === 60)
 
 `Map<K, V>` se construye con `new Map` (`tests/map-set.test.vn`, `tests/map-literals.test.vn`):
 
-```vn
+```ts
 const m = new Map<str, int>()
 m.set("a", 1)
 assertTrue("map get", m.get("a") === 1)
 assertTrue("map size", m.size === 1)
 ```
 
-> [!NOTE]
 > `{...}` es objeto/record. Asignar un literal de objeto a un `Map<K, V>` es error de tipos (VN3001). La firma `{ [key: K]: V }` no existe: `VN2022 ForbiddenIndexSignature`, use `Map<K, V>`.
 > La sintaxis `Record<K, V>` está prohibida: use `Map<K, V>` para una colección con clave.
 
@@ -134,7 +133,7 @@ assertTrue("map size", m.size === 1)
 
 ### 2.6 Set
 
-```vn
+```ts
 const set = new Set<str>()
 set.add("x")
 set.add("x")     // duplicado ignorado
@@ -147,7 +146,7 @@ assertTrue("set size dedup", set.size === 2)
 
 El sistema de tipos distingue entre un tipo no-nulo y su versión nulable:
 
-```vn
+```ts
 const a: str? = null       // str | null  (tests/nullable-types.test.vn)
 const b: str? = "hello"
 const f: int?[] = [1, null, 3]   // array de int nulables
@@ -168,7 +167,7 @@ const j: int?[]? = null           // array nulo de int nulables
 
 ## 4. Uniones de Tipos
 
-```vn
+```ts
 type StringOrInt = str | int    // tests/unions.test.vn
 type MaybeStr = str | null
 
@@ -185,7 +184,7 @@ assertTrue("union int branch", processValue(42) === "number: 42")
 
 ### Tipos unión de clases
 
-```vn
+```ts
 type Shape2 = Square2 | Circle2    // tests/unions.test.vn
 
 function totalArea(shapes: Shape2[]): float {
@@ -203,7 +202,7 @@ function totalArea(shapes: Shape2[]): float {
 
 ### 5.1 Enums simples
 
-```vn
+```ts
 enum Direction { North, South, East, West }    // tests/enums.test.vn
 
 const dir: Direction = Direction.North
@@ -213,14 +212,14 @@ assertTrue("enum rawValue", Direction.East.rawValue === 2)
 
 ### 5.2 Enums con valores explícitos
 
-```vn
+```ts
 enum HttpMethod { GET = 0, POST = 1, PUT = 2, DELETE = 3 }   // tests/enums.test.vn
 assertTrue("enum explicit", HttpMethod.POST.rawValue === 1)
 ```
 
 ### 5.3 Enums con payload (ADTs)
 
-```vn
+```ts
 enum Token {                          // tests/advanced-enums.test.vn
     Identifier(name: str),
     Number(value: float),
@@ -237,7 +236,7 @@ assertTrue("named payload", t2.name === "hello")
 
 ### 5.4 Enums con campos compartidos y constructor
 
-```vn
+```ts
 enum HttpStatus {
     Ok(200, "OK"),
     NotFound(404, "Not Found");
@@ -256,7 +255,7 @@ assertTrue("shared field message",     HttpStatus.Ok.message === "OK")
 
 ### 5.5 Enums con métodos y pattern matching en `this`
 
-```vn
+```ts
 enum Shape {
     Circle(radius: float),
     Rectangle(width: float, height: float);
@@ -274,7 +273,7 @@ assertTrue("rect area",   Shape.Rectangle(10.0, 20.0).area() === 200.0)
 
 ### 5.6 Enums genéricos
 
-```vn
+```ts
 enum Result<T, E> {
     Ok(value: T),
     Err(error: E)
@@ -287,7 +286,7 @@ const resOk = Result.Ok<int, str>(42)
 
 ## 6. Interfaces
 
-```vn
+```ts
 interface Printable {            // tests/interfaces.test.vn
     toString(): str
 }
@@ -299,9 +298,9 @@ interface Printable {            // tests/interfaces.test.vn
 
 ## 7. Clases
 
-Ver también [`classes_objects.md`](../classes_objects/).
+Ver también [`classes_objects.md`](/lenguaje/classes_objects/).
 
-```vn
+```ts
 class Animal {                        // tests/classes.test.vn
     name: str
     constructor(n: str) { this.name = n }
@@ -339,7 +338,7 @@ Contratos que se comprueban en la declaración:
 
 ## 8. Generics
 
-```vn
+```ts
 class Box<T> {                        // tests/generics.test.vn
     value: T
     constructor(v: T) { this.value = v }
@@ -358,7 +357,7 @@ assertTrue("generic box map", strBox.get() === "value=10")
 
 Interfaces genéricas:
 
-```vn
+```ts
 interface Comparable<T> {
     compareTo(other: T): int
 }
@@ -369,7 +368,7 @@ interface Comparable<T> {
 `new` deduce los argumentos de tipo de los argumentos del constructor,
 igual que una llamada genérica (tests/generic-instantiation-from-new.test.vn):
 
-```vn
+```ts
 const b = new Box(1)              // Box<int>
 const p = new Pair(1, "uno")      // Pair<int, str>
 const t = new Tagged(5, 7)        // label: L? con un int fija L = int
@@ -412,7 +411,7 @@ Implícitas solo `int → bigint` e `int → decimal` (exactas). Un **literal**
 entero adopta `float`/`decimal`/`bigint` del contexto si es exactamente
 representable (`|n| ≤ 2^53` para `float`). Todo lo demás se escribe con `as`.
 
-```vn
+```ts
 const i: int = 42
 const d: decimal = i          // implícito: exacto
 const bi: bigint = i          // implícito: exacto
@@ -443,7 +442,7 @@ Con `dynamic` la aritmética mezclada `int ⊕ float` se resuelve en runtime a
 
 El checker estrecha automáticamente el tipo dentro de bloques condicionales:
 
-```vn
+```ts
 function processOptional(val: str?): int {
     if (val !== null) {
         return val.length   // val se estrecha a 'str' aquí (tests/control-flow-narrowing.test.vn)
@@ -618,7 +617,7 @@ lo leen y lo cambian.
 
 Tipo dinámico para valores cuya naturaleza se determina en tiempo de ejecución:
 
-```vn
+```ts
 function processTypeof(val: dynamic): str {    // tests/control-flow-narrowing.test.vn
     if (typeof val === "str") {
         return val.toUpperCase()
@@ -633,7 +632,7 @@ function processTypeof(val: dynamic): str {    // tests/control-flow-narrowing.t
 
 ## 12. Rangos
 
-```vn
+```ts
 const r1 = 0..5     // rango exclusivo [0, 5) (tests/ranges.test.vn)
 const r2 = 1..=5    // rango inclusivo [1, 5]
 
@@ -650,7 +649,7 @@ const r3 = Range.from(5, 10)
 
 Indexación directa con rangos en strings y arrays:
 
-```vn
+```ts
 let text = "Hello, World!"
 let greeting = text[0..5]     // "Hello"  (tests/range-indexing.test.vn)
 let greetingInc = text[0..=4] // "Hello"

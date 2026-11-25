@@ -1,22 +1,12 @@
 ---
-title: "Varn"
+title: Varn
 description: Sintaxis de alto nivel, rendimiento de bajo nivel. Documentación oficial del lenguaje Varn.
-template: splash
-hero:
-  tagline: Sintaxis de alto nivel, rendimiento de bajo nivel. Un lenguaje estáticamente tipado con sintaxis familiar, compilado a bytecode de registros con VM propia y JIT.
-  actions:
-    - text: Primeros pasos
-      link: /guias/primeros-pasos/
-      icon: right-arrow
-    - text: Referencia del CLI
-      link: /guias/cli/
-      icon: document
-      variant: minimal
+mode: center
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+Sintaxis de alto nivel, rendimiento de bajo nivel. Un lenguaje estáticamente tipado con sintaxis familiar, compilado a bytecode de registros con VM propia y JIT.
 
-```vn
+```ts
 import { describe, it, expect } from "std:test"
 
 enum Forma { Circulo(float), Rect(float, float) }
@@ -29,17 +19,17 @@ function area(f: Forma): float {
 }
 ```
 
-<CardGrid stagger>
-	<Card title="Guías" icon="rocket">
-		De cero a `vn run`: [primeros pasos](/guias/primeros-pasos/), [instalación](/guias/instalacion/) y [CLI](/guias/cli/).
-	</Card>
-	<Card title="Lenguaje" icon="document">
-		Tipos, funciones, clases, `match`, async y generadores en la [guía del lenguaje](/lenguaje/indice/).
-	</Card>
-	<Card title="Arquitectura" icon="setting">
-		Compilador, TIR, VM y JIT por dentro: [cómo está hecho Varn](/arquitectura/indice/).
-	</Card>
-	<Card title="Estado: pre-1.0" icon="warning">
-		APIs inestables; los cambios incompatibles se anuncian en el [changelog](https://github.com/varn-lang/varn/blob/main/CHANGELOG.md). Ver [estabilidad](/guias/estabilidad/).
-	</Card>
-</CardGrid>
+<CardGroup>
+  <Card title="Primeros pasos" href="/guias/primeros-pasos/" icon="rocket">
+    De cero a `vn run`: instalación, primer programa y tests.
+  </Card>
+  <Card title="Lenguaje" href="/lenguaje/indice/" icon="book-open">
+    Tipos, funciones, clases, `match`, `async` y generadores.
+  </Card>
+  <Card title="Arquitectura" href="/arquitectura/indice/" icon="cpu">
+    Compilador, TIR, VM y JIT por dentro.
+  </Card>
+  <Card title="Estado: pre-1.0" href="/guias/estabilidad/" icon="info">
+    APIs inestables; los cambios incompatibles se anuncian en el changelog.
+  </Card>
+</CardGroup>

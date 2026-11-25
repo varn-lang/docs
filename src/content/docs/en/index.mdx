@@ -1,22 +1,12 @@
 ---
-title: "Varn"
+title: Varn
 description: High-level syntax, low-level performance. Official documentation for the Varn language.
-template: splash
-hero:
-  tagline: High-level syntax, low-level performance. A statically typed language with familiar syntax, compiled to register bytecode with its own VM and JIT.
-  actions:
-    - text: Getting started
-      link: /en/guias/primeros-pasos/
-      icon: right-arrow
-    - text: CLI reference
-      link: /en/guias/cli/
-      icon: document
-      variant: minimal
+mode: center
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+High-level syntax, low-level performance. A statically typed language with familiar syntax, compiled to register bytecode with its own VM and JIT.
 
-```vn
+```ts
 import { describe, it, expect } from "std:test"
 
 enum Shape { Circle(float), Rect(float, float) }
@@ -29,17 +19,17 @@ function area(s: Shape): float {
 }
 ```
 
-<CardGrid stagger>
-	<Card title="Guides" icon="rocket">
-		From zero to `vn run`: [getting started](/en/guias/primeros-pasos/), [installation](/en/guias/instalacion/) and [CLI](/en/guias/cli/).
-	</Card>
-	<Card title="Language" icon="document">
-		Types, functions, classes, `match`, async and generators in the [language guide](/en/lenguaje/indice/).
-	</Card>
-	<Card title="Architecture" icon="setting">
-		Compiler, TIR, VM and JIT internals: [how Varn is built](/en/arquitectura/indice/).
-	</Card>
-	<Card title="Status: pre-1.0" icon="warning">
-		Unstable APIs; breaking changes are announced in the [changelog](https://github.com/varn-lang/varn/blob/main/CHANGELOG.md). See [stability](/en/guias/estabilidad/).
-	</Card>
-</CardGrid>
+<CardGroup>
+  <Card title="Getting started" href="/guias/primeros-pasos/" icon="rocket">
+    From zero to `vn run`: installation, first program and tests.
+  </Card>
+  <Card title="Language" href="/lenguaje/indice/" icon="book-open">
+    Types, functions, classes, `match`, `async` and generators.
+  </Card>
+  <Card title="Architecture" href="/arquitectura/indice/" icon="cpu">
+    Compiler, TIR, VM and JIT internals.
+  </Card>
+  <Card title="Status: pre-1.0" href="/guias/estabilidad/" icon="info">
+    Unstable APIs; breaking changes are announced in the changelog.
+  </Card>
+</CardGroup>

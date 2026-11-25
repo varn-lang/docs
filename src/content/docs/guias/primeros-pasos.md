@@ -13,13 +13,13 @@ cd varn
 cargo build --profile quick --bin vn      # ~3 min; binario en target/quick/vn
 ```
 
-Toolchain, perfiles y PATH: [`INSTALL.md`](../instalacion/).
+Toolchain, perfiles y PATH: [`INSTALL.md`](/guias/instalacion/).
 
 ## 2. Hola mundo
 
 `hola.vn`:
 
-```vn
+```ts
 function saludar(nombre: str): str {
     return `Hola, ${nombre} desde Varn!`
 }
@@ -35,7 +35,7 @@ vn debug -p bytecode hola.vn
 
 ## 3. Algo más real
 
-```vn
+```ts
 class Contador {
     private n: int = 0
     inc(): int {
@@ -64,7 +64,7 @@ Puntos clave:
 - `async`/`await`, generadores (`function*`), `match`, enums con payload, clases, interfaces, extensiones.
 - La std se importa por esquema: `std:fs`, `std:http`, `std:task`, `std:test`…
 
-Guía del lenguaje: [`lang/README.md`](../lenguaje/indice/).
+Guía del lenguaje: [`lang/README.md`](/lenguaje/indice/).
 
 ## 4. Un proyecto
 
@@ -79,7 +79,7 @@ vn run main.vn
 
 ## 5. Tests
 
-```vn
+```ts
 import { describe, it, expect } from "std:test"
 
 await describe("suma", async () => {
@@ -96,9 +96,9 @@ vn test ruta/al/archivo.vn
 
 ## Siguiente
 
-- [`CLI_REFERENCE.md`](../cli/) — todos los comandos y variables de entorno.
-- [`CLI_INSPECT.md`](../inspeccion/) — `vn debug -p …` para ver cada fase.
-- [`ARCHITECTURE.md`](../arquitectura/architecture/) — cómo está hecho el compilador.
+- [`CLI_REFERENCE.md`](/guias/cli/) — todos los comandos y variables de entorno.
+- [`CLI_INSPECT.md`](/guias/inspeccion/) — `vn debug -p …` para ver cada fase.
+- [`ARCHITECTURE.md`](/arquitectura/architecture/) — cómo está hecho el compilador.
 
 
 

@@ -84,4 +84,4 @@ Gate matrix = 4 quadrants (`ci.yml`): std `dev-checkout`/`@embedded` × JIT/`VN_
 | `VN_GC_TRACE=1` | One line per minor collection |
 | `RUST_BACKTRACE=1\|full` | Rust panic stack trace |
 
-Full variable list: [CLI reference](../cli/#environment-variables).
+Full variable list: [CLI reference](/guias/cli/#environment-variables).

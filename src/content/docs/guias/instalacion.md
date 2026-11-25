@@ -83,6 +83,6 @@ Matriz puerta = 4 cuadrantes (`ci.yml`): std `dev-checkout`/`@embedded` × JIT/`
 | `VN_GC_TRACE=1` | Línea por colección menor |
 | `RUST_BACKTRACE=1\|full` | Stack trace pánico Rust |
 
-Lista completa de variables: [`CLI_REFERENCE.md`](../cli/#variables-de-entorno).
+Lista completa de variables: [`CLI_REFERENCE.md`](/guias/cli/#variables-de-entorno).
 
 

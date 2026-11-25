@@ -11,7 +11,7 @@ title: "Varn Language — Funciones y Métodos"
 
 ### Forma estándar
 
-```vn
+```ts
 function add(a: int, b: int): int {
     return a + b
 }
@@ -25,7 +25,7 @@ function greet(name: str): void {
 
 Cuando el tipo de retorno se puede inferir, la anotación es opcional:
 
-```vn
+```ts
 function double(n: int) { return n * 2 }   // retorno inferido: int
 ```
 
@@ -35,7 +35,7 @@ function double(n: int) { return n * 2 }   // retorno inferido: int
 
 Los parámetros pueden pasarse por nombre en cualquier orden:
 
-```vn
+```ts
 function describe(name: str, age: int, city: str | null = null): str {
     if (city == null) { city = "Unknown" }
     return name + " is " + age.toString() + " years old and lives in " + city
@@ -56,7 +56,7 @@ assertTrue("mixed", describe("Charlie", age: 40) == "Charlie is 40 years old and
 
 ## 3. Parámetros con Valor por Defecto
 
-```vn
+```ts
 function describe(name: str, age: int, city: str | null = null): str { /* … */ }
 // tests/named-arguments.test.vn
 
@@ -71,7 +71,7 @@ function greet(greeting: str, formal: bool | null = null): str {
 
 ## 4. Funciones Genéricas
 
-```vn
+```ts
 function identity<T>(v: T): T { return v }                     // tests/generics.test.vn
 assertTrue("generic id int",  identity<int>(42) === 42)
 assertTrue("generic id str",  identity<str>("hi") === "hi")
@@ -87,7 +87,7 @@ assertTrue("generic fn infer", applyFunc((x: int) => x.toString(), 123) === "123
 
 Funciones genéricas con named args:
 
-```vn
+```ts
 function identity<T>(value: T, label: str): T { return value }
 assertTrue("generic named args", identity<int>(value: 42, label: "Answer") == 42)
 // tests/named-arguments.test.vn
@@ -97,7 +97,7 @@ assertTrue("generic named args", identity<int>(value: 42, label: "Answer") == 42
 
 ## 5. Funciones de Orden Superior (HOF)
 
-```vn
+```ts
 function pipe<A, B, C>(f: (A) => B, g: (B) => C): (A) => C {
     return (x: A) => g(f(x))
 }
@@ -121,7 +121,7 @@ assertTrue("flip result", flippedSub(3, 10) === 7)
 
 ## 6. Closures
 
-```vn
+```ts
 function makeAdder(n: int): (a: int) => int {
     return (x: int) => x + n       // captura 'n' del ámbito exterior
 }
@@ -148,7 +148,7 @@ assertTrue("counter second", cnt() === 2)
 
 ## 7. Funciones Recursivas
 
-```vn
+```ts
 function fib(n: int): int {
     if (n <= 1) return n
     return fib(n - 1) + fib(n - 2)
@@ -164,7 +164,7 @@ assertTrue("power 2^10", power(2, 10) === 1024)
 
 ### Recursión mutua
 
-```vn
+```ts
 function isEven2(n: int): bool {
     if (n === 0) return true
     return isOdd2(n - 1)
@@ -181,7 +181,7 @@ assertTrue("mutual odd",  isOdd2(7))
 
 ## 8. Funciones Asíncronas (`async`)
 
-```vn
+```ts
 import { sleep, spawn, parallel } from "std:task"
 
 async function asyncAdd(a: int, b: int): int {
@@ -196,13 +196,13 @@ async function asyncChain(): str {
 }
 ```
 
-Ver [`async_concurrency.md`](../async_concurrency/) para cobertura completa.
+Ver [`async_concurrency.md`](/lenguaje/async_concurrency/) para cobertura completa.
 
 ---
 
 ## 9. Generadores (`function*`)
 
-```vn
+```ts
 function* range_gen(start: int, end: int) {
     let i = start
     while (i < end) {
@@ -218,7 +218,7 @@ assertTrue("gen value 0", g0.value === 0)
 assertTrue("gen done 0",  !g0.done)
 ```
 
-Ver [`generators.md`](../generators/) para cobertura completa.
+Ver [`generators.md`](/lenguaje/generators/) para cobertura completa.
 
 ---
 
@@ -226,7 +226,7 @@ Ver [`generators.md`](../generators/) para cobertura completa.
 
 Funciones que reciben strings e interpolaciones de un template literal:
 
-```vn
+```ts
 function customTag(strings: str[], ...values: dynamic[]): str {
     let res = ""
     for (let i = 0; i < strings.length; i = i + 1) {
@@ -247,7 +247,7 @@ assertEqual(output, "Language: [Varn], Version: [1]!")
 
 ## 11. Memoización con Genéricos
 
-```vn
+```ts
 function memoize<T>(f: (a:int) => T): (int) => T {
     const cache: T[] = []
     const seen: bool[] = []
@@ -272,7 +272,7 @@ assertTrue("memoize called once", callCount === 1)
 
 ## 12. Acumuladores Genéricos
 
-```vn
+```ts
 function makeAccumulator<T>(init: T, combine: (T, T) => T): (v: T) => T {
     let state = init
     return (v: T) => {
@@ -297,7 +297,7 @@ assertTrue("accumulator str", built === "foobar!")
 
 ## 13. Firmas de Tipos de Función
 
-```vn
+```ts
 // Función que recibe una función
 function compose<A, B, C>(f: (a:B) => C, g: (b:A) => B): (c:A) => C
 

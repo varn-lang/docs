@@ -1,0 +1,2167 @@
+{
+  "blumeVersion": "2.2.7",
+  "contentRoot": "D:/dev/varn/varn-docs/src/content/docs",
+  "output": "static",
+  "projectRoot": "D:/dev/varn/varn-docs",
+  "routes": [
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "en",
+          "path": "/en"
+        },
+        {
+          "locale": "es",
+          "path": "/"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "description": "Sintaxis de alto nivel, rendimiento de bajo nivel. Documentación oficial del lenguaje Varn.",
+      "draft": false,
+      "entryId": "index.mdx",
+      "hidden": false,
+      "id": "filesystem:index.mdx",
+      "indexable": true,
+      "locale": "es",
+      "path": "/",
+      "source": {
+        "name": "filesystem",
+        "ref": "index.mdx"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/index.mdx",
+      "title": "Varn",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/architecture.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/architecture.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/architecture.md",
+      "title": "Arquitectura de Varn",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/compiler_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/compiler_architecture.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/compiler_architecture.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/compiler_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/compiler_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/compiler_architecture.md",
+      "title": "Compilador: TIR → SSA → bytecode",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/host_boundary_spec"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/host_boundary_spec.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/host_boundary_spec.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/host_boundary_spec",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/host_boundary_spec.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/host_boundary_spec.md",
+      "title": "Frontera host / VM",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/indice"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/indice.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/indice.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/indice",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/indice.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/indice.md",
+      "title": "Internals",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/jit_abi_v2_spec"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/jit_abi_v2_spec.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/jit_abi_v2_spec.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/jit_abi_v2_spec",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/jit_abi_v2_spec.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/jit_abi_v2_spec.md",
+      "title": "JIT ABI v2 — spec vigente",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/lbi_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/lbi_architecture.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/lbi_architecture.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/lbi_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/lbi_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/lbi_architecture.md",
+      "title": "LBI: nativos con contrato `.vn`",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/lsp_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/lsp_architecture.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/lsp_architecture.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/lsp_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/lsp_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/lsp_architecture.md",
+      "title": "Tooling: LSP / DAP / PM (estado código, sin timings)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/modules_system"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/modules_system.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/modules_system.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/modules_system",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/modules_system.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/modules_system.md",
+      "title": "Sistema de módulos",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/native_abi_spec"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/native_abi_spec.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/native_abi_spec.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/native_abi_spec",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/native_abi_spec.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/native_abi_spec.md",
+      "title": "Especificación de la ABI JIT/Nativa",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/runtime_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/runtime_architecture.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/runtime_architecture.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/runtime_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/runtime_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/runtime_architecture.md",
+      "title": "Runtime: tareas, scheduler, isolates",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/stdlib_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/stdlib_architecture.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/stdlib_architecture.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/stdlib_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/stdlib_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/stdlib_architecture.md",
+      "title": "Arquitectura de la stdlib",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/tir_contrato_tipado"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/tir_contrato_tipado.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/tir_contrato_tipado.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/tir_contrato_tipado",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/tir_contrato_tipado.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/tir_contrato_tipado.md",
+      "title": "TIR — contrato tipado (estado código)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/ui-spec"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/ui-spec.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/ui-spec.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/ui-spec",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/ui-spec.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/ui-spec.md",
+      "title": "Varn Native UI Specification",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/vm_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/vm_architecture.md",
+      "hidden": false,
+      "id": "filesystem:arquitectura/vm_architecture.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/arquitectura/vm_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/vm_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/vm_architecture.md",
+      "title": "Arquitectura VM (`crates/vn-vm`)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "en",
+          "path": "/en"
+        },
+        {
+          "locale": "es",
+          "path": "/"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "description": "High-level syntax, low-level performance. Official documentation for the Varn language.",
+      "draft": false,
+      "entryId": "en/index.mdx",
+      "hidden": false,
+      "id": "filesystem:en/index.mdx",
+      "indexable": true,
+      "locale": "en",
+      "path": "/en",
+      "source": {
+        "name": "filesystem",
+        "ref": "en/index.mdx"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/en/index.mdx",
+      "title": "Varn",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/architecture.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/architecture.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/architecture.md",
+      "title": "Arquitectura de Varn",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/compiler_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/compiler_architecture.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/compiler_architecture.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/compiler_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/compiler_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/compiler_architecture.md",
+      "title": "Compilador: TIR → SSA → bytecode",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/host_boundary_spec"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/host_boundary_spec.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/host_boundary_spec.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/host_boundary_spec",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/host_boundary_spec.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/host_boundary_spec.md",
+      "title": "Frontera host / VM",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/indice"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/indice.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/indice.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/indice",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/indice.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/indice.md",
+      "title": "Internals",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/jit_abi_v2_spec"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/jit_abi_v2_spec.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/jit_abi_v2_spec.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/jit_abi_v2_spec",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/jit_abi_v2_spec.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/jit_abi_v2_spec.md",
+      "title": "JIT ABI v2 — spec vigente",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/lbi_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/lbi_architecture.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/lbi_architecture.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/lbi_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/lbi_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/lbi_architecture.md",
+      "title": "LBI: nativos con contrato `.vn`",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/lsp_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/lsp_architecture.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/lsp_architecture.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/lsp_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/lsp_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/lsp_architecture.md",
+      "title": "Tooling: LSP / DAP / PM (estado código, sin timings)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/modules_system"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/modules_system.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/modules_system.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/modules_system",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/modules_system.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/modules_system.md",
+      "title": "Sistema de módulos",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/native_abi_spec"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/native_abi_spec.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/native_abi_spec.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/native_abi_spec",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/native_abi_spec.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/native_abi_spec.md",
+      "title": "Especificación de la ABI JIT/Nativa",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/runtime_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/runtime_architecture.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/runtime_architecture.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/runtime_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/runtime_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/runtime_architecture.md",
+      "title": "Runtime: tareas, scheduler, isolates",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/stdlib_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/stdlib_architecture.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/stdlib_architecture.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/stdlib_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/stdlib_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/stdlib_architecture.md",
+      "title": "Arquitectura de la stdlib",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/tir_contrato_tipado"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/tir_contrato_tipado.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/tir_contrato_tipado.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/tir_contrato_tipado",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/tir_contrato_tipado.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/tir_contrato_tipado.md",
+      "title": "TIR — contrato tipado (estado código)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/ui-spec"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/ui-spec.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/ui-spec.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/ui-spec",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/ui-spec.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/ui-spec.md",
+      "title": "Varn Native UI Specification",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/arquitectura/vm_architecture"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "arquitectura/vm_architecture.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:arquitectura/vm_architecture.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/arquitectura/vm_architecture",
+      "source": {
+        "name": "filesystem",
+        "ref": "arquitectura/vm_architecture.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/arquitectura/vm_architecture.md",
+      "title": "Arquitectura VM (`crates/vn-vm`)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/guias/cli"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/cli.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:guias/cli.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/guias/cli",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/cli.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/cli.md",
+      "title": "Referencia del CLI",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/guias/estabilidad"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/estabilidad.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:guias/estabilidad.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/guias/estabilidad",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/estabilidad.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/estabilidad.md",
+      "title": "Estabilidad y versionado",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/guias/inspeccion"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/inspeccion.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:guias/inspeccion.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/guias/inspeccion",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/inspeccion.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/inspeccion.md",
+      "title": "Inspección por fases",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "en",
+          "path": "/en/guias/instalacion"
+        },
+        {
+          "locale": "es",
+          "path": "/guias/instalacion"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "en/guias/instalacion.md",
+      "hidden": false,
+      "id": "filesystem:en/guias/instalacion.md",
+      "indexable": true,
+      "locale": "en",
+      "path": "/en/guias/instalacion",
+      "source": {
+        "name": "filesystem",
+        "ref": "en/guias/instalacion.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/en/guias/instalacion.md",
+      "title": "Installation",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "en",
+          "path": "/en/guias/primeros-pasos"
+        },
+        {
+          "locale": "es",
+          "path": "/guias/primeros-pasos"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "en/guias/primeros-pasos.md",
+      "hidden": false,
+      "id": "filesystem:en/guias/primeros-pasos.md",
+      "indexable": true,
+      "locale": "en",
+      "path": "/en/guias/primeros-pasos",
+      "source": {
+        "name": "filesystem",
+        "ref": "en/guias/primeros-pasos.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/en/guias/primeros-pasos.md",
+      "title": "Getting started",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/guias/roadmap"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/roadmap.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:guias/roadmap.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/guias/roadmap",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/roadmap.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/roadmap.md",
+      "title": "Roadmap",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/async_concurrency"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/async_concurrency.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/async_concurrency.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/async_concurrency",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/async_concurrency.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/async_concurrency.md",
+      "title": "Varn Language — Concurrencia Asíncrona",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/classes_objects"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/classes_objects.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/classes_objects.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/classes_objects",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/classes_objects.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/classes_objects.md",
+      "title": "Varn Language — Clases y Objetos",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/error_handling"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/error_handling.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/error_handling.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/error_handling",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/error_handling.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/error_handling.md",
+      "title": "Varn — Manejo de errores (desde tests)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/examples"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/examples.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/examples.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/examples",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/examples.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/examples.md",
+      "title": "Varn Language — Ejemplos Integrados",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/expressions"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/expressions.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/expressions.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/expressions",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/expressions.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/expressions.md",
+      "title": "Varn Language — Expresiones",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/functions_methods"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/functions_methods.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/functions_methods.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/functions_methods",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/functions_methods.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/functions_methods.md",
+      "title": "Varn Language — Funciones y Métodos",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/generators"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/generators.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/generators.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/generators",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/generators.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/generators.md",
+      "title": "Varn Language — Generadores",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/glossary"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/glossary.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/glossary.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/glossary",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/glossary.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/glossary.md",
+      "title": "Varn Language — Glosario",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/grammar"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/grammar.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/grammar.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/grammar",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/grammar.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/grammar.md",
+      "title": "Gramática de Varn",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/identifiers"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/identifiers.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/identifiers.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/identifiers",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/identifiers.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/identifiers.md",
+      "title": "Varn Language — Identificadores y Palabras Reservadas",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/indice"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/indice.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/indice.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/indice",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/indice.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/indice.md",
+      "title": "Guía del lenguaje Varn",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/lexical"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/lexical.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/lexical.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/lexical",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/lexical.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/lexical.md",
+      "title": "Varn Language — Lexical Syntax",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/modules_packages"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/modules_packages.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/modules_packages.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/modules_packages",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/modules_packages.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/modules_packages.md",
+      "title": "Varn Language — Módulos y Paquetes",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/overview"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/overview.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/overview.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/overview",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/overview.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/overview.md",
+      "title": "Varn — Overview (desde tests)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/runtime_behavior"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/runtime_behavior.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/runtime_behavior.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/runtime_behavior",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/runtime_behavior.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/runtime_behavior.md",
+      "title": "Varn — Comportamiento en tiempo de ejecución (links)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/spec_nucleo_y_plataforma"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/spec_nucleo_y_plataforma.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/spec_nucleo_y_plataforma.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/spec_nucleo_y_plataforma",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/spec_nucleo_y_plataforma.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/spec_nucleo_y_plataforma.md",
+      "title": "Varn — Núcleo y plataforma (índice)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/specification"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/specification.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/specification.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/specification",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/specification.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/specification.md",
+      "title": "Varn Language Specification (índice verificado)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/standard_library"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/standard_library.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/standard_library.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/standard_library",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/standard_library.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/standard_library.md",
+      "title": "Varn — Biblioteca estándar (puntero)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/statements"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/statements.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/statements.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/statements",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/statements.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/statements.md",
+      "title": "Varn Language — Sentencias y Control de Flujo",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/types"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/types.md",
+      "fallback": true,
+      "hidden": false,
+      "id": "filesystem:lenguaje/types.md",
+      "indexable": false,
+      "locale": "en",
+      "path": "/en/lenguaje/types",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/types.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/types.md",
+      "title": "Varn Language — Sistema de Tipos",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/guias/cli"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/cli.md",
+      "hidden": false,
+      "id": "filesystem:guias/cli.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/guias/cli",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/cli.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/cli.md",
+      "title": "Referencia del CLI",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/guias/estabilidad"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/estabilidad.md",
+      "hidden": false,
+      "id": "filesystem:guias/estabilidad.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/guias/estabilidad",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/estabilidad.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/estabilidad.md",
+      "title": "Estabilidad y versionado",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/guias/inspeccion"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/inspeccion.md",
+      "hidden": false,
+      "id": "filesystem:guias/inspeccion.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/guias/inspeccion",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/inspeccion.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/inspeccion.md",
+      "title": "Inspección por fases",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "en",
+          "path": "/en/guias/instalacion"
+        },
+        {
+          "locale": "es",
+          "path": "/guias/instalacion"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/instalacion.md",
+      "hidden": false,
+      "id": "filesystem:guias/instalacion.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/guias/instalacion",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/instalacion.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/instalacion.md",
+      "title": "Instalación",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "en",
+          "path": "/en/guias/primeros-pasos"
+        },
+        {
+          "locale": "es",
+          "path": "/guias/primeros-pasos"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/primeros-pasos.md",
+      "hidden": false,
+      "id": "filesystem:guias/primeros-pasos.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/guias/primeros-pasos",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/primeros-pasos.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/primeros-pasos.md",
+      "title": "Primeros pasos",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/guias/roadmap"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "guias/roadmap.md",
+      "hidden": false,
+      "id": "filesystem:guias/roadmap.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/guias/roadmap",
+      "source": {
+        "name": "filesystem",
+        "ref": "guias/roadmap.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/guias/roadmap.md",
+      "title": "Roadmap",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/async_concurrency"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/async_concurrency.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/async_concurrency.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/async_concurrency",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/async_concurrency.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/async_concurrency.md",
+      "title": "Varn Language — Concurrencia Asíncrona",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/classes_objects"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/classes_objects.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/classes_objects.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/classes_objects",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/classes_objects.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/classes_objects.md",
+      "title": "Varn Language — Clases y Objetos",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/error_handling"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/error_handling.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/error_handling.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/error_handling",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/error_handling.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/error_handling.md",
+      "title": "Varn — Manejo de errores (desde tests)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/examples"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/examples.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/examples.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/examples",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/examples.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/examples.md",
+      "title": "Varn Language — Ejemplos Integrados",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/expressions"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/expressions.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/expressions.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/expressions",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/expressions.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/expressions.md",
+      "title": "Varn Language — Expresiones",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/functions_methods"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/functions_methods.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/functions_methods.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/functions_methods",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/functions_methods.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/functions_methods.md",
+      "title": "Varn Language — Funciones y Métodos",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/generators"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/generators.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/generators.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/generators",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/generators.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/generators.md",
+      "title": "Varn Language — Generadores",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/glossary"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/glossary.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/glossary.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/glossary",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/glossary.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/glossary.md",
+      "title": "Varn Language — Glosario",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/grammar"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/grammar.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/grammar.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/grammar",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/grammar.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/grammar.md",
+      "title": "Gramática de Varn",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/identifiers"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/identifiers.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/identifiers.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/identifiers",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/identifiers.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/identifiers.md",
+      "title": "Varn Language — Identificadores y Palabras Reservadas",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/indice"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/indice.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/indice.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/indice",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/indice.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/indice.md",
+      "title": "Guía del lenguaje Varn",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/lexical"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/lexical.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/lexical.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/lexical",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/lexical.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/lexical.md",
+      "title": "Varn Language — Lexical Syntax",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/modules_packages"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/modules_packages.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/modules_packages.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/modules_packages",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/modules_packages.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/modules_packages.md",
+      "title": "Varn Language — Módulos y Paquetes",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/overview"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/overview.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/overview.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/overview",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/overview.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/overview.md",
+      "title": "Varn — Overview (desde tests)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/runtime_behavior"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/runtime_behavior.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/runtime_behavior.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/runtime_behavior",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/runtime_behavior.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/runtime_behavior.md",
+      "title": "Varn — Comportamiento en tiempo de ejecución (links)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/spec_nucleo_y_plataforma"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/spec_nucleo_y_plataforma.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/spec_nucleo_y_plataforma.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/spec_nucleo_y_plataforma",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/spec_nucleo_y_plataforma.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/spec_nucleo_y_plataforma.md",
+      "title": "Varn — Núcleo y plataforma (índice)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/specification"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/specification.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/specification.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/specification",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/specification.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/specification.md",
+      "title": "Varn Language Specification (índice verificado)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/standard_library"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/standard_library.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/standard_library.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/standard_library",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/standard_library.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/standard_library.md",
+      "title": "Varn — Biblioteca estándar (puntero)",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/statements"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/statements.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/statements.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/statements",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/statements.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/statements.md",
+      "title": "Varn Language — Sentencias y Control de Flujo",
+      "version": "",
+      "versionAlternates": []
+    },
+    {
+      "aiExclude": false,
+      "alternates": [
+        {
+          "locale": "es",
+          "path": "/lenguaje/types"
+        }
+      ],
+      "collection": "docs",
+      "contentType": "doc",
+      "draft": false,
+      "entryId": "lenguaje/types.md",
+      "hidden": false,
+      "id": "filesystem:lenguaje/types.md",
+      "indexable": true,
+      "locale": "es",
+      "path": "/lenguaje/types",
+      "source": {
+        "name": "filesystem",
+        "ref": "lenguaje/types.md"
+      },
+      "sourcePath": "D:/dev/varn/varn-docs/src/content/docs/lenguaje/types.md",
+      "title": "Varn Language — Sistema de Tipos",
+      "version": "",
+      "versionAlternates": []
+    }
+  ],
+  "version": 1
+}

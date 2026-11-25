@@ -14,13 +14,13 @@ cd varn
 cargo build --profile quick --bin vn      # ~3 min; binary at target/quick/vn
 ```
 
-Toolchain, profiles and PATH: [installation](../instalacion/).
+Toolchain, profiles and PATH: [installation](/guias/instalacion/).
 
 ## 2. Hello world
 
 `hello.vn`:
 
-```vn
+```ts
 function greet(name: str): str {
     return `Hello, ${name} from Varn!`
 }
@@ -36,7 +36,7 @@ vn debug -p bytecode hello.vn
 
 ## 3. Something more real
 
-```vn
+```ts
 class Counter {
     private n: int = 0
     inc(): int {
@@ -65,7 +65,7 @@ Key points:
 - `async`/`await`, generators (`function*`), `match`, payload enums, classes, interfaces, extensions.
 - The std is imported by scheme: `std:fs`, `std:http`, `std:task`, `std:test`…
 
-Language guide: [language guide](../../lenguaje/indice/).
+Language guide: [language guide](/lenguaje/indice/).
 
 ## 4. A project
 
@@ -80,7 +80,7 @@ vn run main.vn
 
 ## 5. Tests
 
-```vn
+```ts
 import { describe, it, expect } from "std:test"
 
 await describe("sum", async () => {
@@ -97,6 +97,6 @@ vn test path/to/file.vn
 
 ## Next
 
-- [CLI reference](../cli/) — every command and environment variable.
-- [Pipeline inspection](../inspeccion/) — `vn debug -p …` to see each phase.
-- [Architecture](../../arquitectura/architecture/) — how the compiler is built.
+- [CLI reference](/guias/cli/) — every command and environment variable.
+- [Pipeline inspection](/guias/inspeccion/) — `vn debug -p …` to see each phase.
+- [Architecture](/arquitectura/architecture/) — how the compiler is built.

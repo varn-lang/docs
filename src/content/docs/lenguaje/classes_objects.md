@@ -11,7 +11,7 @@ title: "Varn Language — Clases y Objetos"
 
 ### Forma estándar
 
-```vn
+```ts
 class Animal {                         // tests/classes.test.vn
     name: str
     constructor(n: str) { this.name = n }
@@ -22,7 +22,7 @@ class Animal {                         // tests/classes.test.vn
 
 ### Clases con visibilidad de campos
 
-```vn
+```ts
 class Temperature {                    // tests/classes.test.vn
     private _celsius: float
     constructor(c: float) { this._celsius = c }
@@ -44,7 +44,7 @@ assertTrue("setter works",      t.celsius === 0.0)
 
 ### Estilo C#/Kotlin: parámetros en la declaración de clase
 
-```vn
+```ts
 class User(public id: int, public name: str, private role: str = "guest") {
     greet(): str {
         return `User #${this.id}: ${this.name} [${this.role}]`
@@ -62,7 +62,7 @@ let u2 = new User(2, "Bob")   // usa el default "guest"
 assertTrue("default role", u2.getRole() === "guest")
 ```
 
-```vn
+```ts
 class Point(public x: int, public y: int) {
     sum(): int { return this.x + this.y }
 }
@@ -72,7 +72,7 @@ assertTrue("sum", pt.sum() === 35)
 
 ### Estilo TypeScript: parámetros con modificadores en el constructor
 
-```vn
+```ts
 class Hero {
     constructor(public id: int, public name: str, private power: float = 95.5) {}
     getPower(): float { return this.power }
@@ -88,7 +88,7 @@ assertTrue("power", h.getPower() === 95.5)
 
 ## 3. Herencia
 
-```vn
+```ts
 class Dog extends Animal {             // tests/classes.test.vn
     constructor(n: str) { super(n) }
     override speak() { return "Woof" }
@@ -113,7 +113,7 @@ assertTrue("instanceof Animal",    pd instanceof Animal)
 
 ## 4. Clases Abstractas
 
-```vn
+```ts
 abstract class Shape {               // tests/classes.test.vn
     abstract area(): float
     describe(): str { return `shape with area ${this.area()}` }
@@ -139,7 +139,7 @@ assertTrue("abstract describe", circ.describe().startsWith("shape with area"))
 
 ## 5. Métodos y Campos Estáticos
 
-```vn
+```ts
 class IdGen {                         // tests/classes.test.vn
     private static _next: int = 1
     static next(): int {
@@ -160,7 +160,7 @@ assertTrue("static reset",    IdGen.next() === 1)
 
 ## 6. Clases Genéricas
 
-```vn
+```ts
 class Box<T> {                        // tests/generics.test.vn
     value: T
     constructor(v: T) { this.value = v }
@@ -181,7 +181,7 @@ class Node<T> {                       // tests/objects.test.vn
 
 Las extensiones añaden métodos a un tipo existente sin modificar su definición original.
 
-```vn
+```ts
 extension StringUtils on str {         // tests/extensions.test.vn
     shout(): str { return this + "!" }
     times(n: int): str {
@@ -199,7 +199,7 @@ assertTrue("str times", "ab".times(3) === "ababab")
 
 Extensiones con `get`/`set` (NO-VERIFICADO: sin cita en `tests/*.vn`):
 
-```vn
+```ts
 extension SlotAccessor on Slot {
     get label(): str { return "Slot(" + this.value + ")" }
     set label(s: str) { this.value = s.length }
@@ -209,7 +209,7 @@ assertTrue("slot getter", slot.label === "Slot(5)")
 
 Extensiones sobre primitivos:
 
-```vn
+```ts
 extension IntUtils on int {
     isEven(): bool { return this % 2 === 0 }
     clamp(lo: int, hi: int): int {
@@ -224,7 +224,7 @@ assertTrue("int clamp",  (2).clamp(5, 10) === 5)
 
 Extensiones sobre clases propias:
 
-```vn
+```ts
 extension PointOps on Point {          // tests/extensions-comprehensive.test.vn
     distanceTo(other: Point): float {
         let dx: float = this.x - other.x
@@ -249,7 +249,7 @@ Los decoradores son funciones aplicadas a clases o métodos en tiempo de declara
 
 ### Decoradores de clase
 
-```vn
+```ts
 import { ClassRef, FunctionRef } from "std:reflect"   // tests/decorators.test.vn
 // los bloques siguientes de esta sección reutilizan este import
 
@@ -266,7 +266,7 @@ assertTrue("class deco name",   deco_log[0] === "DecoratedA")
 
 ### Decoradores con argumentos
 
-```vn
+```ts
 function markDeco(label: str) {
     return (cls: ClassRef) => {
         deco_log.push(label + ":" + cls.name)
@@ -282,7 +282,7 @@ assertTrue("outer second", deco_log[2] === "outer:DecoratedB")
 
 ### Metadatos con `MetaKey`
 
-```vn
+```ts
 const RouteKey = MetaKey.create<str>()
 function routeDeco(path: str) {
     return (cls: ClassRef) => { RouteKey.set(cls, path) }
@@ -299,7 +299,7 @@ assertTrue("meta route", RouteKey.get(ItemController) === "/api/items")
 Los contextos (`MethodContext`, `GetterContext`, `SetterContext`,
 `ConstructorContext`, `PropertyContext`) son globales: no se importan.
 
-```vn
+```ts
 function logMethod(fn: FunctionRef, ctx: MethodContext): FunctionRef {
     const name = ctx.name
     return (...args: int[]) => {
@@ -317,7 +317,7 @@ assertTrue("method deco result", (new DecoratedCalc()).mul(3, 5) === 15)
 
 ### Decoradores de accessors y propiedades
 
-```vn
+```ts
 function watchGet(fn: FunctionRef, ctx: GetterContext): FunctionRef {
     return (...args: dynamic[]) => {
         getter_log.push(ctx.name + ":" + ctx.kind)
@@ -353,7 +353,7 @@ Clona un objeto o instancia de clase sobreescribiendo solo los campos especifica
 
 ### En instancias de clase
 
-```vn
+```ts
 class User(public id: int, public name: str, public role: str = "guest") {}
 // tests/raw-strings-and-with-expressions.test.vn
 
@@ -368,7 +368,7 @@ assertTrue("u1 inmutable", u1.name === "Alice")
 
 ### En objetos planos
 
-```vn
+```ts
 let baseConfig = { host: "localhost", port: 3000, debug: true }
 let prodConfig = baseConfig with { port: 8080, debug: false }
 
@@ -379,7 +379,7 @@ assertTrue("baseConfig intacto", baseConfig.port === 3000)
 
 ### Cadenas de `with`
 
-```vn
+```ts
 class ServerNode(public host: str, public port: int, public isMaster: bool = false) {}
 
 let node1 = new ServerNode("10.0.0.1", 5000, false)
@@ -395,7 +395,7 @@ assertTrue("node3 isMaster", node3.isMaster === true)
 
 ## 10. Errores y Excepciones Personalizadas
 
-```vn
+```ts
 class ValidationError extends Error {   // tests/errors.test.vn
     field: str
     constructor(field: str, msg: str) {
@@ -421,7 +421,7 @@ try {
 
 ## 11. Patrón Builder (Método Chaining)
 
-```vn
+```ts
 class Builder {                       // tests/objects.test.vn
     private parts: str[]
     constructor() { this.parts = [] }
@@ -441,7 +441,7 @@ assertTrue("builder pattern", result === "hello from builder")
 
 `struct` es un tipo valor nominal: una clase restringida cuyos campos, en orden, son su constructor.
 
-```vn
+```ts
 // tests/struct.test.vn
 struct Point {
     x: int;

@@ -5,7 +5,7 @@ title: "Varn — Manejo de errores (desde tests)"
 
 ## 1. `throw` + `try/catch/finally`
 
-```vn
+```ts
 function safeDivide(a: int, b: int): float {
     try {
         if (b === 0) throw new RangeError("division by zero");
@@ -25,7 +25,7 @@ function withFinally(): int {
 
 `tests/errors.test.vn`. `finally` corre aunque haya `return`. Captura básica:
 
-```vn
+```ts
 try {
     throw new TypeError("bad type");
 } catch (e) {
@@ -37,7 +37,7 @@ try {
 
 ## 2. `try` prefijo (operador, no bloque)
 
-```vn
+```ts
 let x: int = try parse_positive(a);
 let y: int = try parse_positive(b);
 return Result.Ok(x + y);
@@ -47,7 +47,7 @@ return Result.Ok(x + y);
 
 ## 3. Multi-catch tipado
 
-```vn
+```ts
 } catch (e: TypeError) {
     return `caught TypeError: ${e.message}`;
 } catch (e: RangeError) {

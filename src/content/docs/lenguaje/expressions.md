@@ -9,9 +9,9 @@ title: "Varn Language — Expresiones"
 
 ## 1. Expresiones Literales
 
-Ver [`lexical.md`](../lexical/) para la especificación completa de literales.
+Ver [`lexical.md`](/lenguaje/lexical/) para la especificación completa de literales.
 
-```vn
+```ts
 42          // int
 3.14        // float
 1.5d        // decimal
@@ -27,7 +27,7 @@ null        // null
 
 ## 2. Variables
 
-```vn
+```ts
 let x = 42          // mutable
 const y = "hello"   // inmutable (alias: const)
 // `var` no existe: el compilador lo rechaza (VN2002)
@@ -63,7 +63,7 @@ const explicit: str = "world"
 | 16 | `\|>` (pipeline) |
 | 17 | `=`, `??=` |
 
-```vn
+```ts
 assertTrue("precedence *+",    2 + 3 * 4 === 14)    // tests/arithmetic.test.vn
 assertTrue("precedence parens",(2 + 3) * 4 === 20)
 ```
@@ -72,7 +72,7 @@ assertTrue("precedence parens",(2 + 3) * 4 === 20)
 
 ## 4. Literals de Array
 
-```vn
+```ts
 const nums = [3, 1, 4, 1, 5, 9]     // tests/arrays.test.vn
 const spread = [...[1, 2], ...[3, 4]]   // spread
 let explicitGeneric: Array<int> = [10, 20, 30]
@@ -89,7 +89,7 @@ let sliceInc = nums[1..=4]
 
 ## 5. Literals de Objeto
 
-```vn
+```ts
 const obj1 = { a: 1, b: 2, c: 3 }    // tests/destructuring.test.vn
 const base = { x: 1, y: 2 }
 const ext  = { ...base, z: 3 }        // spread en objeto
@@ -99,7 +99,7 @@ const ext  = { ...base, z: 3 }        // spread en objeto
 
 ## 6. Tuplas y Structs (Inmutables)
 
-```vn
+```ts
 struct Release { name: str; v: int }
 let t = (1, "hello", true)       // Tuple  (tests/tuples-structs.test.vn)
 let r = new Release("Varn", 1)   // Struct
@@ -115,7 +115,7 @@ assertTrue("struct eq", r == r2)
 
 ## 7. Llamadas a Funciones y Métodos
 
-```vn
+```ts
 // Positional
 assertTrue("int add", 1 + 2 === 3)
 identity<int>(42)        // con parámetro de tipo explícito
@@ -135,7 +135,7 @@ new Builder().add("hello").add("world").build()
 
 ### De objetos
 
-```vn
+```ts
 const obj1 = { a: 1, b: 2, c: 3 }
 const { a, b } = obj1                         // extracción directa
 const { a: renamed } = obj1                   // renombrado
@@ -145,7 +145,7 @@ const { point: { x: nx, y: ny } } = nested    // nested destructuring
 
 ### De arrays
 
-```vn
+```ts
 const [f1, f2, f3] = [10, 20, 30]
 const [skip1, _, skip3] = [100, 200, 300]    // _ descarta elemento
 const [head, ...tail] = [1, 2, 3, 4]         // rest
@@ -154,7 +154,7 @@ const { coords: [cx, cy] } = { coords: [5, 6] }  // array en objeto
 
 ### De tuplas
 
-```vn
+```ts
 const (code, label) = (200, "OK")            // los paréntesis desestructuran una tupla
 const [a, b] = (1, 2)                         // error VN3001: una tupla se desestructura con (a, b)
 ```
@@ -165,7 +165,7 @@ El lado izquierdo de `=` puede ser un literal de array, tupla u objeto cuyas hoj
 miembros o índices ya declarados (`tests/destructuring-assignment.test.vn`). El lado derecho se evalúa
 una sola vez y el valor de la expresión es ese lado derecho.
 
-```vn
+```ts
 let a = 1
 let b = 2
 ;(a, b) = (b, a)                              // intercambio
@@ -182,7 +182,7 @@ Las reglas son las de la declaración: `(a, b)` exige una tupla de esa aridad (`
 
 ## 9. Closures y Lambdas
 
-```vn
+```ts
 // Lambda expresión
 const double = (n: int) => n * 2
 const inc    = (n: int) => n + 1
@@ -214,7 +214,7 @@ assertTrue("counter1 second", cnt1() === 2)
 
 ### Composición de funciones
 
-```vn
+```ts
 function compose<A, B, C>(f: (a:B) => C, g: (b:A) => B): (c:A) => C {
     return (x: A) => f(g(x))
 }
@@ -226,7 +226,7 @@ assertTrue("compose", doubleInc(4) === 10)   // tests/closures.test.vn
 
 ## 10. Match Expressions
 
-```vn
+```ts
 function describeNum(n: int): str {
     return match (n) {        // tests/match.test.vn
         0 => "zero",
@@ -241,7 +241,7 @@ assertTrue("match other", describeNum(99) === "other")
 
 Match sobre enums con payload (`tests/advanced-enums.test.vn`):
 
-```vn
+```ts
 enum R { A(int), B(str) }
 
 let x = R.A(42)
@@ -254,7 +254,7 @@ assertTrue("match ok", v === 42)
 
 Match en métodos de enum:
 
-```vn
+```ts
 area(): float {
     return match (this) {
         Circle(radius)           => 3.14159 * radius * radius,
@@ -267,7 +267,7 @@ area(): float {
 
 ## 11. Pipeline Operator (`|>`)
 
-```vn
+```ts
 function double2(n: int): int { return n * 2 }
 function addN(n: int, x: int): int { return n + x }
 
@@ -284,18 +284,18 @@ assertTrue("pipe chained", piped === 12)
 
 ## 12. `with` Expressions
 
-```vn
+```ts
 let u1 = new User(10, "Alice", "admin")
 let u2 = u1 with { name: "Bob", role: "editor" }  // tests/raw-strings-and-with-expressions.test.vn
 ```
 
-Ver [`classes_objects.md`](../classes_objects/) §9 para detalles completos.
+Ver [`classes_objects.md`](/lenguaje/classes_objects/) §9 para detalles completos.
 
 ---
 
 ## 13. Null Coalescing (`??`) y Optional Chaining (`?.`)
 
-```vn
+```ts
 assertTrue("?? left null",     (null ?? 99) === 99)      // tests/null-safety.test.vn
 assertTrue("?. non-null",      p1?.address?.city === "NY")
 assertTrue("?. + ??",          (p3?.name ?? "anon") === "anon")
@@ -306,7 +306,7 @@ assertTrue("?? chained",       (null ?? null ?? 7) === 7)
 
 ## 14. Null-Coalescing Assignment (`??=`)
 
-```vn
+```ts
 let a: int? = null
 a ??= 42     // asigna solo si es null (tests/primary-constructors-nullish-assign.test.vn)
 a ??= 999    // no hace nada: a ya es 42
@@ -324,7 +324,7 @@ items[1] ??= "overwritten_1"   // no cambia: "existing"
 
 ## 15. Template Literals y Tagged Templates
 
-```vn
+```ts
 // Interpolación estándar
 const tval = 42
 assertTrue("template", `answer = ${tval}` === "answer = 42")  // tests/templates.test.vn
@@ -351,7 +351,7 @@ let rows = db.sql`SELECT * FROM users WHERE role = ${targetRole} AND active = ${
 
 ## 16. `instanceof` y `typeof`
 
-```vn
+```ts
 assertTrue("instanceof Dog",  pd instanceof Dog)           // tests/classes.test.vn
 assertTrue("instanceof Error", ve instanceof Error)        // tests/errors.test.vn
 
@@ -363,7 +363,7 @@ assertTrue("instanceof Error", ve instanceof Error)        // tests/errors.test.
 
 ## 17. `is` (Type Assertion / Narrowing)
 
-```vn
+```ts
 function describeChar(c: char): str {
     if (c is char) return "yes"   // tests/char-type.test.vn
     return "no"
@@ -375,7 +375,7 @@ function describeChar(c: char): str {
 
 ## 18. Cast Explícito (`as`)
 
-```vn
+```ts
 let jsonObj = JSON.parse("{\"message\": \"hello\", \"status\": 200}")
 let status = (jsonObj as dynamic).status    // tests/std-csv.test.vn
 assertEqual(status, 200)
@@ -385,7 +385,7 @@ assertEqual(status, 200)
 
 ## 19. `new` — Creación de Instancias
 
-```vn
+```ts
 const map = new Map<str, int>()         // tests/map-set.test.vn
 const intBox = new Box<int>(10)         // tests/generics.test.vn
 const b = new Box(1)                    // deduce Box<int> (tests/generic-instantiation-from-new.test.vn)
@@ -397,7 +397,7 @@ const db = new Database(":memory:")     // tests/stdlib-sqlite-ws-archive.test.v
 
 ## 20. Operador Ternario
 
-```vn
+```ts
 const label = n < 0 ? "neg" : n === 0 ? "zero" : "pos"  // tests/control-flow.test.vn
 ```
 
@@ -405,7 +405,7 @@ const label = n < 0 ? "neg" : n === 0 ? "zero" : "pos"  // tests/control-flow.te
 
 ## 21. Spread (`...`) en Expresiones
 
-```vn
+```ts
 const spread = [...[1, 2], ...[3, 4]]          // array spread
 const ext    = { ...base, z: 3 }               // object spread
 function rolesDeco(...r: str[]) { /* rest params */ }   // rest parameters

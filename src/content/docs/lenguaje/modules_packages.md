@@ -11,7 +11,7 @@ title: "Varn Language — Módulos y Paquetes"
 
 ### Importación nombrada desde stdlib
 
-```vn
+```ts
 import { sleep, TaskGroup, spawn, parallel } from "std:task"   // tests/async.test.vn
 import { channel, Sender, Receiver, ChannelClosed, spawnIsolate } from "std:task"   // tests/isolates-multithread.test.vn
 import { describe, it, expect } from "std:test"   // tests/async.test.vn
@@ -27,7 +27,7 @@ con `tests/*.vn`).
 
 ### Importación desde módulo local
 
-```vn
+```ts
 import { workerMain } from "./some-module"
 ```
 
@@ -35,7 +35,7 @@ import { workerMain } from "./some-module"
 
 ## 2. Declaraciones `export`
 
-```vn
+```ts
 export async function workerMain(rx: Receiver<ValueMsg>, tx: Sender<int>) {
     // ...
 }
@@ -50,7 +50,7 @@ Solo las funciones exportadas (`export`) de nivel superior pueden usarse con `sp
 
 Las variables declaradas en el nivel superior del módulo son accesibles desde todos los ámbitos del archivo, incluyendo dentro de generadores y funciones:
 
-```vn
+```ts
 let moduleCounter = 0
 function bumpCounter(): int {
     moduleCounter = moduleCounter + 1
@@ -70,7 +70,7 @@ function* touchesModuleState() {
 Ver `standard_library.md` (mapa: `../STDLIB_ARCHITECTURE.md`). Aquí solo los
 imports ejercitados:
 
-```vn
+```ts
 import { sleep, TaskGroup, spawn, parallel } from "std:task"   // tests/async.test.vn
 import { channel, Sender, Receiver, ChannelClosed, spawnIsolate } from "std:task"   // tests/isolates-multithread.test.vn
 import { describe, it, expect } from "std:test"   // tests/async.test.vn

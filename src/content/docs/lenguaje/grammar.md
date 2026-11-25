@@ -17,7 +17,7 @@ aparecen en las reglas.
 
 ## 1. Léxico
 
-```ebnf
+```text
 Whitespace    = " " | "\t" | "\r" | "\n" ;
 LineComment   = "//" { /cualquier carácter salvo "\n"/ } ;
 BlockComment  = "/*" { /cualquier carácter/ } "*/" ;
@@ -85,7 +85,7 @@ como nombre de propiedad o miembro tras `.`.
 Los `;` son opcionales: se consumen donde aparecen y no se exigen entre sentencias.
 Un `[` en una línea nueva **no** continúa la expresión anterior.
 
-```ebnf
+```text
 Program      = { Statement } ;
 
 Statement    = { DocComment } { Decorator } ( Declaration | Plain ) ;
@@ -131,7 +131,7 @@ que no sea `{` tras `try` es el operador `try` de expresión (§4).
 
 ## 3. Declaraciones
 
-```ebnf
+```text
 Declaration  = [ "declare" ] DeclBody
              | ImportDecl | ExportDecl ;
 
@@ -144,7 +144,7 @@ cualquier otra declaración el parser emite un error.
 
 ### Variables y funciones
 
-```ebnf
+```text
 VarDecl      = ( "let" | "const" ) Declarator { "," Declarator } [ ";" ] ;
 Declarator   = Pattern [ ":" Type ] [ "=" Expression ] ;   (* con `declare` no hay inicializador *)
 
@@ -158,7 +158,7 @@ ParamMod     = "public" | "private" | "protected" | "readonly" ;
 
 ### Clases
 
-```ebnf
+```text
 ClassDecl    = [ "abstract" ] "class" [ Identifier ] [ TypeParams ] [ Params ]
                [ "extends" NewCallee [ TypeArgs ] ]
                [ "implements" Type { "," Type } ]
@@ -167,7 +167,7 @@ ClassDecl    = [ "abstract" ] "class" [ Identifier ] [ TypeParams ] [ Params ]
 
 `Params` tras el nombre son los parámetros del **constructor primario**.
 
-```ebnf
+```text
 ClassMember  = { ";" } { DocComment } { Decorator } ( StaticBlock | MemberBody ) ;
 StaticBlock  = "static" Block ;
 MemberBody   = { MemberMod } (
@@ -188,7 +188,7 @@ Key          = Identifier | StrLiteral | IntLiteral | /palabra reservada/ ;
 
 ### Interfaces, alias, structs, namespaces
 
-```ebnf
+```text
 InterfaceDecl = "interface" Identifier [ TypeParams ]
                 [ "extends" Type { "," Type } ] "{" { InterfaceMember } "}" ;
 InterfaceMember
@@ -210,7 +210,7 @@ NamespaceDecl = ( "namespace" | "module" ) Identifier "{" { Declaration } "}" ;
 
 ### Enums
 
-```ebnf
+```text
 EnumDecl     = "enum" Identifier [ TypeParams ] [ "implements" Type { "," Type } ]
                "{" [ EnumMember { "," EnumMember } [ "," ] ] [ ";" { ClassMember } ] "}" ;
 EnumMember   = Identifier ( "=" Expression
@@ -224,7 +224,7 @@ miembros de clase (métodos, campos) van tras un `;`.
 
 ### Extensiones
 
-```ebnf
+```text
 ExtensionDecl = "extension" [ Identifier ] "on" Type "{" { ExtensionMember } "}" ;
 ExtensionMember
               = [ "async" ] [ "*" ] (
@@ -235,7 +235,7 @@ ExtensionMember
 
 ### Módulos
 
-```ebnf
+```text
 ImportDecl   = "import" [ "type" ] ( StrLiteral
                  | [ Identifier [ "," ] ] ( "*" "as" Identifier | ImportList ) "from" StrLiteral
                  | Identifier "from" StrLiteral ) [ ";" ] ;
@@ -279,7 +279,7 @@ Precedencia, de **menor** a **mayor** ligadura:
 | 17 | `**` | der. |
 | — | `as` `is` `satisfies` (tras cualquier operando binario) | izq. |
 
-```ebnf
+```text
 SeqExpression = AssignExpr { "," AssignExpr } ;
 Expression    = AssignExpr ;
 
@@ -296,7 +296,7 @@ Unary         = ( "!" | "~" | "-" | "+" | "typeof" | "await" | "try" | "++" | "-
 `-9223372036854775808` es un literal entero válido (`i64::MIN`). `void` y `delete` no
 existen. `try expr` propaga el error de un `Result`/`Option`/nulable (operador `?`-like).
 
-```ebnf
+```text
 Postfix       = Call [ "++" | "--" ] ;       (* sin salto de línea antes del operador *)
 
 Call          = Primary { Trailer } ;
@@ -317,7 +317,7 @@ Name          = Identifier | /palabra reservada/ | IntLiteral ;
 NewCallee     = "new" NewCallee | Primary { "." Name | "[" Expression "]" } ;
 ```
 
-```ebnf
+```text
 Primary       = Literal
               | Identifier | "_" | "this" | "super"
               | "(" ")"                                  (* tupla vacía / unit *)
@@ -356,7 +356,7 @@ exploración previa (`could_be_arrow`) y un intento con retroceso.
 
 ### `match`
 
-```ebnf
+```text
 MatchExpr     = "match" ( "(" Expression ")" | Binary ) "{" { MatchCase } "}" ;
 MatchCase     = MatchPattern { "|" MatchPattern } [ "if" Conditional ] "=>" ( Block | Expression ) [ "," ] ;
 MatchPattern  = "_"
@@ -383,7 +383,7 @@ Los patrones se anidan sin límite y cada sub-patrón se comprueba de verdad (`t
 
 ### Patrones de destructuración
 
-```ebnf
+```text
 Pattern       = Identifier | "_"
               | "[" { Pattern [ "=" Expression ] [ "," ] } [ "..." Pattern ] "]"
               | "{" { PatProp [ "," ] } [ "..." Pattern ] "}"
@@ -395,7 +395,7 @@ Los huecos en patrones de array (`[a, , b]`) son un error: se usa `_`.
 
 ### Decoradores
 
-```ebnf
+```text
 Decorator     = "@" Identifier { "." Identifier } [ Arguments ] ;
 ```
 
@@ -405,7 +405,7 @@ Los decoradores no admiten argumentos de tipo.
 
 ## 5. Tipos
 
-```ebnf
+```text
 Type          = Identifier "is" Type                                  (* predicado de tipo *)
               | UnionType [ "extends" UnionType "?" Type ":" Type ] ; (* condicional *)
 
