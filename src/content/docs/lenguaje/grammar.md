@@ -55,8 +55,7 @@ Reglas léxicas que no caben en EBNF:
 - `RegexLiteral` solo se reconoce donde puede empezar una expresión; en otra posición `/`
   es división.
 - `1_000` y `0xFF_FF`: `_` es separador de dígitos.
-- `==` y `==` producen el mismo token (igualdad), igual que `!=` y `!=`.
-- `>>` y `>>>` se parten cuando cierran argumentos de tipo (`Map<K, List<V>>`).
+- `>>` se parte cuando cierra argumentos de tipo (`Map<K, List<V>>`).
 
 ### Palabras reservadas
 
@@ -68,11 +67,10 @@ in of void is true false null public private protected static abstract
 override readonly mut out declare native extends implements get set constructor match
 ```
 
-`var`, `with`, `void` y `delete` se tokenizan pero el parser los **rechaza** con un mensaje
-(no existen en Varn). `_` es el marcador de descarte (`Placeholder`).
+`var`, `with` y `delete` se tokenizan pero el parser los **rechaza** con un mensaje
+(no existen en Varn). `void` sí existe como tipo de retorno. `_` es el marcador de descarte (`Placeholder`).
 
-Palabras contextuales (identificadores en cualquier otro lugar): `keyof`, `infer`,
-`satisfies`, `meta`.
+Palabra contextual (identificador en cualquier otro lugar): `meta` (en `import.meta`).
 
 Muchas palabras reservadas pueden usarse como nombre de identificador cuando el contexto no
 es ambiguo (`get`, `set`, `async`, `await`, `yield`, `type`, `of`, `from`, `as`, `on`…) y
@@ -92,7 +90,7 @@ Statement    = { DocComment } { Decorator } ( Declaration | Plain ) ;
 
 Plain        = Block
              | ";"
-             | IfStmt | WhileStmt | DoWhileStmt | ForStmt | SwitchStmt
+             | IfStmt | WhileStmt | DoWhileStmt | ForStmt
              | ReturnStmt | BreakStmt | ContinueStmt | ThrowStmt
              | TryStmt | UsingStmt
              | Identifier ":" Statement                (* etiqueta *)
@@ -106,11 +104,8 @@ DoWhileStmt  = "do" Statement "while" "(" Expression ")" ;
 
 ForStmt      = "for" [ "await" ] "(" ForHead ")" Statement ;
 ForHead      = [ ForInit ] ";" [ Expression ] ";" [ Expression ]
-             | ( "let" | "const" ) Pattern ( "of" | "in" ) Expression ;
+             | ( "let" | "const" ) Pattern "in" Expression ;
 ForInit      = VarDecl | Expression ;
-
-SwitchStmt   = "switch" "(" Expression ")" "{" { SwitchCase } "}" ;
-SwitchCase   = ( "case" Expression | "default" ) ":" { Statement } ;
 
 ReturnStmt   = "return" [ Expression ] ;
 BreakStmt    = "break" [ Identifier ] ;
@@ -374,7 +369,7 @@ Field         = Identifier [ ":" MatchPattern ] ;
 La guarda es una `Conditional`: no admite flechas ni asignaciones, para que `n if ok => …`
 lea `=>` como separador del brazo.
 
-Los patrones se anidan sin límite y cada sub-patrón se comprueba de verdad (`tests/match-patterns.test.vn`):
+Los patrones se anidan sin límite y cada sub-patrón se comprueba de verdad:
 
 - `Circle(1.0)` solo casa con un círculo de radio `1.0`; `Rect { h }` liga el campo **por nombre**, no por posición.
 - Una tupla `(a, b)` exige una tupla de esa aridad (`VN3016`); `[a, b]` exige un array (`VN3001`). Un array sin `...` casa por longitud exacta; con `...` por longitud mínima, y `...r` liga el resto.
