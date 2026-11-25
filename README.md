@@ -40,8 +40,16 @@ pnpm blume validate --strict  # enlaces, anclas, redirects; debe pasar en verde
   desconocidas rompen el build).
 - Enlaces internos en raíz (`/guias/instalacion/`): Blume los mueve al locale
   (`/en/...`) solo. No usar relativos `../`.
-- Los bloques ` ```ts ` con código Varn son TypeScript por resaltado (no hay
-  gramática Shiki para `vn`; ver TODO abajo). ` ```text ` para EBNF y salida plana.
+- Los bloques ```ts con código Varn usan resaltado TypeScript porque Blume 2.2
+  no expone carga de gramáticas propias (verificado en su schema: solo ids
+  bundled de Shiki). Hay gramática Varn corregida contra el lexer y verificada
+  con Shiki en `grammars/vn.tmLanguage.json` (derivada de la de
+  `varn-extension`: sin `typeof`/`instanceof`/`module`/`destructor`/`keyof`/`infer`,
+  hover-labels recortados a los que emite `vn-lsp`). Activarla requiere que
+  Blume soporte `langs` custom o hacer `blume eject`. ` ```text ` para EBNF
+  y salida plana.
+- Tema de código: One Dark Pro (`one-dark-pro` oscuro + `one-light` claro),
+  vía `markdown.code.theme`.
 - `blume translate` rellena traducciones pendientes; `blume translate --check`
   en CI falla si el español avanza sin su traducción.
 - No commitear `node_modules/`, `dist/` ni `.blume/` (ver `.gitignore`).
@@ -49,7 +57,4 @@ pnpm blume validate --strict  # enlaces, anclas, redirects; debe pasar en verde
 ## TODO editorial (la migración trajo el contenido tal cual)
 
 - Reescribir las páginas (bilingüe real con `blume translate --check` en CI).
-- Registrar la gramática TextMate de `varn-extension/syntaxes/vn.tmLanguage.json`
-  como lenguaje Shiki propio y revertir los fences `ts` a `vn`.
-- Dominio final: hoy `site` apunta a `https://varn.twwk.cc/`
-  (Pages del futuro repo `varn-lang/varn-docs`, aún sin crear).
+- Dominio final: hoy `site` apunta a `https://varn.twwk.cc/`.
