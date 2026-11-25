@@ -7,6 +7,12 @@ Mapa del compilador y del runtime.
 
 ## Pipeline
 
+```mermaid
+flowchart LR
+    src["texto"] --lex--> tok["tokens"] --parse--> ast["AST"] --check--> chk["CheckResult"] --emit--> tir["TIR"] --link--> tir2["TIR enlazado"] --compile--> ssa["SSA"] --> bc["bytecode"] --> vm["VM"]
+    vm <--> jit["JIT"]
+```
+
 ```
 texto ─lex─▶ tokens ─parse─▶ AST ─check─▶ CheckResult ─emit─▶ TIR ─link─▶ TIR ─compile─▶ SSA ─▶ bytecode ─▶ VM ⇄ JIT
 ```

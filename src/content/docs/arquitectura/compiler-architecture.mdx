@@ -9,6 +9,11 @@ portable para el JIT. Todo vive en `crates/vn-compiler/src/`.
 
 ## Flujo (`from_tir/compile.rs`)
 
+```mermaid
+flowchart LR
+    tir["TIR verificado"] --> fns["por función"] --> ssa["SSA"] --> opt["pases"] --> sm["state machine<br/>(solo async/gens)"] --> ver["verifica SSA"] --> bc["bytecode + FunctionProto"]
+```
+
 `compile_module(tir, export_names, source, measure)`:
 
 1. `vn_tir::verify_module` — rechaza TIR inválido (`OptError::InvalidTir`) antes de bajar nada.

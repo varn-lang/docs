@@ -5,6 +5,18 @@ description: "Tareas, async/await, canales e isolates."
 
 ## 1. `async` / `await`
 
+```mermaid
+stateDiagram-v2
+    [*] --> creada: spawn
+    creada --> corriendo: scheduler
+    corriendo --> lista: return
+    corriendo --> fallida: throw
+    corriendo --> cancelada: cancel
+    lista --> [*]
+    fallida --> [*]
+    cancelada --> [*]
+```
+
 Una función `async` devuelve una `Task<T>`; `await` espera su resultado:
 
 ```ts

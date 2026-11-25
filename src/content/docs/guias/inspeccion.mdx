@@ -7,6 +7,15 @@ sidebar:
 
 `vn debug` muestra lo que ve el compilador en cada fase. Es la forma más rápida de entender por qué un programa no compila o por qué el JIT decide no acelerar una función.
 
+```mermaid
+flowchart LR
+    code["hola.vn"] --> dbg["vn debug -p FASE"]
+    dbg --> lex["tokens · ast · modules"]
+    dbg --> chk["symbols · check:types"]
+    dbg --> comp["bytecode · tir · tiers · bails · clif"]
+    dbg --> meta["summary · graph · layout · gc"]
+```
+
 ## Uso
 
 ```bash

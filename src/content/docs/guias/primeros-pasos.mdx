@@ -15,6 +15,15 @@ cargo build --profile quick --bin vn      # ~3 min; binario en target/quick/vn
 
 Toolchain, perfiles y PATH: [instalación](/guias/instalacion/).
 
+```mermaid
+flowchart LR
+    edit["edita .vn"] --> run["vn run"] --> ok{"¿ok?"}
+    ok --sí--> test["vn test"]
+    ok --no--> fix["vn check · vn debug"]
+    fix --> edit
+    test --> ship["listo"]
+```
+
 ## 2. Hola mundo
 
 `hola.vn`:
