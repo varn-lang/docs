@@ -14,6 +14,11 @@ export default defineConfig({
       { code: "en", label: "English" },
     ],
   },
+  markdown: {
+    code: {
+      theme: { light: "one-light", dark: "one-dark-pro" },
+    },
+  },
   github: {
     owner: "varn-lang",
     repo: "varn-docs",

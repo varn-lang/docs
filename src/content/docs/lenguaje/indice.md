@@ -43,9 +43,13 @@ Lo que acabas de ver, en orden de aparición:
 | Quieres… | Ve a… |
 |---|---|
 | Declarar valores de cada tipo | [tipos](/lenguaje/tipos/) |
-| Funciones, métodos y closures | `funciones` (próximamente) |
-| Clases, interfaces y herencia | `clases-objetos` (próximamente) |
-| `match`, enums y control de flujo | `sentencias` (próximamente) |
+| Declarar variables | [variables](/lenguaje/variables/) |
+| Funciones, métodos y closures | [funciones](/lenguaje/funciones/) |
+| Clases, interfaces y herencia | [clases y objetos](/lenguaje/clases-objetos/) |
+| `match`, enums y control de flujo | [sentencias](/lenguaje/sentencias/) |
+| Operadores y expresiones | [expresiones](/lenguaje/expresiones/) |
+| Organizar código en módulos | [módulos](/lenguaje/modulos/) |
+| Manejar errores | [errores](/lenguaje/errores/) |
 | `async`, tareas y aislamiento | `async` (próximamente) |
 | Qué trae la estándar | `biblioteca-estandar` (próximamente) |
 
