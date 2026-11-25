@@ -1,343 +1,182 @@
 ---
 title: "Concurrencia async"
-description: "Tareas, `async`/`await`, canales e isolates."
----
-
+description: "Tareas, async/await, canales e isolates."
 ---
 
 ## 1. `async` / `await`
 
-### Funciones asíncronas
+Una función `async` devuelve una `Task<T>`; `await` espera su resultado:
 
 ```ts
-import { sleep, spawn, parallel } from "std:task"
+import { sleep } from "std:task"
 
-async function asyncAdd(a: int, b: int): int {
+async function asyncAdd(a: int, b: int): Task<int> {
     return a + b
 }
 
-async function asyncChain(): str {
+async function asyncChain(): Task<str> {
     const x = await asyncAdd(3, 4)
     const y = await asyncAdd(x, 10)
     return `result=${y}`
 }
 
-async function runAsync(): void {
-    const r1 = await asyncAdd(5, 6)
-    print(r1 == 11)  // true
-
-    const r2 = await asyncChain()
-    print(r2 == "result=17")  // true
-}
-
-await runAsync()   // top-level await en módulo
+await asyncChain()  // top-level await en módulo
 ```
 
-### Manejo de errores en async
+Los errores se capturan igual que en síncrono:
 
 ```ts
-async function asyncError(): str {
+async function asyncError(): Task<str> {
     try {
         throw new Error("async fail")
     } catch (e) {
         return "caught:" + e.message
     }
 }
-const r3 = await asyncError()
-print(r3 == "caught:async fail")  // true
+
+print(await asyncError())  // caught:async fail
 ```
 
----
-
-## 2. `spawn` — Tareas concurrentes
+## 2. `spawn`: tareas concurrentes
 
 ```ts
-const h1 = spawn(asyncAdd(1, 2))
-print(await h1 == 3)  // true
+import { spawn } from "std:task"
+
+const h = spawn(asyncAdd(1, 2))
+print(await h)  // 3
 ```
 
----
-
-## 3. `parallel` — Ejecución paralela
+## 3. `parallel`: ejecución en paralelo
 
 ```ts
+import { parallel } from "std:task"
+
 const all = await parallel([
-    asyncSquare(2),
-    asyncSquare(3),
-    asyncSquare(4),
+    asyncAdd(2, 2),
+    asyncAdd(3, 3),
+    asyncAdd(4, 4),
 ])
-print(all.length == 3)  // true
-print(all[0] == 4)  // true
-print(all[1] == 9)  // true
-print(all[2] == 16)  // true
-
+print(all)  // [4, 6, 8]
 ```
 
-Ejecuta todas las tareas en paralelo y devuelve los resultados en el mismo orden
-(`tests/async.test.vn`). El primer rechazo gana (`tests/async.test.vn`).
+Ejecuta todas las tareas en paralelo y devuelve los resultados en el mismo orden. El primer rechazo gana.
 
-### Combinadores (`Task.all`, `allSettled`, `race`)
+### Combinadores
 
 ```ts
-import { Task, delay } from "std:task"
+import { Task } from "std:task"
 
-let winner = await Task.race([fastTask, slowTask])
-let allRes = await Task.all([t1, t2])
-let settled = await Task.allSettled([okTask, errTask])
+const winner = await Task.race([rapida, lenta])
+const todos = await Task.all([t1, t2])
+const estados = await Task.allSettled([ok, fallo])
 ```
 
-`cancel(handle)` libre, `clearTimeout` y `Task.yield`: SIN test en
-`tests/*.vn` (solo `tests/examples/`, fuera de la suite) → NO-VERIFICADOS.
-
----
-
-## 4. `TaskGroup` — Grupos de tareas
+## 4. `TaskGroup`: grupos de tareas
 
 ```ts
 using group = new TaskGroup<int>()
 const g1 = group.spawn(asyncAdd(7, 8))
 const g2 = group.spawn(asyncAdd(9, 10))
 const joined = await group.join()
-print(joined.length == 2)  // true
-print(joined[0] == 15)  // true
-print(joined[1] == 19)  // true
-print(await g1 == 15)  // true
+print(joined)  // [15, 19]
 ```
 
-Timeout en `join(ms)` y mensaje de error: NO-VERIFICADOS (sin test).
-
-### Cancelación del grupo (`tests/async.test.vn`)
-
-`cancel()` marca el grupo y cancela los joins en vuelo (sus tareas parqueadas
-se descartan en vez de seguir consumiendo drive). Los hijos ya completados no
-se ven afectados; `join()` posterior lanza `Error("TaskGroup is cancelled")`.
+`cancel()` marca el grupo y descarta los joins en vuelo; `join()` posterior lanza error. Los hijos ya completados no se ven afectados.
 
 ```ts
-using cancelGroup = new TaskGroup<int>()
-const c1 = cancelGroup.spawn(asyncAdd(10, 20))
-cancelGroup.cancel()
+using g = new TaskGroup<int>()
+const c = g.spawn(asyncAdd(10, 20))
+g.cancel()
 try {
-    await c1
-    print(false)  // true
+    await c
 } catch (e) {
-    print(true)  // true
+    print("cancelado")  // cancelado
 }
 ```
 
-### Disposición asíncrona (`disposeAsync`, `tests/async.test.vn`)
+## 5. Isolates: hilos con heap propio
+
+Un **isolate** corre con su propio heap y GC. Se comunica con el padre solo por **canales tipados**. El worker debe ser una función top-level exportada:
 
 ```ts
-using disposeGroup = new TaskGroup<int>()
-const d1 = disposeGroup.spawn(asyncAdd(30, 40))
-await disposeGroup.disposeAsync()
-try {
-    await d1
-} catch (e) {
-    print(true)  // true
+import { spawnIsolate, channel, Sender, Receiver } from "std:task"
+
+export async function worker(rx: Receiver<int>, tx: Sender<int>): Task<void> {
+    const n = await rx.receive()
+    await tx.send(n * 2)
 }
+
+const entrada = channel<int>(1)
+const salida = channel<int>(1)
+const h = await spawnIsolate(worker, [entrada.rx, salida.tx])
+await entrada.tx.send(21)
+print(await salida.rx.receive())  // 42
+await h.join()
 ```
 
----
+Solo funciones top-level exportadas valen como worker; una lambda o una función no exportada es error. El hijo carga el módulo del worker y ejecuta su top-level; `import.meta.main` es `true` solo en el módulo de entrada del proceso.
 
-## 5. Isolates — Hilos con Heap Propio
-
-Un **isolate** es una unidad de ejecución aislada con su propio heap, GC y espacio de memoria. Se comunica con el hilo principal y otros isolates exclusivamente a través de **canales tipados**.
+## 6. Canales tipados
 
 ```ts
-import { spawnIsolate, channel, Sender, Receiver, ChannelClosed } from "std:task"
+import { channel, ChannelClosed } from "std:task"
 
-// Función que corre en el isolate hijo (debe ser exportada y top-level)
-export async function workerMain(rx: Receiver<ValueMsg>, tx: Sender<int>) {
-    const data = await rx.receive()
-    print(data.value == 10)  // true
-    await tx.send(data.value * 2)
-}
-
-// Spawn en el isolate padre
-const in1 = channel<ValueMsg>(1)
-const out1 = channel<int>(1)
-const h1 = await spawnIsolate(workerMain, [in1.rx, out1.tx])
-await in1.tx.send({ value: 10 })
-print(await out1.rx.receive() == 20)  // true
-await h1.join()
-```
-
-### Restricciones de `spawnIsolate`
-
-```ts
-// Solo funciones top-level exportadas son válidas
-let threwAnon = false
-try {
-    await spawnIsolate((tx: Sender<str>) => {}, [])   // lambda: error
-} catch (e) {
-    print(e.message.indexOf("must be a function reference") >= 0)  // true
-}
-
-// Funciones no exportadas también dan error
-let threwUnexported = false
-try {
-    await spawnIsolate(localUnexported, [])
-} catch (e) {
-    print(e.message.indexOf("is not a top-level exported function") >= 0)  // true
-}
-```
-
-### Worker con múltiples argumentos
-
-```ts
-export async function workerArgs(tx: Sender<str>, num: int, text: str, arr: Array<int>, obj: { x: str }) {
-    print(num == 42)  // true
-    print(text == "hello")  // true
-    print(arr.length == 3)  // true
-    print(obj.x == "nested")  // true
-    await tx.send("args_ok")
-}
-
-await spawnIsolate(workerArgs, [out2.tx, 42, "hello", [1, 2, 3], { x: "nested" }])
-```
-
-### Módulo del worker e `import.meta.main`
-
-El hijo carga el módulo que exporta el worker y ejecuta su top-level. El worker
-vive en un módulo sin efectos de top-level (`tests/helpers/isolate-workers.vn`),
-así el hijo no re-ejecuta la suite. `import.meta.main` es `true` solo en el
-módulo de entrada del proceso; en módulos importados y en los que carga un
-isolate es `false` (`tests/import-meta-main.test.vn`).
-
-```ts
-if (import.meta.main) {
-    await run()
-}
-```
-
----
-
-## 6. Canales Tipados (`channel`)
-
-```ts
-import { channel, ChannelClosed, Sender, Receiver } from "std:task"
-
-const ch = channel<int>(2)     // canal con capacidad 2
+const ch = channel<int>(2)
 await ch.tx.send(1)
 await ch.tx.send(2)
-print(await ch.rx.receive() == 1)  // true
-print(await ch.rx.receive() == 2)  // true
+print(await ch.rx.receive())  // 1
+print(await ch.rx.receive())  // 2
 ```
 
-### Close y `ChannelClosed`
+Cerrar y detectar el cierre:
 
 ```ts
 const ch = channel<str>(1)
 ch.tx.close()
-let typed = false
 try {
     await ch.rx.receive()
 } catch (e) {
-    typed = e is ChannelClosed
+    print(e is ChannelClosed)  // true
 }
-print(typed)  // true
-
-let sendClosed = false
-try {
-    await ch.tx.send("nope")
-} catch (e) {
-    sendClosed = e is ChannelClosed
-}
-print(sendClosed)  // true
 ```
 
-### `for await` sobre canal
+Recorrer con `for await` y auto-cierre con `using`:
 
 ```ts
 const ch = channel<int>(4)
 await ch.tx.send(10)
 await ch.tx.send(20)
 ch.tx.close()
+
 let sum = 0
 for await (const v in ch.rx) {
     sum = sum + v
 }
-print(sum == 30)  // true
+print(sum)  // 30
 ```
 
-### `using` para auto-close del Sender
+## 7. Diálogos con enums
 
-```ts
-const ch = channel<int>(1)
-{
-    using tx = ch.tx      // tx.dispose() cierra el canal al salir del bloque
-    await tx.send(5)
-}
-print(await ch.rx.receive() == 5)  // true
-let closed = false
-try { await ch.rx.receive() } catch (e) { closed = e is ChannelClosed }
-print(closed)  // true
-```
-
-### Canal cross-isolate
-
-```ts
-export async function echoWorker(rx: Receiver<int>, tx: Sender<int>) {
-    for await (const v in rx) {
-        await tx.send(v * 2)
-    }
-    tx.close()
-}
-
-const a = channel<int>(4)
-const b = channel<int>(4)
-const handle = await spawnIsolate(echoWorker, [a.rx, b.tx])
-await a.tx.send(21)
-print(await b.rx.receive() == 42)  // true
-a.tx.close()
-await handle.join()
-```
-
----
-
-## 7. Protocolo Enum en Canales
-
-Para comunicaciones con ciclo de vida bien definido:
+Para ciclos de vida bien definidos, usa un enum como protocolo:
 
 ```ts
 enum Msg { Val(int), Exit }
 
-export async function workerDialog(rx: Receiver<Msg>, tx: Sender<int>) {
-    let open = true
+export async function dialogo(rx: Receiver<Msg>, tx: Sender<int>): Task<void> {
     for await (const msg in rx) {
         match (msg) {
-            Val(n)    => await tx.send(n + 1),
-            Msg.Exit  => open = false,
+            Val(n) => await tx.send(n + 1),
+            Msg.Exit => break,
         }
-        if (!open) break
     }
     tx.close()
 }
-
-// En el isolate padre:
-await in3.tx.send(Msg.Val(1))
-print(await out3.rx.receive() == 2)  // true
-await in3.tx.send(Msg.Exit)
-await h3.join()
 ```
 
----
-
-## 8. `sleep`
+## 8. `sleep` y top-level `await`
 
 ```ts
-await sleep(1)    // pausa de ~1ms (disponible en pruebas como tests/async.test.vn)
+await sleep(1)  // pausa de ~1ms
 ```
 
----
-
-## 9. Top-Level `await`
-
-Varn soporta `await` a nivel de módulo:
-
-```ts
-await runAsync()
-await runAsyncGenerators()
-await testIsolates()
-```
-
+Varn soporta `await` a nivel de módulo: el toplevel puede esperar tareas directamente.
