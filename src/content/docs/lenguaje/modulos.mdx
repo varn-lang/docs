@@ -58,8 +58,23 @@ namespace Geometria {
 print(Geometria.perimetroCuadrado(2.5))  // 10.0
 ```
 
-Los miembros no exportados del namespace son privados. Los namespaces también
-se importan (`import * as Lib from "./lib.vn"` accede a `Lib.Geometria...`).
+Los miembros no exportados del namespace son privados. Para usarlo desde otro
+archivo, el namespace mismo se exporta y se importa por nombre (o se accede
+tras `import * as`):
+
+```ts
+// taller.vn
+export namespace Taller {
+    export function doblar(n: int): int { return n * 2 }
+}
+
+// app.vn
+import { Taller } from "./taller.vn"
+import * as Todo from "./taller.vn"
+
+print(Taller.doblar(21))     // 42
+print(Todo.Taller.doblar(1)) // 2
+```
 
 ## La std por esquemas
 
