@@ -30,8 +30,10 @@ pnpm blume validate --strict  # enlaces, anclas, redirects; debe pasar en verde
 
 ## Reglas de contribución
 
-- Fuente de verdad: `varn-lang/docs/` ya no existe (ver `docs/README.md` allí);
-  el código manda. Si la doc contradice al código, manda el código.
+- Fuente de verdad: el código y la suite de `varn-lang` (`vn test`), nunca
+  ingeniería inversa de papeles viejos. Los ejemplos de la guía son originales
+  y se ejecutan contra `vn` antes de publicarse: prohibido citar archivos
+  `tests/*.vn` o copiar sus ejemplos.
 - Cada página necesita `title` en el frontmatter (esquema estricto: claves
   desconocidas rompen el build).
 - Enlaces internos en raíz (`/guias/instalacion/`): Blume los mueve al locale

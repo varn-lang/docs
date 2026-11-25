@@ -50,15 +50,18 @@ function ejemplo(): int {
 }
 ```
 
-Cada iteración del `for` tiene su propia `i`: un closure creado dentro del
+Cada iteración del `for` tiene su propia variable: un closure creado dentro del
 cuerpo captura el valor de **esa** iteración, no una variable compartida.
 
 ```ts
-const fs: (() => int)[] = []
-for (let i = 0; i < 3; i = i + 1) {
-    fs.push(() => i)
+const potencias: (() => int)[] = []
+for (let i = 1; i <= 3; i = i + 1) {
+    const base = i * 10
+    potencias.push(() => base + i)
 }
-print(fs[0]() * 100 + fs[1]() * 10 + fs[2]())  // 12
+print(potencias[0]())  // 11
+print(potencias[1]())  // 22
+print(potencias[2]())  // 33
 ```
 
 ## Desestructuración

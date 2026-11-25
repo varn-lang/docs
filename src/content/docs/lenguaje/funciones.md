@@ -34,8 +34,13 @@ print(desde(10))      // 10
 Un parámetro anulable (`int?`) con `??` es la otra forma de "opcional":
 
 ```ts
-function total(base: int, extra: int?): int { return base + (extra ?? 0) }
-print(total(5, null))  // 5
+function envio(peso: float, gratisDesde: float = 10.0): float {
+    if (peso >= gratisDesde) { return 0.0 }
+    return 4.99
+}
+print(envio(12.0))      // 0.0
+print(envio(3.0))       // 4.99
+print(envio(3.0, 2.0))  // 0.0
 ```
 
 ## Parámetros rest
@@ -53,15 +58,15 @@ print(suma(1, 2, 3, 4))  // 10
 
 ## Flechas y closures
 
-`(x: int) => x * 2` es una función anónima. Captura las variables que ve:
+`(x: float) => x * 0.9` es una función anónima. Captura las variables que ve:
 
 ```ts
-function fabrica(n: int): (a: int) => int {
-    return (x: int) => x + n
+function descuento(porcentaje: float): (precio: float) => float {
+    return (p: float) => p * (1.0 - porcentaje)
 }
 
-const mas5 = fabrica(5)
-print(mas5(3))  // 8
+const blackFriday = descuento(0.25)
+print(blackFriday(100.0))  // 75.0
 ```
 
 El tipo de una función se escribe igual: `(a: int) => int`. Un closure que
@@ -87,12 +92,14 @@ introducir los suyos (`map<U>(f: (T) => U): Caja<U>`).
 ramificar y para depurar:
 
 ```ts
-function queEs(v: int | str): str {
-    if (v is int) { return "entero" }
-    return v::type  // "str"
+function lee(config: int | str): str {
+    if (config is int) {
+        return `puerto ${config}`;
+    }
+    return `ruta ${config} (${config::type})`;
 }
-print(queEs(1))    // entero
-print(queEs("x"))  // str
+print(lee(8080))      // puerto 8080
+print(lee("/tmp/x"))  // ruta /tmp/x (str)
 ```
 
 Combínalo con `is`: `is` estrecha el tipo dentro de la rama, `::type` lo
