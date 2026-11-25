@@ -63,5 +63,7 @@ se importan (`import * as Lib from "./lib.vn"` accede a `Lib.Geometria...`).
 
 Cada área de la estándar vive tras su esquema: `std:fs` (ficheros), `std:http`
 (cliente y servidor), `std:task` (`spawn`, `parallel`, canales), `std:test`
-(tests), `std:sqlite`, `std:crypto`, `std:time`, `std:path`. Catálogo en
+(tests), `std:sqlite`, `std:crypto`, `std:time`, `std:path`. Las claves de
+`Map`/`Set` deben ser `Hashable` (primitivos, `str`, enums y clases con
+identidad valen). Catálogo en
 [biblioteca estándar](/lenguaje/standard-library/).

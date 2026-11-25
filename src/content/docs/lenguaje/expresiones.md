@@ -12,11 +12,24 @@ print(10 % 3)       // 1
 print(2 ** 10)      // 1024
 ```
 
-Comparar es con `==` y `!=` (por valor; no existen `===` ni `!==`):
+Comparar es con `==` y `!=` (por valor; no existen `===` ni `!==`). Vale
+para primitivos, tuplas, structs (igualdad estructural) y enums. En clases
+es error de compilación (`VN3010`): la identidad se pregunta con `sameValue`
+y la igualdad lógica con un método `equals` llamado explícito:
 
 ```ts
 print("abc" == "abc")  // true
 print("abc" != "def")  // true
+```
+
+```ts
+class CajaLuz {
+    sala: str = "taller"
+}
+
+const a = new CajaLuz()
+print(sameValue(a, a))             // true
+print(sameValue(a, new CajaLuz())) // false (otra instancia)
 ```
 
 `&&`, `||` y `!` son lógicos con cortocircuito; `<`, `<=`, `>`, `>=` ordenan
