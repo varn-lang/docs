@@ -33,7 +33,7 @@ print(area(Forma.Rect(3.0, 4.0))) // 12.0
 
 Lo que acabas de ver, en orden de aparición:
 
-- **Tipos anotados** (`nombre: str`, `-> str` no: `: str` tras los paréntesis). Todo valor tiene un tipo conocido en compilación; `dynamic` existe pero es explícito y contagioso.
+- **Tipos anotados** (`nombre: str`; en funciones, `: str` tras los paréntesis). Todo valor tiene un tipo conocido en compilación; `dynamic` existe pero es explícito y contagioso.
 - **Enums con payload** (`Circulo(float)`): cada variante puede llevar datos.
 - **`match` exhaustivo**: el compilador exige cubrir todas las variantes.
 - **Interpolación** con backticks: `` `Hola, ${nombre}...` ``.
@@ -50,8 +50,8 @@ Lo que acabas de ver, en orden de aparición:
 | Operadores y expresiones | [expresiones](/lenguaje/expresiones/) |
 | Organizar código en módulos | [módulos](/lenguaje/modulos/) |
 | Manejar errores | [errores](/lenguaje/errores/) |
-| `async`, tareas y aislamiento | `async` (próximamente) |
-| Qué trae la estándar | `biblioteca-estandar` (próximamente) |
+| `async`, tareas y aislamiento | [async y concurrencia](/lenguaje/async-concurrency/) |
+| Qué trae la estándar | [biblioteca estándar](/lenguaje/standard-library/) |
 
 Las páginas marcadas "próximamente" aún conservan el texto migrado del repo original;
 se están reescribiendo una por una con ejemplos verificados. Lo que leas aquí
