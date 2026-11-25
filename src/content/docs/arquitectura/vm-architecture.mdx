@@ -4,7 +4,15 @@ description: "Bytecode de registros y bucle de ejecucion."
 ---
 
 Intérprete de registros, frames, GC, excepciones y frontera con el JIT. Tareas,
-scheduler e isolates: [`RUNTIME_ARCHITECTURE.md`](/arquitectura/runtime-architecture/).
+scheduler e isolates: [runtime](/arquitectura/runtime-architecture/).
+
+```mermaid
+flowchart LR
+    fetch["fetch opcode"] --> decode["decode operandos"] --> exec["ejecuta"] --> next{"¿fin / await / throw?"}
+    next --no--> fetch
+    next --"caliente"--> jit["JIT por tiering"]
+    jit --> native["codigo nativo"]
+```
 
 ## 1. Frames y registros
 

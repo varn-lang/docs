@@ -7,7 +7,18 @@ Código manda. Fuentes: `crates/vn-types/src/capabilities.rs`, `crates/vn-cli/sr
 
 ## Regla
 
-Nativo corre solo si `CapabilitySet` del proceso lo permite. Sin firmas host inventadas: cada módulo expone lo que su contrato `.vn` declara (ver `LBI_ARCHITECTURE.md`); frontera solo define gate + error.
+```mermaid
+flowchart TB
+    op["operacion de host (fs/net/env/ffi/ui)"] --> sb{"¿--sandbox?"}
+    sb --si--> den["denegado"]
+    sb --no--> any{"¿algun --allow-*?"}
+    any --no--> ok["permitido (todo)"]
+    any --si--> ped{"¿pedido?"}
+    ped --si--> ok
+    ped --no--> den
+```
+
+Nativo corre solo si `CapabilitySet` del proceso lo permite. Sin firmas host inventadas: cada módulo expone lo que su contrato `.vn` declara (ver [LBI](/arquitectura/lbi-architecture/)); frontera solo define gate + error.
 
 ## Máscara (`capabilities.rs`)
 

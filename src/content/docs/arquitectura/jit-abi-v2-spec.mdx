@@ -6,6 +6,16 @@ description: "Contrato entre la VM y el codigo generado."
 Contrato entre `vn-jit` (Cranelift) y `vn-vm`. Código manda; rutas abajo
 verificadas contra fuentes.
 
+```mermaid
+stateDiagram-v2
+    [*] --> interprete: primera ejecucion
+    interprete --> clif: caliente y ruteable
+    interprete --> gate: demasiado grande
+    clif --> bail: causa no soportada
+    bail --> interprete: fallback
+    gate --> interprete: siempre
+```
+
 ## 1. Versión y helpers
 
 - `JIT_HELPERS_VERSION: u32 = 9` (`crates/vn-jit-abi/src/lib.rs`).

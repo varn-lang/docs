@@ -5,6 +5,13 @@ description: "Como se organiza y empaqueta la std."
 
 Tres capas, de abajo arriba:
 
+```mermaid
+flowchart BT
+    std["std:* (Varn, 29 modulos)"] --> core["core:* (tipos y globales)"]
+    core --> rt["runtime:* (nativos Rust con contrato .vn)"]
+    rt --> img["imagen std.vnb"]
+```
+
 | Capa | Dónde | Qué es |
 |---|---|---|
 | `runtime:*` | `crates/vn-builtins/src/modules/runtime/<mod>/` | Nativos Rust con contrato `.vn` (`declare function …`) |
@@ -12,8 +19,8 @@ Tres capas, de abajo arriba:
 | `std:*` | `std/` | Biblioteca en Varn sobre `runtime:*`; es lo que importa el usuario |
 
 La std se distribuye siempre como imagen `std.vnb` (ver
-[`MODULES_SYSTEM.md`](/arquitectura/modules-system/)); los nativos, ver
-[`LBI_ARCHITECTURE.md`](/arquitectura/lbi-architecture/).
+[módulos](/arquitectura/modules-system/)); los nativos, ver
+[LBI](/arquitectura/lbi-architecture/).
 
 ## `std/` (29 módulos, 152 archivos `.vn`)
 
