@@ -116,7 +116,26 @@ print(hacerNadar(new Pato("Lucas")))  // Lucas nada 10m
 ```
 
 Una función que recibe la interfaz acepta cualquier clase que la cumpla. Los
-campos de interfaz pueden ser opcionales (`puerto?: int`).
+campos de interfaz pueden ser opcionales (`puerto?: int`). Las interfaces
+también son genéricas:
+
+```ts
+interface Fuente<T> {
+    siguiente(): T
+}
+
+class Turno implements Fuente<str> {
+    n: int = 0
+    siguiente(): str {
+        this.n = this.n + 1
+        return `turno-${this.n}`
+    }
+}
+
+function toma<T>(f: Fuente<T>): T { return f.siguiente() }
+
+print(toma(new Turno()))  // turno-1
+```
 
 `Display` (`toString()`) y `Debug` (`debug()`) son contratos para mostrar
 valores, pero se llaman explícitos: `print` renderiza la estructura (`Caja {
