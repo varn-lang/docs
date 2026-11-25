@@ -1,32 +1,28 @@
 ---
 title: "Comportamiento en runtime"
-description: "Cómo se ejecuta lo que declaras."
+description: "Cómo se ejecuta lo que declaras: intérprete, JIT, heap, isolates y std."
 ---
 
-Sin cifras: FrameStore, GC, JIT y pipeline ya están documentados en esos archivos.
-No duplicarlos aquí.
+Lo que declaras es lo que corre: sin máquina virtual externa, sin recolección impredecible.
 
-## Lo verificado en tests
+## Dos motores
 
-- Dos backends: intérprete bytecode y JIT. `VN_NO_JIT=1` fuerza intérprete
-  (matriz de validación en `CONTRIBUTING.md`).
-- Heap compartido en hilo principal; cada `spawnIsolate` crea heap separado,
-  comunicación solo por canales
-  (`tests/isolates-multithread.test.vn`).
-- Top-level `await` en módulo (`tests/async.test.vn`,
-  `tests/async-generators.test.vn`).
-- `import.meta.main`: `true` solo en el módulo de entrada; `false` en módulos
-  importados y en los que carga un isolate. Vive en el slot 0 de la región de
-  globales de cada módulo y lo escribe el loader (`tests/import-meta-main.test.vn`).
-- `int` 64 bits con `IntegerOverflow`, sin wrap
-  (`tests/int-division.test.vn`); `int / int` = `int` truncado
-  (`tests/int-division.test.vn`).
-- La stdlib se carga siempre desde una imagen `std.vnb`: en un checkout se
-  construye desde `std/` en la caché; en un binario de release va embebida
-  (`VN_STD=@embedded`). Ver `../MODULES_SYSTEM.md`.
+Varn ejecuta bytecode en su VM y acelera las funciones calientes con un JIT (Cranelift). `VN_NO_JIT=1` fuerza el intérprete; `vn debug -p tiers` muestra qué funciones rutea cada motor. Detalle en [arquitectura](/arquitectura/architecture/) y [JIT](/arquitectura/jit-abi-v2-spec/).
+
+## Memoria
+
+El hilo principal comparte un heap con GC. Cada isolate crea su propio heap y solo se comunica por canales tipados (ver [concurrencia](/lenguaje/async-concurrency/)). Detalle en [runtime](/arquitectura/runtime-architecture/) y [VM](/arquitectura/vm-architecture/).
+
+## Módulos y std
+
+La estándar siempre se carga desde una imagen `std.vnb`: en un checkout se construye desde `std/` en la caché; en un binario release va embebida (`VN_STD=@embedded`). Detalle en [módulos](/arquitectura/modules-system/).
+
+`import.meta.main` es `true` solo en el módulo de entrada del proceso; en módulos importados y en los que carga un isolate es `false`.
+
+## Números
+
+`int` es entero de 64 bits sin wrap: desbordar lanza `IntegerOverflow`, `int / int` trunca hacia cero y dividir por cero lanza `DivisionByZero`. Convierte entre anchos con `as`.
 
 ## Closures
 
-Capturan por upvalue del frame padre (`tests/closures.test.vn`); ver
-`../VM_ARCHITECTURE.md` para el mecanismo.
-
+Capturan por upvalue del frame padre: cada iteración de un `for` tiene su propia variable (ver [variables](/lenguaje/variables/)).
