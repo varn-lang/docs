@@ -1,9 +1,9 @@
 ---
 title: "Arquitectura de Varn"
+description: "Mapa del compilador y del runtime."
 ---
 
-Mapa del compilador y del runtime. Cada cita es un archivo o símbolo del repo; si
-<!-- contradice al código, manda el código. Contrato de diseño: `AGENTS.md` -->
+Mapa del compilador y del runtime.
 
 ## Pipeline
 
@@ -25,12 +25,7 @@ ejecuta.
 | compile | `vn_compiler::from_tir::compile_module` (`lower.rs::compile_tir`) | TIR → `FunctionProto` (SSA optimizado → bytecode de registros) |
 | execute | `execute.rs`: `boot_machine` → `enter_main` | `FunctionProto` → ejecución en `vn_vm::Vm` |
 
-Orden de compilación (`compile.rs::build_executable`): se descubre el grafo de imports
-(`module_precompile::discover`; un ciclo es error), se bajan las dependencias antes que
-el módulo de entrada (`lower_dependencies`, orden topológico inverso) y cada módulo bajado
-publica sus plantillas en una `TemplateLibrary` que consume el paso `link` de sus
-importadores. Ver [arquitectura del compilador](/arquitectura/compiler-architecture/) y el
-ADR-0028 (`docs/decisions/ADR-0028-inlining-entre-modulos.md`, pendiente de publicar).
+Orden de compilación: se descubre el grafo de imports (un ciclo es error), se bajan las dependencias antes que el módulo de entrada (orden topológico inverso) y cada módulo bajado publica sus plantillas para el paso `link` de sus importadores. Ver [arquitectura del compilador](/arquitectura/compiler-architecture/).
 
 No hay fase JIT en el pipeline: el tiering vive dentro de la VM
 (`vn-vm/src/jit/tiering.rs`) y llama a `vn-jit` cuando una función se calienta.
@@ -41,8 +36,7 @@ El TIR lo emite después `vn-emit` a partir de esos artefactos.
 
 ## Crates
 
-31 miembros del workspace (`Cargo.toml`): 30 crates + `xtask`. Grafo de dependencias
-real en `docs/dev/CRATES_STATE.md`.
+31 miembros del workspace: 30 crates + `xtask`.
 
 | Capa | Crates |
 |---|---|
