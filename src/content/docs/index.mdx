@@ -1,0 +1,45 @@
+---
+title: "Varn"
+description: Sintaxis de alto nivel, rendimiento de bajo nivel. Documentación oficial del lenguaje Varn.
+template: splash
+hero:
+  tagline: Sintaxis de alto nivel, rendimiento de bajo nivel. Un lenguaje estáticamente tipado con sintaxis familiar, compilado a bytecode de registros con VM propia y JIT.
+  actions:
+    - text: Primeros pasos
+      link: /guias/primeros-pasos/
+      icon: right-arrow
+    - text: Referencia del CLI
+      link: /guias/cli/
+      icon: document
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```vn
+import { describe, it, expect } from "std:test"
+
+enum Forma { Circulo(float), Rect(float, float) }
+
+function area(f: Forma): float {
+    return match (f) {
+        Circulo(r) => 3.14159 * r * r,
+        Rect(w, h) => w * h,
+    }
+}
+```
+
+<CardGrid stagger>
+	<Card title="Guías" icon="rocket">
+		De cero a `vn run`: [primeros pasos](/guias/primeros-pasos/), [instalación](/guias/instalacion/) y [CLI](/guias/cli/).
+	</Card>
+	<Card title="Lenguaje" icon="document">
+		Tipos, funciones, clases, `match`, async y generadores en la [guía del lenguaje](/lenguaje/indice/).
+	</Card>
+	<Card title="Arquitectura" icon="setting">
+		Compilador, TIR, VM y JIT por dentro: [cómo está hecho Varn](/arquitectura/indice/).
+	</Card>
+	<Card title="Estado: pre-1.0" icon="warning">
+		APIs inestables; los cambios incompatibles se anuncian en el [changelog](https://github.com/varn-lang/varn/blob/main/CHANGELOG.md). Ver [estabilidad](/guias/estabilidad/).
+	</Card>
+</CardGrid>
