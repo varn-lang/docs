@@ -66,12 +66,110 @@ Las vistas del IDE usan el mismo análisis que el LSP: `lsp:hovers`, `lsp:semant
 - `VN_GC_TRACE=1`: una línea por colección menor, en cualquier comando.
 - `VN_GC_STRESS=N`: colecciona cada `N` objetos jóvenes (por ejemplo `64`); sirve para cazar raíces perdidas.
 
-## Ejemplos
+## Ejemplos reales
+
+Programa base (`hola.vn`):
+
+```ts
+function saludar(nombre: str): str {
+    return `Hola, ${nombre} desde Varn!`
+}
+
+print(saludar("Mundo"))
+```
+
+### Tokens: qué ve el lexer
 
 ```bash
 vn debug -p tokens hola.vn
+```
+
+```text
+Idx | Loc | Kind       | Lexeme
+0   | 2:0 | Function   | "function"
+1   | 2:9 | Identifier | "saludar"
+2   | 2:16| LParen     | "("
+3   | 2:17| Identifier | "nombre"
+4   | 2:23| Colon      | ":"
+5   | 2:25| Identifier | "str"
+11  | 3:11| TemplateHead| "`Hola, ${"
+12  | 3:20| Identifier | "nombre"
+13  | 3:27| TemplateTail| "} desde Varn!`"
+```
+
+La interpolación no es un string plano: el lexer la parte en `TemplateHead`, expresión y `TemplateTail`.
+
+### AST: la forma del programa
+
+```bash
 vn debug -p ast hola.vn
-vn debug -p bytecode hola.vn
+```
+
+```text
+├── FunctionDecl saludar
+│   └── BlockStmt
+│       └── ReturnStmt
+│           └── Template
+│               ├── "Hola, "
+│               ├── nombre (id)
+│               └── " desde Varn!"
+└── ExprStmt
+    └── Call print
+        └── Call saludar
+            └── "Mundo" (str)
+```
+
+### Bytecode: qué corre la VM
+
+```bash
+vn debug -p bytecode --fn saludar hola.vn
+```
+
+```text
+fn saludar (arity: 2, regs: 7, upvalues: 0)
+  constants (2)
+  [000] "Hola, "
+  [001] " desde Varn!"
+  code (10) words
+  Off | Lin | Opcode    | Operands / Hint
+  0000|  2  | LoadConst | r2 = #0 ; "Hola, "
+  0002|  2  | StrConcat | r3 = r2 + r1
+  0004|  2  | LoadConst | r2 = #1 ; " desde Varn!"
+  0006|  2  | StrConcat | r4 = r3 + r2
+  0008|  2  | Return    | r4
+```
+
+Sin `--fn`, el volcado incluye también `<module>` (el toplevel). Cada instrucción cita su línea de origen.
+
+### Tiers: qué acelera el JIT
+
+```bash
 vn debug -p tiers hola.vn
+```
+
+```text
+función  | words | tier | razón
+<module> |  26   | clif | (native: alloc+boxed)
+saludar  |  10   | clif | (native: alloc+boxed)
+```
+
+`clif` significa que el JIT la baja a Cranelift. Si una función cae a `gate` o `bail`, `vn debug -p bails` agrupa la causa.
+
+### Summary: el módulo de un vistazo
+
+```bash
+vn debug -p summary hola.vn
+```
+
+```text
+funciones: 2 · bytecode: 36 words · constantes: 6 · exports: 0
+<module> 26 words · saludar 10 words
+```
+
+### Traza de ejecución
+
+```bash
 vn run --trace hola.vn
 ```
+
+Ejecuta y vuelca cada instrucción con su valor. Para programas grandes, combina con `--fn` en `debug` antes de trazar.
