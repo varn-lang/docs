@@ -83,8 +83,26 @@ cd mi-proyecto
 vn run main.vn
 ```
 
-`vn init` crea `main.vn` y `vn.toml`. La caché es global (`~/.vn/cache`, o
-`VN_HOME`/`VN_CACHE_DIR`); `vn run` no escribe en el proyecto.
+`vn init` crea `main.vn`, `vn.toml` y `.vn/.env`:
+
+```ts
+// main.vn (generado)
+
+// mi-proyecto
+
+print("Hola desde mi-proyecto!")
+```
+
+```toml
+# vn.toml (generado)
+name = "mi-proyecto"
+version = "0.1.0"
+main = "main.vn"
+
+[dependencies]
+```
+
+La caché es global (`~/.vn/cache`, o `VN_HOME`/`VN_CACHE_DIR`); `vn run` no escribe en el proyecto. `vn doctor` diagnostica instalación, std resuelta y variables (`VN_STD`, `VN_HOME`, `VN_CACHE_DIR`…).
 
 ## 5. Tests
 
