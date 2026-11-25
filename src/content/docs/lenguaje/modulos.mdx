@@ -8,6 +8,12 @@ lo demás queda privado del archivo.
 
 ## `export` e `import`
 
+```mermaid
+flowchart LR
+    vecino["./mates.vn"] --"ruta relativa"--> imp["import"]
+    esquema["std:fs · std:http · std:task …"] --"por esquema, sin ruta"--> imp
+```
+
 `mates.vn`:
 
 ```ts

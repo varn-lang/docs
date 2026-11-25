@@ -15,6 +15,13 @@ Detalle completo en `docs/internals/JIT_ABI_V2_SPEC.md`; aquí el resumen normat
 
 ## 2. Convención de llamada JIT
 
+```mermaid
+flowchart TB
+    intento["intenta Native (Tail, i64/f64)"] --> cabe{"¿cabe?"}
+    cabe --sí--> nat["Native (frameless si puede)"]
+    cabe --no--> framed["Framed (sret en Windows)"]
+```
+
 Dos activaciones (`vn-jit/src/clif/abi.rs`): `Native` (firma
 `NativeShape`, `CallConv::Tail`, `Int|Bool→i64`, `Float→f64`, resto boxed
 `i64×2`; `NATIVE_FRAMELESS = 1<<63`) y `Framed` (`raw_signature`, `sret` en

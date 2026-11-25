@@ -43,6 +43,14 @@ Sin anotación, el literal manda: `42` es `int`, `3.14` es `float`, `"x"` es `st
 
 ## Nulos explícitos: `T?`
 
+```mermaid
+flowchart LR
+    v["valor T?"] --> esNulo{"¿null?"}
+    esNulo --sí--> def["?? pone el defecto"]
+    esNulo --no--> conecta["?. encadena"]
+    conecta --> estrecha["is estrecha el tipo"]
+```
+
 No hay `null` silencioso. Un tipo que admite ausencia se marca con `?`:
 
 ```ts

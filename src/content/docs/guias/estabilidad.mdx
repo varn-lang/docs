@@ -7,6 +7,14 @@ sidebar:
 
 Varn está en **pre-1.0**. Mientras la versión mayor sea `0`:
 
+```mermaid
+flowchart TB
+    cambio{"¿qué cambió?"}
+    cambio --"incompatible"--> minor["sube minor (0.1 → 0.2)"]
+    cambio --"fix compatible"--> patch["sube patch"]
+    minor --> changelog["CHANGELOG: Changed/Removed + migración"]
+```
+
 - Un cambio incompatible sube la versión *minor* (`0.1` → `0.2`). Se acepta cuando trae una ganancia medible.
 - Un fix compatible sube la *patch*.
 - Todo cambio incompatible aparece en [CHANGELOG](https://github.com/varn-lang/varn/blob/main/CHANGELOG.md) bajo `Changed` o `Removed`, con la migración.

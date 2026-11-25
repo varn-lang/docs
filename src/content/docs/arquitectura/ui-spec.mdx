@@ -6,6 +6,11 @@ description: "Widgets, layout y backend headless y real."
 Version: 1.0-draft
 Module: `std:ui`
 
+```mermaid
+flowchart LR
+    senal["cambia señal"] --> recomp["recomputa componente lector"] --> layout["computeLayout"] --> pinta["pinta"]
+```
+
 > **Estado de implementación (2026-10-26, verificado en `std/ui/` y `std/signals/`).**
 > El grafo reactivo vive en `std:signals`, independiente de la UI: `Readable<T>`
 > (`Signal<T>`, `Computed<T>`), `effect`, `batch`, `untracked`, `onCleanup`, `Scope`,
