@@ -1,13 +1,9 @@
 ---
 title: "Generadores"
-description: "`function*`, `yield` y protocolos de iteración."
+description: "function*, yield, yield* y consumo con for...in."
 ---
 
----
-
-## 1. Funciones Generadoras (`function*`)
-
-Una función marcada con `*` es un **generador**: cada vez que se llama a `.next()`, la ejecución avanza hasta el siguiente `yield` y se detiene, devolviendo `{ value, done }`.
+Una función marcada con `*` es un **generador**: cada `next()` avanza hasta el siguiente `yield` y devuelve el valor, o `null` cuando termina.
 
 ```ts
 function* range_gen(start: int, end: int) {
@@ -19,22 +15,34 @@ function* range_gen(start: int, end: int) {
 }
 
 const gen = range_gen(0, 5)
-print(gen.next().value == 0)  // true
-print(!gen.next().done)  // true
-gen.next()
-gen.next()
-const g3 = gen.next()
-print(g3.value == 3)  // true
-const gend = gen.next()
-print(gend.done)  // true
+print(gen.next())  // 0
+print(gen.next())  // 1
 ```
 
----
+## Consumo
 
-## 2. Generadores Infinitos
+La forma normal es `for...in` (Varn no tiene `for...of`); también vale `while` con asignación:
 
 ```ts
-function* fib_gen() {
+let total = 0
+for (const v in range_gen(0, 5)) {
+    total = total + v
+}
+print(total)  // 10
+
+const g = range_gen(0, 3)
+while (const v = g.next()) {
+    print(v)
+}
+// 0, 1, 2
+```
+
+Un generador no puede ceder `null`: `null` marca el final.
+
+## Infinitos
+
+```ts
+function* fib() {
     let a = 0
     let b = 1
     while (true) {
@@ -45,227 +53,60 @@ function* fib_gen() {
     }
 }
 
-const fib2 = fib_gen()
-const fibs: int[] = []
-for (let i = 0; i < 8; i = i + 1) {
-    fibs.push(fib2.next().value)
-}
-print(fibs[0] == 0)  // true
-print(fibs[1] == 1)  // true
-print(fibs[7] == 13)  // true
-```
-
----
-
-## 3. Valores Complejos en `yield`
-
-Los generadores pueden hacer `yield` de cualquier tipo de heap: strings, arrays, objetos, otros generadores.
-
-```ts
-function* yieldsStrings() {
-    yield "a string"
-}
-print(yieldsStrings().next().value == "a string")  // true
-
-function* yieldsArrays() {
-    yield [1, 2, 3]
-}
-const arr = yieldsArrays().next().value
-print(arr.length == 3 && arr[1] == 2)  // true
-
-function* yieldsObjects() {
-    yield { a: 1, b: 2 }
-}
-const obj = yieldsObjects().next().value
-print(obj.a == 1 && obj.b == 2)  // true
-```
-
----
-
-## 4. Generadores que Acceden a Estado Global
-
-```ts
-let moduleCounter = 0
-function bumpCounter(): int {
-    moduleCounter = moduleCounter + 1
-    return moduleCounter
-}
-function* touchesModuleState() {
-    yield bumpCounter()
-    yield bumpCounter()
-}
-const counted = touchesModuleState()
-print(counted.next().value == 1)  // true
-print(counted.next().value == 2)  // true
-
-```
-
----
-
-## 5. Generadores que Hacen `return`
-
-El valor del `return` final es accesible en el último `next()` con `done == true`:
-
-```ts
-function* returnsAHeapValue() {
-    yield [1]
-    return [9, 9]
-}
-const returning = returnsAHeapValue()
-returning.next()
-const finalResult = returning.next()
-print(finalResult.done && finalResult.value[0] == 9)  // true
-
-```
-
----
-
-## 6. Generadores Anidados (Yield de Generadores)
-
-```ts
-function* inner() {
-    yield 41
-}
-function* yieldsAGenerator() {
-    yield inner()    // yield el generador como valor
-}
-const nested = yieldsAGenerator().next().value
-print(nested.next().value == 41)  // true
-
-```
-
----
-
-## 7. Generadores en `for...of`
-
-```ts
-const gen = range_gen(0, 5)
-// Consumo manual:
-gen.next()   // { value: 0, done: false }
-gen.next()   // { value: 1, done: false }
-
-// Consumo con for...of
-for (let i = 0; i < 8; i = i + 1) {
-    fibs.push(fib2.next().value)
+const f = fib()
+let n = 0
+for (const v in f) {
+    if (n == 7) { print(v) break }  // 13
+    n = n + 1
 }
 ```
 
----
-
-## 8. Async Generators (`async function*`)
-
-Combinan `async`/`await` con `yield` para producir valores de forma asíncrona.
+## `yield*`: delegar
 
 ```ts
-async function tenTimes(n: int): int {
+function* ab() {
+    yield 1
+    yield 2
+}
+
+function* cd() {
+    yield* ab()  // equivale a ceder 1, luego 2
+    yield 3
+}
+
+let s = 0
+for (const v in cd()) {
+    s = s + v
+}
+print(s)  // 6
+```
+
+## Cierre
+
+Un generador suspendido dentro de `try/finally` ejecuta sus `finally` al cerrarse:
+
+- `gen.close()` lo cierra y corren los `finally` de dentro hacia fuera.
+- `for...in` y `for await` lo cierran al salir por `break`, `return` o `throw`.
+
+## Async generators
+
+Combinan `async`/`await` con `yield`. La función devuelve `Task`, el generador cede valores asíncronos:
+
+```ts
+async function diez(n: int): Task<int> {
     return n * 10
 }
 
-async function* awaitsThenYields() {
-    yield await tenTimes(1)    // 10
-    yield await tenTimes(2)    // 20
-    yield await tenTimes(3)    // 30
+async function* serie(): AsyncGenerator<int> {
+    yield await diez(1)  // 10
+    yield await diez(2)  // 20
 }
 
-const manual = awaitsThenYields()
-print(manual.next().value == 10)  // true
-print(manual.next().value == 20)  // true
-print(manual.next().value == 30)  // true
-print(manual.next().done)  // true
-```
-
-### `await` entre yields
-
-```ts
-async function* awaitsBetweenYields() {
-    const first = await tenTimes(4)    // 40
-    yield first
-    const second = await tenTimes(first - 35)  // tenTimes(5) = 50
-    yield second
-}
-
-const between = awaitsBetweenYields()
-print(between.next().value == 40)  // true
-print(between.next().value == 50)  // true
-```
-
-### Heap values desde async generators
-
-```ts
-async function* yieldsHeapValues() {
-    yield [await tenTimes(1), await tenTimes(2)]   // [10, 20]
-}
-const heaps = yieldsHeapValues().next().value
-print(heaps.length == 2 && heaps[1] == 20)  // true
-```
-
-### `for await` sobre async generators
-
-```ts
 let total = 0
-for await (const v in awaitsThenYields()) {
+for await (const v in serie()) {
     total = total + v
 }
-print(total == 60)  // true
-
-// También funciona con for...of normal (valores ya settled)
-let plain = 0
-for (const v in awaitsThenYields()) {
-    plain = plain + v
-}
-print(plain == 60)  // true
+print(total)  // 30
 ```
 
-### Manejo de errores dentro de async generators
-
-```ts
-async function* catchesItsOwnRejection() {
-    try {
-        await failing()
-        yield -1
-    } catch (e) {
-        yield 99
-    }
-}
-print(catchesItsOwnRejection().next().value == 99)  // true
-```
-
-### `await` de suspensiones reales
-
-```ts
-async function* awaitsSleep() {
-    await sleep(1)
-    yield 7
-}
-print(awaitsSleep().next().value == 7)  // true
-```
-
----
-
-## 9. Interfaz del Generador
-
-| Propiedad/Método | Tipo | Descripción |
-|-----------------|------|-------------|
-| `.next()` | `T?` | Avanza al siguiente `yield`; devuelve el valor cedido, o `null` cuando el generador terminó. |
-| `.close()` | `void` | Cierra un generador suspendido y ejecuta sus `finally`. |
-
-Un generador no puede ceder `null` (marca el final). Para consumirlo sin comparar: `while (const v = gen.next()) { ... }` o `for (const v in gen)`.
-
-Para **async generators**: `.next()` devuelve `Task<T?>` (`await gen.next()`), y `.close()` devuelve `Task<void>`.
-
----
-
-## 10. `yield` como sentencia, `yield*` y cierre
-
-`yield` no produce valor (`next()` no envía nada al generador), así que solo se acepta como sentencia: `const x = yield 1` es un error de sintaxis.
-
-`yield* fuente;` delega: equivale a `for (const x in fuente) { yield x; }` y acepta cualquier cosa que `for...of` acepte.
-
-Un generador suspendido dentro de un `try/finally` ejecuta sus `finally` cuando se cierra:
-
-- `gen.close()` reanuda el generador con la señal de cierre; corren todos los `finally` que lo rodean, de dentro hacia fuera, y los errores que lancen llegan a quien llamó a `close()`.
-- `for...of` y `for await` sobre un generador lo cierran al salir por `break`, `return` o `throw`.
-- En un `async function*`, `close()` devuelve una `Task`: `await gen.close()`.
-
-Los tests son `tests/generator-close-runs-finally.test.vn` y los fixtures `tests/errors/yield-*.vn`.
-
+En un `async function*`, `close()` devuelve una `Task`: `await gen.close()`.
