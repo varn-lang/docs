@@ -287,7 +287,7 @@ let u1 = new User(10, "Alice", "admin")
 let u2 = u1 with { name: "Bob", role: "editor" }
 ```
 
-Ver [clases y objetos](/lenguaje/classes-objects/) §9 para detalles completos.
+Ver [clases y objetos](/lenguaje/clases-objetos/) para detalles completos.
 
 ---
 
