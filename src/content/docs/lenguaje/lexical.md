@@ -268,7 +268,7 @@ function classify(n: int): str {
 ### 5.10 Spread (`...`)
 ```ts
 const spread = [...[1, 2], ...[3, 4]]
-const ext    = { ...base, z: 3 }
+const ext    = #{ ...base, z: 3 }
 ```
 
 ### 5.11 `is` y `::type`

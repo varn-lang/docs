@@ -68,12 +68,12 @@ las resuelve con `ExceptionRange` del chunk.
 - **Async**: `await` monta la tarea aguardada como frame de quien aguarda; solo una celda pendiente suspende.
 - **Generadores**: frame congelado que se reanuda sobre la pila de quien llama.
 - **JIT**: Cranelift, activaciones `Native`/`Framed`, try/catch puro sin `longjmp` en `vn-jit`. Ver [`JIT_ABI_V2_SPEC.md`](/arquitectura/jit-abi-v2-spec/).
-- **Std**: siempre desde una imagen `std.vnb` (embebida o construida en caché), con interfaz, bytecode y plantillas de inlining por módulo. Ver [`MODULES_SYSTEM.md`](/arquitectura/modules-system/).
+- **Std**: siempre desde una imagen `std.vnb` (embebida o construida en caché), con interfaz, bytecode y plantillas de inlining por módulo. Ver [módulos](/arquitectura/modules-system/).
 
 ## Más detalle
 
 - [`COMPILER_ARCHITECTURE.md`](/arquitectura/compiler-architecture/) — TIR → SSA → pases → bytecode.
 - [`TIR_CONTRATO_TIPADO.md`](/arquitectura/tir-contrato-tipado/) — contrato `TirModule`/`BackendTy`.
-- [`VM_ARCHITECTURE.md`](/arquitectura/vm-architecture/), [`RUNTIME_ARCHITECTURE.md`](/arquitectura/runtime-architecture/) — VM, scheduler, isolates.
-- [`LBI_ARCHITECTURE.md`](/arquitectura/lbi-architecture/), [`NATIVE_ABI_SPEC.md`](/arquitectura/native-abi-spec/), [`HOST_BOUNDARY_SPEC.md`](/arquitectura/host-boundary-spec/) — nativos, ABI, permisos.
+- [máquina virtual](/arquitectura/vm-architecture/), [runtime](/arquitectura/runtime-architecture/) — VM, scheduler, isolates.
+- [LBI](/arquitectura/lbi-architecture/), [ABI nativo](/arquitectura/native-abi-spec/), [frontera con el host](/arquitectura/host-boundary-spec/) — nativos, ABI, permisos.
 

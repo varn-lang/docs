@@ -35,5 +35,5 @@ Ids de op **densos**: `registry()` asigna índices en orden de registro, empezan
 
 Declaradas en el contrato con `@capability("<dominio>", …)` sobre la función (dominios canónicos de `vn-core/src/sandbox.rs`, validados en el parse; conjunto unido con `", "`); el macro las guarda en el `NativeOpEntry`. Dominios en uso: `sys.ffi` (12), `ui` (20), `sys.env` (2), `sys.exec` (3), `fs.read, fs.write` (sqlite `open`).
 
-Chequeo en `check_native_fn_capability` (`dispatch/mod.rs`), llamado por la VM antes de invocar el nativo (`vn-vm/src/exec/ctx_gc.rs`): exige TODOS los dominios y deniega lo desconocido (fail-closed) → `E_HOST_PERMISSION_DENIED:id=<mod>:<símbolo>:capability=<dominio>`. Nativos sin `@capability` no se filtran individualmente; el resto del gate es la máscara del CLI (ver `HOST_BOUNDARY_SPEC.md`).
+Chequeo en `check_native_fn_capability` (`dispatch/mod.rs`), llamado por la VM antes de invocar el nativo (`vn-vm/src/exec/ctx_gc.rs`): exige TODOS los dominios y deniega lo desconocido (fail-closed) → `E_HOST_PERMISSION_DENIED:id=<mod>:<símbolo>:capability=<dominio>`. Nativos sin `@capability` no se filtran individualmente; el resto del gate es la máscara del CLI (ver [frontera con el host](/arquitectura/host-boundary-spec/)).
 
