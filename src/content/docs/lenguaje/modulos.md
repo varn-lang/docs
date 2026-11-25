@@ -57,5 +57,5 @@ se importan (`import * as Lib from "./lib.vn"` accede a `Lib.Geometria...`).
 
 Cada área de la estándar vive tras su esquema: `std:fs` (ficheros), `std:http`
 (cliente y servidor), `std:task` (`spawn`, `parallel`, canales), `std:test`
-(tests), `std:sqlite`, `std:crypto`, `std:time`, `std:path`. El catálogo completo llegará con la página `biblioteca-estandar` (próximamente);
-mientras tanto, cada módulo se documenta solo.
+(tests), `std:sqlite`, `std:crypto`, `std:time`, `std:path`. Catálogo en
+[biblioteca estándar](/lenguaje/standard-library/).
