@@ -3,8 +3,6 @@ title: "Sintaxis léxica"
 description: "Comentarios, literales y tokens."
 ---
 
----
-
 ## 1. Identificadores
 
 Los identificadores siguen la convención *camelCase* (variables, funciones) y *PascalCase* (clases, interfaces, enums). Reglas:
@@ -23,7 +21,7 @@ const [head, _] = [1, 2]
 
 ## 2. Palabras Reservadas
 
-Lista exacta del lexer (`crates/vn-lexer/src/keywords.rs:12-78`):
+Lista exacta del lexer (reservadas aunque no todas tengan sentencia; `switch` no existe como sentencia: `match` lo cubre):
 
 ```
 let  const  var  function  class  struct  interface  type  enum
@@ -71,9 +69,7 @@ print(0.1 + 0.2 > 0.29 && 0.1 + 0.2 < 0.31)  // true
 print(1.0 / 3.0 > 0.333 && 1.0 / 3.0 < 0.334)  // true
 ```
 
-Requiere punto decimal. `int / int` es `int` truncado
-(`tests/int-division.test.vn`); la división `float` usa operandos `float`
-(`tests/int-division.test.vn`).
+Requiere punto decimal. `int / int` es `int` truncado; la división `float` usa operandos `float`.
 
 ### 4.3 Literales `decimal`
 
@@ -199,7 +195,7 @@ const ok = /^ab+c$/i.test("ABBC")
 | `+` | Suma / concatenación de strings |
 | `-` | Resta / negación unaria |
 | `*` | Multiplicación |
-| `/` | División: `int / int` es `int` truncado hacia cero (`tests/int-division.test.vn`); `float / float` es `float` |
+| `/` | División: `int / int` es `int` truncado hacia cero; `float / float` es `float` |
 | `%` | Módulo |
 | `**` | Potencia |
 
@@ -217,7 +213,7 @@ Con cortocircuito: `&&` no evalúa el lado derecho si el izquierdo es falso; `||
 ### 5.5 Null-coalescing
 ```ts
 const maybe: int? = 42
-print((maybe ?? 0) == 42)  // `??` sobre un no-nulo es error (VN3028)  // true
+print((maybe ?? 0) == 42)  // true
 print((null ?? 99) == 99)  // true
 print((null ?? null ?? 7) == 7)  // true
 ```
@@ -225,7 +221,7 @@ print((null ?? null ?? 7) == 7)  // true
 ### 5.6 Null-coalescing Assignment (`??=`)
 ```ts
 let a: int? = null
-a ??= 42          // a es ahora 42  (tests/primary-constructors-nullish-assign.test.vn)
+a ??= 42          // a es ahora 42
 a ??= 999         // no cambia: a sigue siendo 42
 ```
 
@@ -279,9 +275,7 @@ function describeChar(c: char): str {
 
 ---
 
-## 6. Secuencias de Escape en cadenas `str`
-
-> NO-VERIFICADO como tabla: ningún test fija el conjunto exacto.
+## 6. Secuencias de escape en cadenas `str`
 
 | Secuencia | Carácter |
 |-----------|---------|
