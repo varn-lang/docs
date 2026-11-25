@@ -82,9 +82,41 @@ Los que lanza el propio runtime y la std:
 - `DivisionByZero`: `1 / 0` en enteros.
 - `RangeError`: rango imposible (p. ej. validar una edad de 200).
 - `ChannelClosed`: operar sobre un canal cerrado.
-- `ParseError`: `new Regex` con patrón inválido.
+- `ParseError`: `new Regex` con patrón inválido (lleva `position`).
 - `VN4302`: llamar sin la `@capability` que pide (ver [red](/lenguaje/standard-library/)).
 - `VN3025`: aviso (no error) al llamar algo `@deprecated`.
+
+Los errores de la std viven en `std:error` (`StdError`, `IoError`,
+`ParseError`, `DecodeError`, `CapabilityError`, `TimeoutError`…) y encadenan
+causa:
+
+```ts
+import { ParseError, DecodeError } from "std:error"
+
+function leeNumero(texto: str): int {
+    const n = int.tryParse(texto)
+    if (n == null) {
+        throw new ParseError(`no es numero: ${texto}`, 0)
+    }
+    return n
+}
+
+try {
+    leeNumero("abc")
+} catch (e: ParseError) {
+    print(e.message)   // no es numero: abc
+    print(e.position)  // 0
+}
+
+try {
+    try {
+        leeNumero("xyz")
+    } catch (origen) {
+        throw new DecodeError("$.cantidad", "cantidad invalida", origen)
+    }
+} catch (e: DecodeError) {
+    print(e.cause != null)  // true
+}
 
 ## `Result` y el `try` prefijo
 
