@@ -86,6 +86,41 @@ print(identidad("hola"))     // hola (T se infiere si lo omites)
 Las clases también son genéricas (`class Caja<T>`) y los métodos pueden
 introducir los suyos (`map<U>(f: (T) => U): Caja<U>`).
 
+## Restricciones: `<T extends Interfaz>`
+
+Con `extends`, el parámetro promete una interfaz y el cuerpo puede usar sus
+miembros; las extensiones genéricas solo existen donde se cumple:
+
+```ts
+interface Medible { peso(): int }
+
+class Tornillo implements Medible {
+    peso(): int { return 5 }
+}
+
+class Tuerca implements Medible {
+    peso(): int { return 3 }
+}
+
+function pesaTotal<T extends Medible>(xs: T[]): int {
+    let n = 0
+    for (const x in xs) { n = n + x.peso() }
+    return n
+}
+
+extension<T extends Medible> on T[] {
+    pesoTotal(): int {
+        let n = 0
+        for (const x in this) { n = n + x.peso() }
+        return n
+    }
+}
+
+const caja: Medible[] = [new Tornillo(), new Tuerca()]
+print(pesaTotal(caja))  // 8
+print(caja.pesoTotal()) // 8
+```
+
 ## Preguntar el tipo: `::type`
 
 `valor::type` devuelve el nombre del tipo en runtime como `str`. Útil para
