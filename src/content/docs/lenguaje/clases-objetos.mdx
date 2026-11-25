@@ -116,3 +116,57 @@ class Cuadrado extends Figura {
 
 print(new Cuadrado(3.0).describir())  // area 9.0
 ```
+
+## Decoradores
+
+Un decorador con `@` envuelve la declaración que sigue. Los de método reciben
+`(fn, ctx)` y devuelven la función que la reemplaza; los de clase reciben la
+clase. Con varios, se evalúan de abajo arriba:
+
+```ts
+import { ClassRef, FunctionRef } from "std:reflect"
+
+const llamadas: str[] = []
+
+function auditar(fn: FunctionRef, ctx: MethodContext): FunctionRef {
+    return (...args: str[]) => {
+        llamadas.push(ctx.name)
+        return (fn as (...args: str[]) => str)(...args)
+    }
+}
+
+class Panaderia {
+    @auditar
+    hornear(pieza: str): str { return `pan de ${pieza}` }
+}
+
+const horno = new Panaderia()
+print(horno.hornear("maiz"))  // pan de maiz
+print(llamadas)               // ["hornear"]
+```
+
+Una fábrica devuelve el decorador, lo que permite parametrizar:
+
+```ts
+import { MetaKey, ClassRef } from "std:reflect"
+
+const EstanteKey = MetaKey.create<ClassRef, str>()
+
+function estante(pasillo: str) {
+    return (cls: ClassRef) => { EstanteKey.set(cls, pasillo) }
+}
+
+@estante("A-3")
+class Harina {}
+
+print(EstanteKey.get(Harina))  // A-3
+```
+
+El contexto dice qué se decora: `MethodContext` (`name`, `isStatic`),
+`GetterContext`, `SetterContext`, `ConstructorContext`, `PropertyContext`.
+En posición de decorador, un nombre builtin siempre gana al del ámbito.
+
+Integrados: `@deprecated("usa X en su lugar")` avisa (`VN3025`) pero ejecuta;
+`@pure` marca funciones sin efectos; `@test` marca objetivos de `vn test`;
+`@capability("fs.read")` exige el permiso al llamador y se propaga (ver
+[frontera con el host](/arquitectura/host-boundary-spec/)).
