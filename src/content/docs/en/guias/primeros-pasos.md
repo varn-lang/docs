@@ -44,7 +44,7 @@ class Counter {
     }
 }
 
-async function double(n: int): int {
+async function double(n: int): Task<int> {
     return n * 2
 }
 
@@ -86,8 +86,7 @@ vn test                    # every .test.vn file in the project
 vn test path/to/file.vn    # just one
 ```
 
-The assertion framework lives in the `std:test` module (its full reference
-will arrive with the `biblioteca-estandar` page).
+The assertion framework lives in the `std:test` module; see the [standard library](/lenguaje/standard-library/).
 
 ## Next
 
