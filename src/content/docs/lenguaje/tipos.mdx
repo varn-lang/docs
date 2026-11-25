@@ -116,6 +116,24 @@ interface Direccion {
 }
 ```
 
+## Structs: valores con igualdad estructural
+
+`struct` es un valor nominal inmutable: dos structs con los mismos campos son
+`==`. Se construye con literal o con `new`; los campos omitidos toman su
+defecto:
+
+```ts
+struct PuntoEntrega {
+    calle: str
+    numero: int = 0
+    piso: str = "bajo"
+}
+
+const a: PuntoEntrega = { calle: "Mayor", numero: 7 }
+print(a.piso)  // bajo (defecto)
+print(a == new PuntoEntrega("Mayor", 7, "bajo"))  // true
+```
+
 ## Enums con datos y métodos
 
 Un enum puede llevar payload por variante, campos compartidos con constructor

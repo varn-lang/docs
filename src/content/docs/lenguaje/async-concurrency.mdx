@@ -76,11 +76,26 @@ Ejecuta todas las tareas en paralelo y devuelve los resultados en el mismo orden
 ### Combinadores
 
 ```ts
-import { Task } from "std:task"
+import { Task, delay } from "std:task"
 
-const winner = await Task.race([rapida, lenta])
-const todos = await Task.all([t1, t2])
-const estados = await Task.allSettled([ok, fallo])
+async function pideA(): Task<str> {
+    await delay(50)
+    return "tornillos"
+}
+
+async function pideB(): Task<str> {
+    await delay(5)
+    return "tuercas"
+}
+
+const todo = await Task.all([pideA(), pideB()])
+print(todo)  // [tornillos, tuercas] (mismo orden)
+
+print(await Task.race([pideA(), pideB()]))  // tuercas (el más rápido)
+
+const conFallo = await Task.allSettled([pideB(), (async (): Task<str> => { throw new Error("roto") })()])
+print(conFallo[0].unwrap())  // tuercas
+print(conFallo[1].isErr())   // true (no lanza: el fallo va dentro)
 ```
 
 ## 4. `TaskGroup`: grupos de tareas
