@@ -60,6 +60,31 @@ El `for...in` recorre colecciones (arrays por valor, registros por clave,
 `Map` por entrada desestructurada). No existe `for...of`: en Varn todo lo
 recorrible se recorre con `in`.
 
+## `using`: recursos con cierre automático
+
+Si la clase tiene `dispose()`, `using` lo llama al salir del bloque — aunque haya
+`return` o `throw` por en medio. Vale varios declaradores en una sola sentencia
+y también a nivel de módulo:
+
+```ts
+class LlaveTaller {
+    codigo: str
+    cerrada: bool = false
+    constructor(c: str) { this.codigo = c }
+    dispose(): void { this.cerrada = true }
+}
+
+function prestaHerramienta(): str {
+    using llave = new LlaveTaller("T-7")
+    return llave.codigo  // al salir, dispose() marca cerrada = true
+}
+
+print(prestaHerramienta())  // T-7
+```
+
+En grupos de tareas, `using group = new TaskGroup<int>()` cierra el grupo al
+salir; la variante asíncrona es `await group.disposeAsync()`.
+
 ## `match`
 
 ```mermaid
