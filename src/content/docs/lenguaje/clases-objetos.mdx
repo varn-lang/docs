@@ -130,6 +130,29 @@ print(r.nombre)  // Iker
 print(r.ruta)    // 7
 ```
 
+## Operadores por métodos
+
+Una clase con `add`, `equals` o `compare` gana `+`, `==` y `<` sin declarar
+nada más (`-`, `*`, `/`, `%`, `**` y `neg` funcionan igual):
+
+```ts
+class Mezcla {
+    gramos: int
+    constructor(g: int) { this.gramos = g }
+    add(o: Mezcla): Mezcla { return new Mezcla(this.gramos + o.gramos) }
+    equals(o: Mezcla): bool { return this.gramos == o.gramos }
+    compare(o: Mezcla): int { return this.gramos - o.gramos }
+}
+
+const suave = new Mezcla(100)
+const intenso = new Mezcla(250)
+print((suave + intenso).gramos)  // 350
+print(suave < intenso)           // true
+```
+
+Las interfaces de capacidad (`Equatable`, `Comparable`, `Add`, `Indexable`,
+`Default`…) nombran el mismo contrato cuando quieres pedirlo como tipo.
+
 ## Decoradores
 
 Un decorador con `@` envuelve la declaración que sigue. Los de método reciben

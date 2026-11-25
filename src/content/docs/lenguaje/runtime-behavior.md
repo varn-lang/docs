@@ -17,7 +17,7 @@ El hilo principal comparte un heap con GC. Cada isolate crea su propio heap y so
 
 La estándar siempre se carga desde una imagen `std.vnb`: en un checkout se construye desde `std/` en la caché; en un binario release va embebida (`VN_STD=@embedded`). Detalle en [módulos](/arquitectura/modules-system/).
 
-`import.meta.main` es `true` solo en el módulo de entrada del proceso; en módulos importados y en los que carga un isolate es `false`.
+`import.meta.main` es `true` solo en el módulo de entrada del proceso; en módulos importados y en los que carga un isolate es `false`. `import.meta.dirname` es el directorio del módulo actual (cada módulo ve el suyo).
 
 ## Números
 

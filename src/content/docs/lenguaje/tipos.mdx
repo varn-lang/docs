@@ -121,9 +121,35 @@ interface Direccion {
 - **Array**: `[1, 2, 3]`, tipo `int[]` o `Array<int>`. `.length`, `.map`, `.filter`,
   `.reduce`, `.find`, `.includes`, `.slice`, `.join`, `.concat`.
 - **Map**: `new Map([("a", 1), ("b", 2)])`, tipo `Map<str, int>`. `.get(k)`,
-  `m[k]`, `k in m`, `.size`. Nunca un literal de objeto: `{...}` es
+  `.set(k, v)`, `.has(k)`, `.delete(k)`, `.clear()`, `.size`, `.keys()`,
+  `.values()`; también `m[k]` y `k in m`. Nunca un literal de objeto: `{...}` es
   registro, no `Map`.
-- **Set**: `new Set([...])`, pertenencia sin duplicados.
+- **Set**: `new Set([...])`, pertenencia sin duplicados: `.add`, `.has`,
+  `.delete`, `.clear()`, `.size`.
+
+```ts
+const stock = new Map<str, int>()
+stock.set("tornillos", 120)
+print(stock.get("tornillos"))  // 120
+print(stock.has("tuercas"))    // false
+stock.delete("tornillos")
+print(stock.size)              // 0
+```
+
+## Aritmética exacta de `int`
+
+`int` es 64 bits sin wrap: desbordar lanza `IntegerOverflow`. Para controlarlo:
+
+```ts
+const MAX: int = 9223372036854775807
+print(MAX.wrappingAdd(1))    // -9223372036854775808 (envuelve)
+print(MAX.saturatingAdd(1))  // 9223372036854775807 (se queda)
+print(MAX.checkedAdd(1))     // null (avisa sin lanzar)
+```
+
+División con criterio: `div` trunca hacia cero, `floorDiv` hacia abajo,
+`ceilDiv` hacia arriba; `rem` conserva el signo del dividendo y `mod` el del
+divisor. `int.parse(" 42 ")` es `42`; `int.tryParse("abc")` es `null`.
 
 ```ts
 const lista: int[] = [1, 2, 3]
