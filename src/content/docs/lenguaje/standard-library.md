@@ -22,8 +22,16 @@ print(readText("albaran.tmp"))  // tornillos:120
 remove("albaran.tmp")
 print(exists("albaran.tmp"))  // false
 ```
-- **`std:path`**: unir, resolver y normalizar rutas.
+- **`std:path`**: `join`, `dirname`, `basename`, `extname`, `normalize`,
+  `resolve`, `isAbsolute`.
 - **`std:env`**: variables de entorno (`Env.get` devuelve `str`, nunca `null`).
+
+```ts
+import { join, basename } from "std:path"
+
+print(join("taller", "repuestos", "stock.vn"))
+print(basename("taller/stock.vn"))  // stock.vn
+```
 - **`std:process`**: procesos, args y salida.
 - **`std:sys`**: plataforma y directorio actual.
 - **`std:io`**: streams y binario.
@@ -83,7 +91,8 @@ print(new Duration(5000).seconds)  // 5
 ```
 - **`std:math`**: avanzada (`sin`, `cos`, `sqrt`).
 - **`std:collections`**: `PriorityQueue`, `LRUCache`.
-- **`std:markdown`**: parseo y render.
+- **`std:markdown`**: parseo y render (`Markdown.render`, `slugify`,
+  `extractHeadings`).
 - **`std:compress`**: compresión y binario.
 - **`std:sqlite`**: base embebida.
 - **`std:db`**: `db.sql`, `db.sqlOne` con tagged templates (parametriza solo).
