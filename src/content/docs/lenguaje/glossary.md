@@ -152,8 +152,10 @@ Importa símbolos de otro módulo o de la stdlib (`"std:name"`).
 **`in`**  
 Operador usado en `for...in` para iterar claves de objeto.
 
-**`instanceof`**  
-Operador de verificación de tipo en tiempo de ejecución. Devuelve `bool`. También estrecha el tipo en bloques condicionales.
+**`is`**
+Operador de verificación de tipo en runtime. Devuelve `bool` y estrecha el tipo
+en la rama donde es verdad. La alternativa dinámica es `::type`, que devuelve
+el nombre del tipo como `str`.
 
 **`int`**
 Tipo primitivo de entero de 64 bits con signo (`-2^63 .. 2^63-1`).

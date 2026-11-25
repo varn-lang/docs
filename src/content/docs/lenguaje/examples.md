@@ -11,21 +11,21 @@ Colección de ejemplos completos extraídos directamente de los archivos de prue
 ## 01 — Aritmética (`tests/arithmetic.test.vn`)
 
 ```ts
-print(1 + 2 === 3)  // true
-print(3 - 5 === -2)  // true
-print(42 * 0 === 0)  // true
-print(10 / 2 === 5)  // true
-print(17 % 5 === 2)  // true
-print(-7 % 3 === -1)  // true
-print(2 ** 10 === 1024)  // true
+print(1 + 2 == 3)  // true
+print(3 - 5 == -2)  // true
+print(42 * 0 == 0)  // true
+print(10 / 2 == 5)  // true
+print(17 % 5 == 2)  // true
+print(-7 % 3 == -1)  // true
+print(2 ** 10 == 1024)  // true
 print(0.1 + 0.2 > 0.29 && 0.1 + 0.2 < 0.31)  // true
-print(-(5) === -5)  // true
-print((12 & 10) === 8)  // true
-print((12 | 3) === 15)  // true
-print((12 ^ 10) === 6)  // true
-print(~0 === -1)  // true
-print(1 << 4 === 16)  // true
-print(64 >> 2 === 16)  // true
+print(-(5) == -5)  // true
+print((12 & 10) == 8)  // true
+print((12 | 3) == 15)  // true
+print((12 ^ 10) == 6)  // true
+print(~0 == -1)  // true
+print(1 << 4 == 16)  // true
+print(64 >> 2 == 16)  // true
 ```
 
 ---
@@ -33,12 +33,12 @@ print(64 >> 2 === 16)  // true
 ## 02 — Booleanos (`tests/boolean.test.vn`)
 
 ```ts
-print((false && (1/0 === 0)) === false)  // true
-print(true  || (1/0 === 0) === true)  // true
-print(!!true === true)  // true
-print("abc" === "abc")  // true
-print("abc" !== "def")  // true
-print(null === null)  // true
+print((false && (1/0 == 0)) == false)  // true
+print(true  || (1/0 == 0) == true)  // true
+print(!!true == true)  // true
+print("abc" == "abc")  // true
+print("abc" != "def")  // true
+print(null == null)  // true
 ```
 
 ---
@@ -47,26 +47,26 @@ print(null === null)  // true
 
 ```ts
 const s = "  Hello, World!  "
-print(s.trim() === "Hello, World!")  // true
-print("hello".toUpperCase() === "HELLO")  // true
+print(s.trim() == "Hello, World!")  // true
+print("hello".toUpperCase() == "HELLO")  // true
 print("typescript".includes("script"))  // true
 print("hello world".startsWith("hello"))  // true
-print("abcabc".indexOf("c") === 2)  // true
-print("hello world".slice(6, 11) === "world")  // true
-print("foo bar foo".replace("foo", "baz") === "baz bar foo")  // true
-print("foo bar foo".replaceAll("foo", "baz") === "baz bar baz")  // true
-print("a,b,c".split(",").length === 3)  // true
-print("ab".repeat(3) === "ababab")  // true
-print("5".padStart(3, "0") === "005")  // true
-print("hello".length === 5)  // true
-print("A".charCode() === 65)  // true
+print("abcabc".indexOf("c") == 2)  // true
+print("hello world".slice(6, 11) == "world")  // true
+print("foo bar foo".replace("foo", "baz") == "baz bar foo")  // true
+print("foo bar foo".replaceAll("foo", "baz") == "baz bar baz")  // true
+print("a,b,c".split(",").length == 3)  // true
+print("ab".repeat(3) == "ababab")  // true
+print("5".padStart(3, "0") == "005")  // true
+print("hello".length == 5)  // true
+print("A".charCode() == 65)  // true
 print("".isEmpty())  // true
-print("hello".capitalize() === "Hello")  // true
-print("a\nb\nc".lines().length === 3)  // true
-print(str.from(42) === "42")  // true
-print(str.EMPTY === "")  // true
-print(str.fromCharCode(72, 105) === "Hi")  // true
-print(str.join(["a", "b", "c"], "-") === "a-b-c")  // true
+print("hello".capitalize() == "Hello")  // true
+print("a\nb\nc".lines().length == 3)  // true
+print(str.from(42) == "42")  // true
+print(str.EMPTY == "")  // true
+print(str.fromCharCode(72, 105) == "Hi")  // true
+print(str.join(["a", "b", "c"], "-") == "a-b-c")  // true
 ```
 
 ---
@@ -75,10 +75,10 @@ print(str.join(["a", "b", "c"], "-") === "a-b-c")  // true
 
 ```ts
 const tval = 42
-print(`answer = ${tval}` === "answer = 42")  // true
-print(`${tval * 2}` === "84")  // true
-print(`prefix_${"mid"}_suffix` === "prefix_mid_suffix")  // true
-print(`a${1 + 1}b` + "c" === "a2bc")  // true
+print(`answer = ${tval}` == "answer = 42")  // true
+print(`${tval * 2}` == "84")  // true
+print(`prefix_${"mid"}_suffix` == "prefix_mid_suffix")  // true
+print(`a${1 + 1}b` + "c" == "a2bc")  // true
 ```
 
 ---
@@ -87,35 +87,35 @@ print(`a${1 + 1}b` + "c" === "a2bc")  // true
 
 ```ts
 const nums = [3, 1, 4, 1, 5, 9, 2, 6]
-print(nums.length === 8)  // true
-print(nums.indexOf(5) === 4)  // true
+print(nums.length == 8)  // true
+print(nums.indexOf(5) == 4)  // true
 print(nums.includes(9))  // true
 
 const doubled = nums.map((n) => n * 2)
-print(doubled[0] === 6)  // true
+print(doubled[0] == 6)  // true
 
-const evens = nums.filter((n) => n % 2 === 0)
-print(evens.length === 3)  // true
+const evens = nums.filter((n) => n % 2 == 0)
+print(evens.length == 3)  // true
 
 const sum = nums.reduce((acc, n) => acc + n, 0)
-print(sum === 31)  // true
+print(sum == 31)  // true
 
 const found = nums.find((n) => n > 5)
-print(found === 9)  // true
+print(found == 9)  // true
 
 const mut = [1, 2, 3]
 mut.push(4)
-print(mut[3] === 4)  // true
+print(mut[3] == 4)  // true
 const popped = mut.pop()
-print(popped === 4)  // true
+print(popped == 4)  // true
 
 const spread = [...[1, 2], ...[3, 4]]
-print(spread[2] === 3)  // true
+print(spread[2] == 3)  // true
 
 // Semantic identity: Array<T> ↔ T[]
 let explicitGeneric: Array<int> = [10, 20, 30]
 let explicitBracket: int[] = explicitGeneric
-print(explicitBracket[1] === 20)  // true
+print(explicitBracket[1] == 20)  // true
 ```
 
 ---
@@ -125,23 +125,23 @@ print(explicitBracket[1] === 20)  // true
 ```ts
 const obj1 = { a: 1, b: 2, c: 3 }
 const { a, b } = obj1
-print(a === 1 && b === 2)  // true
+print(a == 1 && b == 2)  // true
 
 const { a: renamed } = obj1
-print(renamed === 1)  // true
+print(renamed == 1)  // true
 
 const { name = "default", age = 0 } = { name: "Alice" }
-print(name === "Alice")  // true
-print(age === 0)  // true
+print(name == "Alice")  // true
+print(age == 0)  // true
 
 const [f1, f2, f3] = [10, 20, 30]
 const [head, ...tail] = [1, 2, 3, 4]
-print(head === 1)  // true
-print(tail.length === 3)  // true
+print(head == 1)  // true
+print(tail.length == 3)  // true
 
 const base = { x: 1, y: 2 }
 const ext  = { ...base, z: 3 }
-print(ext.z === 3)  // true
+print(ext.z == 3)  // true
 ```
 
 ---
@@ -153,16 +153,16 @@ function makeAdder(n: int): (a: int) => int {
     return (x: int) => x + n
 }
 const add5 = makeAdder(5)
-print(add5(3) === 8)  // true
-print(add5(0) !== makeAdder(10)(0))  // true
+print(add5(3) == 8)  // true
+print(add5(0) != makeAdder(10)(0))  // true
 
 function makeCounter(): () => int {
     let c = 0
     return () => { c = c + 1; return c }
 }
 const cnt1 = makeCounter()
-print(cnt1() === 1)  // true
-print(cnt1() === 2)  // true
+print(cnt1() == 1)  // true
+print(cnt1() == 2)  // true
 
 function compose<A, B, C>(f: (a:B) => C, g: (b:A) => B): (c:A) => C {
     return (x: A) => f(g(x))
@@ -170,7 +170,7 @@ function compose<A, B, C>(f: (a:B) => C, g: (b:A) => B): (c:A) => C {
 const double = (n: int) => n * 2
 const inc    = (n: int) => n + 1
 const doubleInc = compose(double, inc)
-print(doubleInc(4) === 10)  // true
+print(doubleInc(4) == 10)  // true
 ```
 
 ---
@@ -183,13 +183,13 @@ interface Profile { name: str; address?: Address }
 const p1: Profile? = { name: "Alice", address: { city: "NY" } }
 const p3: Profile? = null
 
-print(p1?.address?.city === "NY")  // true
-print(p3?.name === null)  // true
+print(p1?.address?.city == "NY")  // true
+print(p3?.name == null)  // true
 const maybe: int? = 42
-print((maybe ?? 0) === 42)  // true
-print((null ?? 99) === 99)  // true
-print((p3?.name ?? "anon") === "anon")  // true
-print((null ?? null ?? 7) === 7)  // true
+print((maybe ?? 0) == 42)  // true
+print((null ?? 99) == 99)  // true
+print((p3?.name ?? "anon") == "anon")  // true
+print((null ?? null ?? 7) == 7)  // true
 ```
 
 ---
@@ -198,7 +198,7 @@ print((null ?? null ?? 7) === 7)  // true
 
 ```ts
 function classify(n: int): str {
-    return n < 0 ? "neg" : n === 0 ? "zero" : "pos"
+    return n < 0 ? "neg" : n == 0 ? "zero" : "pos"
 }
 
 // for con break
@@ -215,23 +215,23 @@ function firstAbove(arr: int[], threshold: int): int {
 function sumOdds(max: int): int {
     let total = 0
     for (let i = 0; i <= max; i = i + 1) {
-        if (i % 2 === 0) continue
+        if (i % 2 == 0) continue
         total = total + i
     }
     return total
 }
-print(sumOdds(10) === 25)  // true
+print(sumOdds(10) == 25)  // true
 
 // for-in
 let forOfSum = 0
 for (const n in [10, 20, 30]) { forOfSum = forOfSum + n }
-print(forOfSum === 60)  // true
+print(forOfSum == 60)  // true
 
 // for-in
 const obj2 = { x: 1, y: 2, z: 3 }
 let keyCount = 0
 for (const k in obj2) { keyCount = keyCount + 1 }
-print(keyCount === 3)  // true
+print(keyCount == 3)  // true
 ```
 
 ---
@@ -247,8 +247,8 @@ function describeNum(n: int): str {
         _ => "other"
     }
 }
-print(describeNum(2) === "two or three")  // true
-print(describeNum(99) === "other")  // true
+print(describeNum(2) == "two or three")  // true
+print(describeNum(99) == "other")  // true
 ```
 
 ---
@@ -260,7 +260,7 @@ print(describeNum(99) === "other")  // true
 try {
     throw new TypeError("bad type")
 } catch (e) {
-    print(e.name === "TypeError")  // true
+    print(e.name == "TypeError")  // true
 }
 
 // Error personalizado
@@ -277,7 +277,7 @@ class ValidationError extends Error {
 function withFinally(): int {
     try { return 42 } finally { finallyRan = true }
 }
-print(withFinally() === 42)  // true
+print(withFinally() == 42)  // true
 print(finallyRan)  // true
 ```
 
@@ -289,10 +289,10 @@ print(finallyRan)  // true
 enum Direction { North, South, East, West }
 enum HttpMethod { GET = 0, POST = 1, PUT = 2, DELETE = 3 }
 
-print(Direction.North === Direction.North)  // true
-print(Direction.North !== Direction.South)  // true
-print(HttpMethod.POST.rawValue === 1)  // true
-print(Direction.East.rawValue === 2)  // true
+print(Direction.North == Direction.North)  // true
+print(Direction.North != Direction.South)  // true
+print(HttpMethod.POST.rawValue == 1)  // true
+print(Direction.East.rawValue == 2)  // true
 
 function describeDir(d: Direction): str {
     return match (d) {
@@ -309,12 +309,12 @@ function describeDir(d: Direction): str {
 ## 19 — Pipeline (`tests/pipeline.test.vn`)
 
 ```ts
-print(5 |> double2 === 10)  // true
-print(7 |> addN(_, 3) === 10)  // true
-print(4 |> addN(_, _) === 8)  // true
-print(-5 |> clamp2(0, 10, _) === 0)  // true
+print(5 |> double2 == 10)  // true
+print(7 |> addN(_, 3) == 10)  // true
+print(4 |> addN(_, _) == 8)  // true
+print(-5 |> clamp2(0, 10, _) == 0)  // true
 const piped = (3 |> double2) |> double2
-print(piped === 12)  // true
+print(piped == 12)  // true
 ```
 
 ---
@@ -327,7 +327,7 @@ function* range_gen(start: int, end: int) {
     while (i < end) { yield i; i = i + 1 }
 }
 const gen = range_gen(0, 5)
-print(gen.next().value === 0)  // true
+print(gen.next().value == 0)  // true
 print(!gen.next().done)  // true
 
 function* fib_gen() {
@@ -340,7 +340,7 @@ function* fib_gen() {
 const fibs: int[] = []
 const fib2 = fib_gen()
 for (let i = 0; i < 8; i = i + 1) { fibs.push(fib2.next().value) }
-print(fibs[7] === 13)  // true
+print(fibs[7] == 13)  // true
 ```
 
 ---
@@ -353,15 +353,15 @@ import { sleep, TaskGroup, spawn, parallel } from "std:task"
 async function asyncAdd(a: int, b: int): int { return a + b }
 
 async function runAsync(): void {
-    print(await asyncAdd(5, 6) === 11)  // true
+    print(await asyncAdd(5, 6) == 11)  // true
 
     const all = await parallel([asyncSquare(2), asyncSquare(3), asyncSquare(4)])
-    print(all[0] === 4)  // true
+    print(all[0] == 4)  // true
 
     using group = new TaskGroup<int>()
     const g1 = group.spawn(asyncAdd(7, 8))
     const joined = await group.join()
-    print(joined[0] === 15)  // true
+    print(joined[0] == 15)  // true
 }
 await runAsync()
 ```
@@ -380,7 +380,7 @@ extension StringUtils on str {
     }
 }
 extension IntUtils on int {
-    isEven(): bool { return this % 2 === 0 }
+    isEven(): bool { return this % 2 == 0 }
     clamp(lo: int, hi: int): int {
         if (this < lo) return lo
         if (this > hi) return hi
@@ -388,10 +388,10 @@ extension IntUtils on int {
     }
 }
 
-print("hello".shout() === "hello!")  // true
-print("ab".times(3) === "ababab")  // true
-print((4).isEven() === true)  // true
-print((2).clamp(5, 10) === 5)  // true
+print("hello".shout() == "hello!")  // true
+print("ab".times(3) == "ababab")  // true
+print((4).isEven() == true)  // true
+print((2).clamp(5, 10) == 5)  // true
 ```
 
 ---
@@ -406,7 +406,7 @@ enum Token {
     Plus, Minus
 }
 const t1 = Token.Number(123)
-print(t1.value === 123)  // true
+print(t1.value == 123)  // true
 
 // Shared fields + constructor
 enum HttpStatus {
@@ -415,7 +415,7 @@ enum HttpStatus {
     code: int; message: str
     constructor(code: int, message: str) { this.code = code; this.message = message }
 }
-print(HttpStatus.Ok.code === 200)  // true
+print(HttpStatus.Ok.code == 200)  // true
 
 // Enum with methods
 enum Shape {
@@ -428,13 +428,13 @@ enum Shape {
         }
     }
 }
-print(Shape.Circle(10.0).area() === 314.159)  // true
+print(Shape.Circle(10.0).area() == 314.159)  // true
 
 // Generic enum
 enum Result<T, E> { Ok(value: T), Err(error: E) }
 const resOk = Result.Ok<int, str>(42)
 const valOk = match (resOk) { Ok(val) => val, Err(err) => 0 }
-print(valOk === 42)  // true
+print(valOk == 42)  // true
 ```
 
 ---
@@ -453,7 +453,7 @@ const in1 = channel<ValueMsg>(1)
 const out1 = channel<int>(1)
 const h1 = await spawnIsolate(workerMain, [in1.rx, out1.tx])
 await in1.tx.send({ value: 10 })
-print(await out1.rx.receive() === 20)  // true
+print(await out1.rx.receive() == 20)  // true
 await h1.join()
 ```
 

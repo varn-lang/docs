@@ -24,10 +24,10 @@ async function asyncChain(): str {
 
 async function runAsync(): void {
     const r1 = await asyncAdd(5, 6)
-    print(r1 === 11)  // true
+    print(r1 == 11)  // true
 
     const r2 = await asyncChain()
-    print(r2 === "result=17")  // true
+    print(r2 == "result=17")  // true
 }
 
 await runAsync()   // top-level await en módulo
@@ -44,7 +44,7 @@ async function asyncError(): str {
     }
 }
 const r3 = await asyncError()
-print(r3 === "caught:async fail")  // true
+print(r3 == "caught:async fail")  // true
 ```
 
 ---
@@ -53,7 +53,7 @@ print(r3 === "caught:async fail")  // true
 
 ```ts
 const h1 = spawn(asyncAdd(1, 2))
-print(await h1 === 3)  // true
+print(await h1 == 3)  // true
 ```
 
 ---
@@ -66,10 +66,10 @@ const all = await parallel([
     asyncSquare(3),
     asyncSquare(4),
 ])
-print(all.length === 3)  // true
-print(all[0] === 4)  // true
-print(all[1] === 9)  // true
-print(all[2] === 16)  // true
+print(all.length == 3)  // true
+print(all[0] == 4)  // true
+print(all[1] == 9)  // true
+print(all[2] == 16)  // true
 
 ```
 
@@ -98,10 +98,10 @@ using group = new TaskGroup<int>()
 const g1 = group.spawn(asyncAdd(7, 8))
 const g2 = group.spawn(asyncAdd(9, 10))
 const joined = await group.join()
-print(joined.length === 2)  // true
-print(joined[0] === 15)  // true
-print(joined[1] === 19)  // true
-print(await g1 === 15)  // true
+print(joined.length == 2)  // true
+print(joined[0] == 15)  // true
+print(joined[1] == 19)  // true
+print(await g1 == 15)  // true
 ```
 
 Timeout en `join(ms)` y mensaje de error: NO-VERIFICADOS (sin test).
@@ -149,7 +149,7 @@ import { spawnIsolate, channel, Sender, Receiver, ChannelClosed } from "std:task
 // Función que corre en el isolate hijo (debe ser exportada y top-level)
 export async function workerMain(rx: Receiver<ValueMsg>, tx: Sender<int>) {
     const data = await rx.receive()
-    print(data.value === 10)  // true
+    print(data.value == 10)  // true
     await tx.send(data.value * 2)
 }
 
@@ -158,7 +158,7 @@ const in1 = channel<ValueMsg>(1)
 const out1 = channel<int>(1)
 const h1 = await spawnIsolate(workerMain, [in1.rx, out1.tx])
 await in1.tx.send({ value: 10 })
-print(await out1.rx.receive() === 20)  // true
+print(await out1.rx.receive() == 20)  // true
 await h1.join()
 ```
 
@@ -186,10 +186,10 @@ try {
 
 ```ts
 export async function workerArgs(tx: Sender<str>, num: int, text: str, arr: Array<int>, obj: { x: str }) {
-    print(num === 42)  // true
-    print(text === "hello")  // true
-    print(arr.length === 3)  // true
-    print(obj.x === "nested")  // true
+    print(num == 42)  // true
+    print(text == "hello")  // true
+    print(arr.length == 3)  // true
+    print(obj.x == "nested")  // true
     await tx.send("args_ok")
 }
 
@@ -220,8 +220,8 @@ import { channel, ChannelClosed, Sender, Receiver } from "std:task"
 const ch = channel<int>(2)     // canal con capacidad 2
 await ch.tx.send(1)
 await ch.tx.send(2)
-print(await ch.rx.receive() === 1)  // true
-print(await ch.rx.receive() === 2)  // true
+print(await ch.rx.receive() == 1)  // true
+print(await ch.rx.receive() == 2)  // true
 ```
 
 ### Close y `ChannelClosed`
@@ -233,7 +233,7 @@ let typed = false
 try {
     await ch.rx.receive()
 } catch (e) {
-    typed = e instanceof ChannelClosed
+    typed = e is ChannelClosed
 }
 print(typed)  // true
 
@@ -241,7 +241,7 @@ let sendClosed = false
 try {
     await ch.tx.send("nope")
 } catch (e) {
-    sendClosed = e instanceof ChannelClosed
+    sendClosed = e is ChannelClosed
 }
 print(sendClosed)  // true
 ```
@@ -257,7 +257,7 @@ let sum = 0
 for await (const v in ch.rx) {
     sum = sum + v
 }
-print(sum === 30)  // true
+print(sum == 30)  // true
 ```
 
 ### `using` para auto-close del Sender
@@ -268,9 +268,9 @@ const ch = channel<int>(1)
     using tx = ch.tx      // tx.dispose() cierra el canal al salir del bloque
     await tx.send(5)
 }
-print(await ch.rx.receive() === 5)  // true
+print(await ch.rx.receive() == 5)  // true
 let closed = false
-try { await ch.rx.receive() } catch (e) { closed = e instanceof ChannelClosed }
+try { await ch.rx.receive() } catch (e) { closed = e is ChannelClosed }
 print(closed)  // true
 ```
 
@@ -288,7 +288,7 @@ const a = channel<int>(4)
 const b = channel<int>(4)
 const handle = await spawnIsolate(echoWorker, [a.rx, b.tx])
 await a.tx.send(21)
-print(await b.rx.receive() === 42)  // true
+print(await b.rx.receive() == 42)  // true
 a.tx.close()
 await handle.join()
 ```
@@ -316,7 +316,7 @@ export async function workerDialog(rx: Receiver<Msg>, tx: Sender<int>) {
 
 // En el isolate padre:
 await in3.tx.send(Msg.Val(1))
-print(await out3.rx.receive() === 2)  // true
+print(await out3.rx.receive() == 2)  // true
 await in3.tx.send(Msg.Exit)
 await h3.join()
 ```

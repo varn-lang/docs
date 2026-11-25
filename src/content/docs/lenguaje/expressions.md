@@ -39,7 +39,7 @@ const explicit: str = "world"
 ## 3. Operadores y Precedencia
 
 > NO-VERIFICADO: la tabla completa no está fijada por ningún test. Solo esto:
-> `2 + 3 * 4 === 14`, `(2 + 3) * 4 === 20` (`tests/arithmetic.test.vn`).
+> `2 + 3 * 4 == 14`, `(2 + 3) * 4 == 20` (`tests/arithmetic.test.vn`).
 
 | Nivel | Operadores |
 |-------|-----------|
@@ -53,7 +53,7 @@ const explicit: str = "world"
 | 8 | `^` |
 | 9 | `\|` |
 | 10 | `<`, `<=`, `>`, `>=` |
-| 11 | `===`, `!==`, `==`, `!=` |
+| 11 | `==`, `!=`, `==`, `!=` |
 | 12 | `&&` |
 | 13 | `\|\|` |
 | 14 | `??` |
@@ -62,8 +62,8 @@ const explicit: str = "world"
 | 17 | `=`, `??=` |
 
 ```ts
-print(2 + 3 * 4 === 14)  // true
-print((2 + 3) * 4 === 20)  // true
+print(2 + 3 * 4 == 14)  // true
+print((2 + 3) * 4 == 20)  // true
 ```
 
 ---
@@ -76,7 +76,7 @@ const spread = [...[1, 2], ...[3, 4]]   // spread
 let explicitGeneric: Array<int> = [10, 20, 30]
 
 // Acceso por índice
-print(nums[0] === 3)  // true
+print(nums[0] == 3)  // true
 
 // Acceso por rango
 let slice = nums[1..4]    // [1, 4, 1]  (tests/range-indexing.test.vn)
@@ -115,7 +115,7 @@ print(r == r2)  // true
 
 ```ts
 // Positional
-print(1 + 2 === 3)  // true
+print(1 + 2 == 3)  // true
 identity<int>(42)        // con parámetro de tipo explícito
 
 // Named arguments
@@ -195,7 +195,7 @@ function makeAdder(n: int): (a: int) => int {
     return (x: int) => x + n   // captura 'n'
 }
 const add5 = makeAdder(5)
-print(add5(3) === 8)  // true
+print(add5(3) == 8)  // true
 
 // Closure mutable
 function makeCounter(): () => int {
@@ -206,8 +206,8 @@ function makeCounter(): () => int {
     }
 }
 const cnt1 = makeCounter()
-print(cnt1() === 1)  // true
-print(cnt1() === 2)  // true
+print(cnt1() == 1)  // true
+print(cnt1() == 2)  // true
 ```
 
 ### Composición de funciones
@@ -217,7 +217,7 @@ function compose<A, B, C>(f: (a:B) => C, g: (b:A) => B): (c:A) => C {
     return (x: A) => f(g(x))
 }
 const doubleInc = compose(double, inc)
-print(doubleInc(4) === 10)  // true
+print(doubleInc(4) == 10)  // true
 ```
 
 ---
@@ -233,8 +233,8 @@ function describeNum(n: int): str {
         _ => "other"
     }
 }
-print(describeNum(2) === "two or three")  // true
-print(describeNum(99) === "other")  // true
+print(describeNum(2) == "two or three")  // true
+print(describeNum(99) == "other")  // true
 ```
 
 Match sobre enums con payload (`tests/advanced-enums.test.vn`):
@@ -247,7 +247,7 @@ let v = match x {
     A(n) => n,
     B(_) => -1,
 }
-print(v === 42)  // true
+print(v == 42)  // true
 ```
 
 Match en métodos de enum:
@@ -269,13 +269,13 @@ area(): float {
 function double2(n: int): int { return n * 2 }
 function addN(n: int, x: int): int { return n + x }
 
-print(5 |> double2 === 10)  // true
-print(7 |> addN(_, 3) === 10)  // true
-print(4 |> addN(_, _) === 8)  // true
-print(-5 |> clamp2(0, 10, _) === 0)  // true
+print(5 |> double2 == 10)  // true
+print(7 |> addN(_, 3) == 10)  // true
+print(4 |> addN(_, _) == 8)  // true
+print(-5 |> clamp2(0, 10, _) == 0)  // true
 
 const piped = (3 |> double2) |> double2
-print(piped === 12)  // true
+print(piped == 12)  // true
 ```
 
 ---
@@ -294,10 +294,10 @@ Ver [clases y objetos](/lenguaje/classes-objects/) §9 para detalles completos.
 ## 13. Null Coalescing (`??`) y Optional Chaining (`?.`)
 
 ```ts
-print((null ?? 99) === 99)  // true
-print(p1?.address?.city === "NY")  // true
-print((p3?.name ?? "anon") === "anon")  // true
-print((null ?? null ?? 7) === 7)  // true
+print((null ?? 99) == 99)  // true
+print(p1?.address?.city == "NY")  // true
+print((p3?.name ?? "anon") == "anon")  // true
+print((null ?? null ?? 7) == 7)  // true
 ```
 
 ---
@@ -325,7 +325,7 @@ items[1] ??= "overwritten_1"   // no cambia: "existing"
 ```ts
 // Interpolación estándar
 const tval = 42
-print(`answer = ${tval}` === "answer = 42")  // true
+print(`answer = ${tval}` == "answer = 42")  // true
 
 // Tagged template: función + backtick
 function customTag(strings: str[], ...values: dynamic[]): str {
@@ -339,7 +339,7 @@ function customTag(strings: str[], ...values: dynamic[]): str {
 let name = "Varn"
 let version = 1
 let output = customTag`Language: ${name}, Version: ${version}!`
-print(output === "Language: [Varn], Version: [1]!")  // true
+print(output == "Language: [Varn], Version: [1]!")  // true
 
 // SQL parametrizado con tagged templates
 let rows = db.sql`SELECT * FROM users WHERE role = ${targetRole} AND active = ${isActive}`
@@ -347,14 +347,12 @@ let rows = db.sql`SELECT * FROM users WHERE role = ${targetRole} AND active = ${
 
 ---
 
-## 16. `instanceof` y `typeof`
+## 16. `is` y `::type`
 
 ```ts
-print(pd instanceof Dog)  // true
-print(ve instanceof Error)  // true
-
-// typeof verificado: "str", "int" (tests/control-flow-narrowing.test.vn),
-// "float" (tests/numeric-conversions.test.vn), "class" (tests/network-apis-overhaul.test.vn)
+print(pd is Dog)  // true
+print(ve is Error)  // true
+print("abc"::type)  // str
 ```
 
 ---
@@ -396,7 +394,7 @@ const db = new Database(":memory:")
 ## 20. Operador Ternario
 
 ```ts
-const label = n < 0 ? "neg" : n === 0 ? "zero" : "pos"
+const label = n < 0 ? "neg" : n == 0 ? "zero" : "pos"
 ```
 
 ---

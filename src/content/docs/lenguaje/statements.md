@@ -48,7 +48,7 @@ Un bloque `{ }` agrupa sentencias y crea un nuevo ámbito léxico:
 ```ts
 function classify(n: int): str {
     if (n < 0) return "neg"
-    else if (n === 0) return "zero"
+    else if (n == 0) return "zero"
     else return "pos"
 }
 ```
@@ -56,7 +56,7 @@ function classify(n: int): str {
 Con bloques:
 
 ```ts
-if (val !== null) {
+if (val != null) {
     return val.length     // type narrowed to str (tests/control-flow-narrowing.test.vn)
 }
 ```
@@ -115,7 +115,7 @@ while (i < arr.length) {
 
 ```ts
 for (let i = 0; i <= max; i = i + 1) {
-    if (i % 2 === 0) continue
+    if (i % 2 == 0) continue
     total = total + i
 }
 
@@ -132,22 +132,22 @@ let forOfSum = 0
 for (const n in [10, 20, 30]) {
     forOfSum = forOfSum + n
 }
-print(forOfSum === 60)  // true
+print(forOfSum == 60)  // true
 
 // Con rango inclusivo
 let rangeSum = 0
 for (const i in 1..=10) {
     rangeSum = rangeSum + i
 }
-print(rangeSum === 55)  // true
+print(rangeSum == 55)  // true
 
 // Con break
 let forOfBreak = 0
 for (const n in [1, 2, 3, 4, 5]) {
-    if (n === 3) break
+    if (n == 3) break
     forOfBreak = forOfBreak + n
 }
-print(forOfBreak === 3)  // true
+print(forOfBreak == 3)  // true
 
 // Con generador
 for (let i = 0; i < 8; i = i + 1) {
@@ -167,7 +167,7 @@ let keyCount = 0
 for (const k in obj2) {
     keyCount = keyCount + 1
 }
-print(keyCount === 3)  // true
+print(keyCount == 3)  // true
 ```
 
 ---
@@ -205,7 +205,7 @@ while (i < arr.length) {
 }
 
 for (let i = 0; i <= max; i = i + 1) {
-    if (i % 2 === 0) continue    // salta a la siguiente iteración
+    if (i % 2 == 0) continue    // salta a la siguiente iteración
     total = total + i
 }
 ```
@@ -245,7 +245,7 @@ print(finallyRan)  // true
 ```ts
 function safeDivide(a: int, b: int): float {
     try {
-        if (b === 0) throw new RangeError("division by zero")
+        if (b == 0) throw new RangeError("division by zero")
         return (a as float) / (b as float)
     } catch (e) {
         return -1
@@ -270,13 +270,13 @@ throw new TypeError("bad type")
 throw new RangeError("too big")
 ```
 
-### Catch con `instanceof`
+### Catch con `is`
 
 ```ts
 try {
     throw new RangeError("too big")
 } catch (e) {
-    isRangeError = e instanceof RangeError
+    isRangeError = e is RangeError
 }
 print(isRangeError)  // true
 ```
@@ -363,11 +363,11 @@ using file = File.open(path, "w");
 
 ```ts
 function classify(n: int): str {
-    return n < 0 ? "neg" : n === 0 ? "zero" : "pos"
+    return n < 0 ? "neg" : n == 0 ? "zero" : "pos"
 }
-print(classify(-1) === "neg")  // true
-print(classify(0) === "zero")  // true
-print(classify(1) === "pos")  // true
+print(classify(-1) == "neg")  // true
+print(classify(0) == "zero")  // true
+print(classify(1) == "pos")  // true
 
 ```
 
@@ -391,8 +391,8 @@ mut.push(4)
 ```ts
 print(condición_booleana)  // true
 // Lanza error si la condición es falsa. Presente en casi todos los tests.
-print(1 + 2 === 3)  // true
-print(s.trim() === "Hello, World!")  // true
+print(1 + 2 == 3)  // true
+print(s.trim() == "Hello, World!")  // true
 ```
 
 ---
@@ -413,7 +413,7 @@ while (const next = queue.shift()) {
 }
 ```
 
-Se acepta `const` o `let`, y cualquier patrón de destructuring (`if (const { a, b } = lookup())`). Es azúcar: `if (const v = e) A else B` equivale a `{ const t = e; if (t !== null) { const v = t; A } else B }`, y `while` equivale a un bucle que sale cuando `e` es `null`. El valor debe ser anulable; si no lo es, el compilador lo rechaza igual que `x !== null` sobre un `int`. Para `Option<T>` usa `match`.
+Se acepta `const` o `let`, y cualquier patrón de destructuring (`if (const { a, b } = lookup())`). Es azúcar: `if (const v = e) A else B` equivale a `{ const t = e; if (t != null) { const v = t; A } else B }`, y `while` equivale a un bucle que sale cuando `e` es `null`. El valor debe ser anulable; si no lo es, el compilador lo rechaza igual que `x != null` sobre un `int`. Para `Option<T>` usa `match`.
 
 Para recorrer con índice: `for (const [i, v] in xs.entries())`. `x in d` solo vale para diccionarios (`{ [k: str]: V }`) y `dynamic`; para rangos usa `.contains(x)`.
 

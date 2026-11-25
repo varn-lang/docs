@@ -8,7 +8,7 @@ description: "`try`/`catch`, `Result` y el operador `try` prefijo."
 ```ts
 function safeDivide(a: int, b: int): float {
     try {
-        if (b === 0) throw new RangeError("division by zero");
+        if (b == 0) throw new RangeError("division by zero");
         return (a as float) / (b as float);
     } catch (e) {
         return -1;
@@ -33,7 +33,8 @@ try {
 }
 ```
 
-`tests/errors.test.vn`. Re-lanzar con `throw e`, errores custom con `extends Error`, `instanceof` en catch: mismo fichero, resto del file.
+Re-lanzar con `throw e`; errores propios con `extends Error`; `is` en el `catch`
+para ramificar por tipo de error.
 
 ## 2. `try` prefijo (operador, no bloque)
 
@@ -60,7 +61,8 @@ return Result.Ok(x + y);
 ## 4. Errores async / canales / async-gen
 
 - Async: `try/catch` dentro de `async function` (`tests/async.test.vn`).
-- Canales: `send`/`receive` sobre canal cerrado rechazan con `ChannelClosed` (`tests/channels.test.vn`, `e instanceof ChannelClosed`).
+- Canales: `send`/`receive` sobre canal cerrado rechazan con `ChannelClosed`
+  (compruébalo con `e is ChannelClosed`).
 - Isolates: errores de `spawnIsolate` (closure anónima, fn no exportada) llegan como rechazo con `message` (`tests/isolates-multithread.test.vn`).
 - Async-gen: `try/catch` captura `await` rechazado dentro del cuerpo (`tests/async-generators.test.vn`); `throw` tras `yield` no capturable en `next()` (comentario `:99-102`).
 

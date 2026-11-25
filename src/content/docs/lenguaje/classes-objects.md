@@ -30,10 +30,10 @@ class Temperature {
 }
 
 const t = new Temperature(100.0)
-print(t.celsius === 100.0)  // true
-print(t.fahrenheit === 212.0)  // true
+print(t.celsius == 100.0)  // true
+print(t.fahrenheit == 212.0)  // true
 t.celsius = 0.0
-print(t.celsius === 0.0)  // true
+print(t.celsius == 0.0)  // true
 ```
 
 ---
@@ -51,12 +51,12 @@ class User(public id: int, public name: str, private role: str = "guest") {
 }
 
 let u1 = new User(1, "Alice", "admin")
-print(u1.id === 1)  // true
-print(u1.name === "Alice")  // true
-print(u1.greet() === "User #1: Alice [admin]")  // true
+print(u1.id == 1)  // true
+print(u1.name == "Alice")  // true
+print(u1.greet() == "User #1: Alice [admin]")  // true
 
 let u2 = new User(2, "Bob")   // usa el default "guest"
-print(u2.getRole() === "guest")  // true
+print(u2.getRole() == "guest")  // true
 ```
 
 ```ts
@@ -64,7 +64,7 @@ class Point(public x: int, public y: int) {
     sum(): int { return this.x + this.y }
 }
 let pt = new Point(10, 25)
-print(pt.sum() === 35)  // true
+print(pt.sum() == 35)  // true
 ```
 
 ### Estilo TypeScript: parámetros con modificadores en el constructor
@@ -76,8 +76,8 @@ class Hero {
 }
 
 let h = new Hero(101, "Superman")
-print(h.id === 101)  // true
-print(h.getPower() === 95.5)  // true
+print(h.id == 101)  // true
+print(h.getPower() == 95.5)  // true
 ```
 
 ---
@@ -99,10 +99,10 @@ class PoliceDog extends Dog {
 }
 
 const pd = new PoliceDog("K9", 42)
-print(pd.speak() === "Woof!")  // true
-print(pd instanceof PoliceDog)  // true
-print(pd instanceof Dog)  // true
-print(pd instanceof Animal)  // true
+print(pd.speak() == "Woof!")  // true
+print(pd is PoliceDog)  // true
+print(pd is Dog)  // true
+print(pd is Animal)  // true
 ```
 
 ---
@@ -146,10 +146,10 @@ class IdGen {
     static reset(): void { IdGen._next = 1 }
 }
 
-print(IdGen.next() === 1)  // true
-print(IdGen.next() === 2)  // true
+print(IdGen.next() == 1)  // true
+print(IdGen.next() == 2)  // true
 IdGen.reset()
-print(IdGen.next() === 1)  // true
+print(IdGen.next() == 1)  // true
 ```
 
 ---
@@ -189,8 +189,8 @@ extension StringUtils on str {
     wordCount(): int { /* ... */ }
 }
 
-print("hello".shout() === "hello!")  // true
-print("ab".times(3) === "ababab")  // true
+print("hello".shout() == "hello!")  // true
+print("ab".times(3) == "ababab")  // true
 ```
 
 Extensiones con `get`/`set` (NO-VERIFICADO: sin cita en `tests/*.vn`):
@@ -200,22 +200,22 @@ extension SlotAccessor on Slot {
     get label(): str { return "Slot(" + this.value + ")" }
     set label(s: str) { this.value = s.length }
 }
-print(slot.label === "Slot(5)")  // true
+print(slot.label == "Slot(5)")  // true
 ```
 
 Extensiones sobre primitivos:
 
 ```ts
 extension IntUtils on int {
-    isEven(): bool { return this % 2 === 0 }
+    isEven(): bool { return this % 2 == 0 }
     clamp(lo: int, hi: int): int {
         if (this < lo) return lo
         if (this > hi) return hi
         return this
     }
 }
-print((4).isEven() === true)  // true
-print((2).clamp(5, 10) === 5)  // true
+print((4).isEven() == true)  // true
+print((2).clamp(5, 10) == 5)  // true
 ```
 
 Extensiones sobre clases propias:
@@ -227,14 +227,14 @@ extension PointOps on Point {
         let dy: float = this.y - other.y
         return (dx * dx + dy * dy) ** 0.5
     }
-    isOrigin(): bool { return this.x === 0 && this.y === 0 }
+    isOrigin(): bool { return this.x == 0 && this.y == 0 }
     negate(): Point { return new Point(-this.x, -this.y) }
 }
 
 const p1 = new Point(3, 4)
 const p2 = new Point(0, 0)
 print(p1.distanceTo(p2) > 4.9 && p1.distanceTo(p2) < 5.1)  // true
-print(p1.negate().x === -3)  // true
+print(p1.negate().x == -3)  // true
 ```
 
 ---
@@ -256,8 +256,8 @@ function trackClass(cls: ClassRef): void {
 
 @trackClass
 class DecoratedA {}
-print(deco_log.length === 1)  // true
-print(deco_log[0] === "DecoratedA")  // true
+print(deco_log.length == 1)  // true
+print(deco_log[0] == "DecoratedA")  // true
 ```
 
 ### Decoradores con argumentos
@@ -272,8 +272,8 @@ function markDeco(label: str) {
 @markDeco("outer")
 @markDeco("inner")     // los decoradores se aplican de dentro hacia fuera
 class DecoratedB {}
-print(deco_log[1] === "inner:DecoratedB")  // true
-print(deco_log[2] === "outer:DecoratedB")  // true
+print(deco_log[1] == "inner:DecoratedB")  // true
+print(deco_log[2] == "outer:DecoratedB")  // true
 ```
 
 ### Metadatos con `MetaKey`
@@ -287,7 +287,7 @@ function routeDeco(path: str) {
 @routeDeco("/api/items")
 class ItemController {}
 
-print(RouteKey.get(ItemController) === "/api/items")  // true
+print(RouteKey.get(ItemController) == "/api/items")  // true
 ```
 
 ### Decoradores de métodos
@@ -308,7 +308,7 @@ class DecoratedCalc {
     @logMethod
     mul(a: int, b: int): int { return a * b }
 }
-print((new DecoratedCalc()).mul(3, 5) === 15)  // true
+print((new DecoratedCalc()).mul(3, 5) == 15)  // true
 ```
 
 ### Decoradores de accessors y propiedades
@@ -355,10 +355,10 @@ class User(public id: int, public name: str, public role: str = "guest") {}
 let u1 = new User(10, "Alice", "admin")
 let u2 = u1 with { name: "Bob", role: "editor" }
 
-print(u2.id === 10)  // true
-print(u2.name === "Bob")  // true
-print(u2.role === "editor")  // true
-print(u1.name === "Alice")  // true
+print(u2.id == 10)  // true
+print(u2.name == "Bob")  // true
+print(u2.role == "editor")  // true
+print(u1.name == "Alice")  // true
 ```
 
 ### En objetos planos
@@ -367,9 +367,9 @@ print(u1.name === "Alice")  // true
 let baseConfig = { host: "localhost", port: 3000, debug: true }
 let prodConfig = baseConfig with { port: 8080, debug: false }
 
-print(prodConfig.host === "localhost")  // true
-print(prodConfig.port === 8080)  // true
-print(baseConfig.port === 3000)  // true
+print(prodConfig.host == "localhost")  // true
+print(prodConfig.port == 8080)  // true
+print(baseConfig.port == 3000)  // true
 ```
 
 ### Cadenas de `with`
@@ -381,9 +381,9 @@ let node1 = new ServerNode("10.0.0.1", 5000, false)
 let node2 = node1 with { port: 5001 }
 let node3 = node2 with { isMaster: true }
 
-print(node3.host === "10.0.0.1")  // true
-print(node3.port === 5001)  // true
-print(node3.isMaster === true)  // true
+print(node3.host == "10.0.0.1")  // true
+print(node3.port == 5001)  // true
+print(node3.isMaster == true)  // true
 ```
 
 ---
@@ -403,11 +403,11 @@ class ValidationError extends Error {
 try {
     throw new ValidationError("email", "invalid format")
 } catch (e) {
-    if (e instanceof ValidationError) {
-        print(e.name === "ValidationError")  // true
-        print(e.message === "invalid format")  // true
-        print(e.field === "email")  // true
-        print(e instanceof Error)  // true
+    if (e is ValidationError) {
+        print(e.name == "ValidationError")  // true
+        print(e.message == "invalid format")  // true
+        print(e.field == "email")  // true
+        print(e is Error)  // true
     }
 }
 ```
@@ -428,7 +428,7 @@ class Builder {
 }
 
 const result = new Builder().add("hello").add("from").add("builder").build()
-print(result === "hello from builder")  // true
+print(result == "hello from builder")  // true
 ```
 
 ## Structs

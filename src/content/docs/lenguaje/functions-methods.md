@@ -69,16 +69,16 @@ function greet(greeting: str, formal: bool | null = null): str {
 
 ```ts
 function identity<T>(v: T): T { return v }
-print(identity<int>(42) === 42)  // true
-print(identity<str>("hi") === "hi")  // true
+print(identity<int>(42) == 42)  // true
+print(identity<str>("hi") == "hi")  // true
 
 function swap<A, B>(a: A, b: B): B { return b }
-print(swap<int, str>(1, "x") === "x")  // true
+print(swap<int, str>(1, "x") == "x")  // true
 
 function applyFunc<T, U>(f: (T) => U, val: T): U {
     return f(val)
 }
-print(applyFunc((x: int) => x.toString(), 123) === "123")  // true
+print(applyFunc((x: int) => x.toString(), 123) == "123")  // true
 ```
 
 Funciones genéricas con named args:
@@ -105,11 +105,11 @@ function flip<A, B, C>(f: (A, B) => C): (B, A) => C {
 const toStr = (n: int) => `${n}`
 const addBang = (s: str) => s + "!"
 const numToExclaim = pipe(toStr, addBang)
-print(numToExclaim(42) === "42!")  // true
+print(numToExclaim(42) == "42!")  // true
 
 const sub = (a: int, b: int) => a - b
 const flippedSub = flip(sub)
-print(flippedSub(3, 10) === 7)  // true
+print(flippedSub(3, 10) == 7)  // true
 ```
 
 ---
@@ -122,9 +122,9 @@ function makeAdder(n: int): (a: int) => int {
 }
 const add5 = makeAdder(5)
 const add10 = makeAdder(10)
-print(add5(3) === 8)  // true
-print(add10(3) === 13)  // true
-print(add5(0) !== add10(0))  // true
+print(add5(3) == 8)  // true
+print(add10(3) == 13)  // true
+print(add5(0) != add10(0))  // true
 
 // Contador con estado mutable
 function makeCounter(): () => int {
@@ -135,8 +135,8 @@ function makeCounter(): () => int {
     }
 }
 const cnt = makeCounter()
-print(cnt() === 1)  // true
-print(cnt() === 2)  // true
+print(cnt() == 1)  // true
+print(cnt() == 2)  // true
 ```
 
 ---
@@ -148,24 +148,24 @@ function fib(n: int): int {
     if (n <= 1) return n
     return fib(n - 1) + fib(n - 2)
 }
-print(fib(10) === 55)  // true
+print(fib(10) == 55)  // true
 
 function power(base: int, exp: int): int {
-    if (exp === 0) return 1
+    if (exp == 0) return 1
     return base * power(base, exp - 1)
 }
-print(power(2, 10) === 1024)  // true
+print(power(2, 10) == 1024)  // true
 ```
 
 ### Recursión mutua
 
 ```ts
 function isEven2(n: int): bool {
-    if (n === 0) return true
+    if (n == 0) return true
     return isOdd2(n - 1)
 }
 function isOdd2(n: int): bool {
-    if (n === 0) return false
+    if (n == 0) return false
     return isEven2(n - 1)
 }
 print(isEven2(4))  // true
@@ -207,7 +207,7 @@ function* range_gen(start: int, end: int) {
 
 const gen = range_gen(0, 5)
 const g0 = gen.next()
-print(g0.value === 0)  // true
+print(g0.value == 0)  // true
 print(!g0.done)  // true
 ```
 
@@ -256,7 +256,7 @@ function memoize<T>(f: (a:int) => T): (int) => T {
 let callCount = 0
 const cached = memoize((n) => { callCount = callCount + 1; return n })
 cached(5); cached(5); cached(5)
-print(callCount === 1)  // true
+print(callCount == 1)  // true
 ```
 
 ---
@@ -275,12 +275,12 @@ function makeAccumulator<T>(init: T, combine: (T, T) => T): (v: T) => T {
 const sumAcc = makeAccumulator<int>(0, (a, b) => a + b)
 sumAcc(5); sumAcc(3)
 const total = sumAcc(2)
-print(total === 10)  // true
+print(total == 10)  // true
 
 const strAcc = makeAccumulator<str>("", (a, b) => a + b)
 strAcc("foo"); strAcc("bar")
 const built = strAcc("!")
-print(built === "foobar!")  // true
+print(built == "foobar!")  // true
 ```
 
 ---

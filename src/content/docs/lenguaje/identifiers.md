@@ -31,20 +31,19 @@ description: "Identificadores y palabras reservadas."
 
 ## 3. Palabras Reservadas
 
-Lista exacta del lexer (`crates/vn-lexer/src/keywords.rs:12-78`;
-tokens en `crates/vn-core/src/token/kind.rs:85-155`):
+Lista exacta del lexer (`crates/vn-core/src/token/keywords.rs:19-85`):
 
 ```
 let  const  var  function  class  struct  interface  type  enum
-namespace  module  extension  on
+namespace  extension  on
 if  else  switch  case  default  while  for  do  break  continue
 return  throw  try  catch  finally  using  with
 import  export  from  as
 async  await  yield
-new  this  super  delete  typeof  instanceof  in  of  void  is
+new  this  super  delete  in  of  void  is
 true  false  null
-public  private  protected  static  abstract  override  readonly
-declare  native  extends  implements  get  set  constructor  destructor
+public  private  protected  static  abstract  override  readonly  mut  out
+declare  native  extends  implements  get  set  constructor
 match
 ```
 
@@ -88,21 +87,29 @@ En destructuring y en el operador pipeline, `_` tiene significado especial:
 ```ts
 // Descarte en destructuring de array
 const [skip1, _, skip3] = [100, 200, 300]
-print(skip1 === 100 && skip3 === 300)  // true
+print(skip1 == 100 && skip3 == 300)  // true
 
 // Placeholder en pipeline
-print(7 |> addN(_, 3) === 10)  // true
-print(4 |> addN(_, _) === 8)  // true
+print(7 |> addN(_, 3) == 10)  // true
+print(4 |> addN(_, _) == 8)  // true
 ```
 
 ---
 
-## 6. Nombres de Tipos en `typeof`
+## 6. Nombres de tipos con `::type`
 
-Verificado en tests: `"str"`, `"int"`, `"float"`, `"class"`
-(`tests/control-flow-narrowing.test.vn`,
-`tests/numeric-conversions.test.vn`, `tests/network-apis-overhaul.test.vn`).
-Nombres canónicos: `"str"` nunca `"string"`, `"int"` nunca `"integer"`.
-Otros valores (`"bool"`, `"char"`, `"null"`, `"object"`, `"array"`,
-`"function"`): NO-VERIFICADOS.
+El operador `::type` devuelve el nombre del tipo en runtime como `str`:
+
+```ts
+print("abc"::type)   // str
+print((1)::type)     // int
+print((1.5)::type)   // float
+print(true::type)    // bool
+print(1.5d::type)    // decimal
+print(10n::type)     // bigint
+print(null::type)    // null
+```
+
+Nombres canónicos: `"str"` nunca `"string"`, `"int"` nunca `"integer"`. Las
+clases devuelven su nombre (`"Gato"`), los arrays `"Array"`.
 

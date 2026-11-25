@@ -55,17 +55,17 @@ Reglas léxicas que no caben en EBNF:
 - `RegexLiteral` solo se reconoce donde puede empezar una expresión; en otra posición `/`
   es división.
 - `1_000` y `0xFF_FF`: `_` es separador de dígitos.
-- `==` y `===` producen el mismo token (igualdad), igual que `!=` y `!==`.
+- `==` y `==` producen el mismo token (igualdad), igual que `!=` y `!=`.
 - `>>` y `>>>` se parten cuando cierran argumentos de tipo (`Map<K, List<V>>`).
 
 ### Palabras reservadas
 
 ```
-let const var function class struct interface type enum namespace module extension on
+let const var function class struct interface type enum namespace extension on
 if else switch case default while for do break continue return throw try catch finally
-using with import export from as async await yield new this super delete typeof
-instanceof in of void is true false null public private protected static abstract
-override readonly declare native extends implements get set constructor destructor match
+using with import export from as async await yield new this super delete
+in of void is true false null public private protected static abstract
+override readonly mut out declare native extends implements get set constructor match
 ```
 
 `var`, `with`, `void` y `delete` se tokenizan pero el parser los **rechaza** con un mensaje
@@ -270,7 +270,7 @@ Precedencia, de **menor** a **mayor** ligadura:
 | 8 | `^` | izq. |
 | 9 | `&` | izq. |
 | 10 | `==` `!=` | izq. |
-| 11 | `<` `>` `<=` `>=` `instanceof` `in` | izq. |
+| 11 | `<` `>` `<=` `>=` `in` | izq. |
 | 12 | `\|>` | izq. |
 | 13 | `..` `..=` | izq. |
 | 14 | `<<` `>>` `>>>` | izq. |
@@ -289,7 +289,7 @@ Conditional   = Binary [ "?" AssignExpr ":" AssignExpr ] ;
 Binary        = Unary { BinaryOp Unary | ("as" | "is" | "satisfies") Type } ;
 BinaryOp      = /operadores de los niveles 4–17/ ;
 
-Unary         = ( "!" | "~" | "-" | "+" | "typeof" | "await" | "try" | "++" | "--" ) Unary
+Unary         = ( "!" | "~" | "-" | "+" | "await" | "try" | "++" | "--" ) Unary
               | Postfix ;
 ```
 
@@ -416,7 +416,6 @@ ArrayType     = PrimaryType { "[" "]" | "[" Type "]" | "?" } ;        (* T[] , T
 
 PrimaryType   = Name { "." Identifier } [ TypeArgs ]                  (* nombrado / genérico *)
               | "this"
-              | "typeof" Unary
               | "keyof" ArrayType
               | "infer" Identifier
               | "null" | "void"

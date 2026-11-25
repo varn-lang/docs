@@ -27,13 +27,13 @@ Lista exacta del lexer (`crates/vn-lexer/src/keywords.rs:12-78`):
 
 ```
 let  const  var  function  class  struct  interface  type  enum
-namespace  module  extension  on  if  else  switch  case  default
+namespace  extension  on  if  else  switch  case  default
 while  for  do  break  continue  return  throw  try  catch  finally
 using  with  import  export  from  as  async  await  yield
-new  this  super  delete  typeof  instanceof  in  of  void  is
+new  this  super  delete  in  of  void  is
 true  false  null  public  private  protected  static  abstract
-override  readonly  declare  native  extends  implements
-get  set  constructor  destructor  match
+override  readonly  mut  out  declare  native  extends  implements
+get  set  constructor  match
 ```
 
 NO son keywords: `record`, `spawn`, `parallel`, `dynamic`, `meta` (en `import.meta`).
@@ -56,10 +56,10 @@ NO son keywords: `record`, `spawn`, `parallel`, `dynamic`, `meta` (en `import.me
 ### 4.1 Literales enteros (`int`)
 
 ```ts
-print(1 + 2 === 3)  // true
-print(2 ** 10 === 1024)  // true
-print((12 & 10) === 8)  // true
-print(1 << 4 === 16)  // true
+print(1 + 2 == 3)  // true
+print(2 ** 10 == 1024)  // true
+print((12 & 10) == 8)  // true
+print(1 << 4 == 16)  // true
 ```
 
 Soporta notación decimal. Las operaciones son: `+`, `-`, `*`, `/`, `%`, `**` (potencia), `&`, `|`, `^`, `~`, `<<`, `>>`.
@@ -82,8 +82,8 @@ Sufijo `d`. Precisión exacta para cálculos financieros.
 ```ts
 const d1: decimal = 1.5d
 const d2: decimal = 2.5d
-print(d1 + d2 === 4.0d)  // true
-print((3.14159d).toFixed(2) === "3.14")  // true
+print(d1 + d2 == 4.0d)  // true
+print((3.14159d).toFixed(2) == "3.14")  // true
 ```
 
 ### 4.4 Literales `bigint`
@@ -92,18 +92,18 @@ Sufijo `n`. Enteros de precisión arbitraria.
 
 ```ts
 const bi1: bigint = 100n
-print(bi1.toString() === "100")  // true
-print(bi1.toInt() === 100)  // true
+print(bi1.toString() == "100")  // true
+print(bi1.toInt() == 100)  // true
 print(1n < 100n)  // true
 ```
 
 ### 4.5 Literales booleanos (`bool`)
 
 ```ts
-print((false && (1/0 === 0)) === false)  // true
-print(true  || (1/0 === 0) === true)  // true
-print(!false === true)  // true
-print(null === null)  // true
+print((false && (1/0 == 0)) == false)  // true
+print(true  || (1/0 == 0) == true)  // true
+print(!false == true)  // true
+print(null == null)  // true
 ```
 
 ### 4.6 Literales de cadena (`str`)
@@ -112,9 +112,9 @@ Entre comillas dobles. Admiten secuencias de escape estándar: `\n`, `\t`, `\r`,
 
 ```ts
 const s = "  Hello, World!  "
-print(s.trim() === "Hello, World!")  // true
-print("hello world".slice(6, 11) === "world")  // true
-print("hello".length === 5)  // true
+print(s.trim() == "Hello, World!")  // true
+print("hello world".slice(6, 11) == "world")  // true
+print("hello".length == 5)  // true
 ```
 
 ### 4.7 Raw String Literals (`"""…"""`)
@@ -140,10 +140,10 @@ let text = """Hello "world" and 'quotes' without escapes!""";
 
 ```ts
 const tval = 42
-print(`answer = ${tval}` === "answer = 42")  // true
-print(`${tval * 2}` === "84")  // true
-print(`prefix_${"mid"}_suffix` === "prefix_mid_suffix")  // true
-print(`a${1 + 1}b` + "c" === "a2bc")  // true
+print(`answer = ${tval}` == "answer = 42")  // true
+print(`${tval * 2}` == "84")  // true
+print(`prefix_${"mid"}_suffix` == "prefix_mid_suffix")  // true
+print(`a${1 + 1}b` + "c" == "a2bc")  // true
 ```
 
 Las interpolaciones `${expr}` admiten cualquier expresión.
@@ -154,16 +154,16 @@ Entre comillas simples. Tipo primitivo distinto de `str`.
 
 ```ts
 const a: char = 'a'
-print('A'.charCodeAt() === 65)  // true
-print(char.fromCode(65) === 'A')  // true
-print('x'.toString() === "x")  // true
+print('A'.charCodeAt() == 65)  // true
+print(char.fromCode(65) == 'A')  // true
+print('x'.toString() == "x")  // true
 ```
 
 ### 4.10 Literal `null`
 
 ```ts
 const p3: Profile? = null
-print(null === null)  // true
+print(null == null)  // true
 ```
 
 ### 4.11 Literales de expresión regular (`Regex`)
@@ -207,7 +207,7 @@ const ok = /^ab+c$/i.test("ABBC")
 `&`, `|`, `^`, `~`, `<<`, `>>`
 
 ### 5.3 Comparación
-`===`, `!==`, `<`, `<=`, `>`, `>=`  
+`==`, `!=`, `<`, `<=`, `>`, `>=`  
 `==` realiza igualdad estructural profunda (tuplas, records).
 
 ### 5.4 Lógicos
@@ -217,9 +217,9 @@ Con cortocircuito: `&&` no evalúa el lado derecho si el izquierdo es falso; `||
 ### 5.5 Null-coalescing
 ```ts
 const maybe: int? = 42
-print((maybe ?? 0) === 42)  // `??` sobre un no-nulo es error (VN3028)  // true
-print((null ?? 99) === 99)  // true
-print((null ?? null ?? 7) === 7)  // true
+print((maybe ?? 0) == 42)  // `??` sobre un no-nulo es error (VN3028)  // true
+print((null ?? 99) == 99)  // true
+print((null ?? null ?? 7) == 7)  // true
 ```
 
 ### 5.6 Null-coalescing Assignment (`??=`)
@@ -233,18 +233,18 @@ Asigna el valor derecho únicamente si la variable (o propiedad, o índice) es `
 
 ### 5.7 Optional Chaining (`?.`)
 ```ts
-print(p1?.address?.city === "NY")  // true
-print(p2?.address?.city === null)  // true
-print(p3?.name === null)  // true
+print(p1?.address?.city == "NY")  // true
+print(p2?.address?.city == null)  // true
+print(p3?.name == null)  // true
 ```
 
 ### 5.8 Pipeline (`|>`)
 ```ts
-print(5 |> double2 === 10)  // true
-print(7 |> addN(_, 3) === 10)  // true
-print(4 |> addN(_, _) === 8)  // true
+print(5 |> double2 == 10)  // true
+print(7 |> addN(_, 3) == 10)  // true
+print(4 |> addN(_, _) == 8)  // true
 const piped = (3 |> double2) |> double2
-print(piped === 12)  // true
+print(piped == 12)  // true
 ```
 
 El `_` en el lado derecho actúa como marcador de posición del valor del lado izquierdo.
@@ -252,7 +252,7 @@ El `_` en el lado derecho actúa como marcador de posición del valor del lado i
 ### 5.9 Ternary
 ```ts
 function classify(n: int): str {
-    return n < 0 ? "neg" : n === 0 ? "zero" : "pos"
+    return n < 0 ? "neg" : n == 0 ? "zero" : "pos"
 }
 ```
 
@@ -262,12 +262,12 @@ const spread = [...[1, 2], ...[3, 4]]
 const ext    = { ...base, z: 3 }
 ```
 
-### 5.11 Instanceof y typeof
+### 5.11 `is` y `::type`
+
 ```ts
-print(pd instanceof PoliceDog)  // true
-print(typeof "abc" === "str")  // true
+print(pd is PoliceDog)  // true
+print("abc"::type)  // str
 ```
-// `typeof` verificado: `"str"`, `"int"`, `"float"`, `"class"` (ver `identifiers.md` §6).
 
 ### 5.12 Type Assertion (`is`)
 ```ts
