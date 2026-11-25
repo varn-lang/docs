@@ -2,7 +2,6 @@
 title: "Varn Native UI Specification"
 ---
 
-# Varn Native UI Specification
 Version: 1.0-draft
 Module: `std:ui`
 

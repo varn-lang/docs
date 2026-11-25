@@ -47,5 +47,5 @@ pnpm blume validate --strict  # enlaces, anclas, redirects; debe pasar en verde
 - Reescribir las páginas (bilingüe real con `blume translate --check` en CI).
 - Registrar la gramática TextMate de `varn-extension/syntaxes/vn.tmLanguage.json`
   como lenguaje Shiki propio y revertir los fences `ts` a `vn`.
-- Dominio final: hoy `site` apunta a `https://varn-lang.github.io/varn-docs/`
+- Dominio final: hoy `site` apunta a `https://varn.twwk.cc/`
   (Pages del futuro repo `varn-lang/varn-docs`, aún sin crear).

@@ -298,7 +298,7 @@ interface Printable {            // tests/interfaces.test.vn
 
 ## 7. Clases
 
-Ver también [`classes_objects.md`](/lenguaje/classes_objects/).
+Ver también [clases y objetos](/lenguaje/classes-objects/).
 
 ```ts
 class Animal {                        // tests/classes.test.vn

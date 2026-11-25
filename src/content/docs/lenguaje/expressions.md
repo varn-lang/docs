@@ -289,7 +289,7 @@ let u1 = new User(10, "Alice", "admin")
 let u2 = u1 with { name: "Bob", role: "editor" }  // tests/raw-strings-and-with-expressions.test.vn
 ```
 
-Ver [`classes_objects.md`](/lenguaje/classes_objects/) §9 para detalles completos.
+Ver [clases y objetos](/lenguaje/classes-objects/) §9 para detalles completos.
 
 ---
 

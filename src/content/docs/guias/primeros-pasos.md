@@ -3,7 +3,6 @@ title: "Primeros pasos"
 sidebar:
   order: 0
 ---
-# Primeros pasos
 
 ## 1. Compilar `vn`
 

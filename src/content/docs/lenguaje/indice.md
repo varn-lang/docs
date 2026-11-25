@@ -1,26 +1,61 @@
 ---
-title: "Guía del lenguaje Varn"
-sidebar:
-  order: 0
+title: "El lenguaje Varn"
+description: "Qué es Varn y cómo leer esta guía: tour ejecutable de 5 minutos y mapa de la referencia del lenguaje."
 ---
-# Guía del lenguaje Varn
 
-Documentación del lenguaje escrita **desde la suite**: cada rasgo cita el test de
-`tests/` que lo ejercita. Lo que no tiene test citado no es contrato.
+Varn es un lenguaje **estáticamente tipado** con sintaxis familiar (si vienes de
+TypeScript, ya sabes leerlo) que compila a **bytecode de registros**: una VM propia
+lo ejecuta y un JIT lo acelera. Sin máquina virtual externa, sin recolección de
+basura impredecible: lo que declaras es lo que corre.
 
-- [`overview.md`](/lenguaje/overview/) — panorama de la suite y rasgos probados.
-- [`specification.md`](/lenguaje/specification/) — índice por área con su test canónico.
-- [`grammar.md`](/lenguaje/grammar/) — gramática formal (EBNF) de léxico, sentencias, expresiones y tipos.
-- [`examples.md`](/lenguaje/examples/) — programas cortos que corren.
-- [`glossary.md`](/lenguaje/glossary/) — términos y palabras clave.
+## Tour en 5 minutos
 
-Convención de los ejemplos: usan `assertTrue("etiqueta", condición)` y
-`assertEqual(a, b)` de `std:test`; se asume
-`import { assertTrue, assertEqual } from "std:test"`. Varios bloques continúan
-al anterior (reutilizan sus clases y funciones).
+Guarda esto como `tour.vn` y corre `vn run tour.vn`:
 
-Suite: 347 archivos `tests/*.vn`; `tests/main.vn` importa 345 (todos salvo sí
-mismo y `async-shapes-lib.test.vn`, auxiliar de `async-shapes.test.vn`) y cierra con
-`summary()`. Huecos de numeración: 39, 81, 91, 104–108, 172, 249, 333.
+```ts
+function saludar(nombre: str): str {
+    return `Hola, ${nombre} desde Varn!`
+}
 
+enum Forma { Circulo(float), Rect(float, float) }
 
+function area(f: Forma): float {
+    return match (f) {
+        Circulo(r) => 3.14159 * r * r,
+        Rect(w, h) => w * h,
+    }
+}
+
+print(saludar("Mundo"))       // Hola, Mundo desde Varn!
+print(area(Forma.Circulo(2.0))) // 12.56636
+print(area(Forma.Rect(3.0, 4.0))) // 12.0
+```
+
+Lo que acabas de ver, en orden de aparición:
+
+- **Tipos anotados** (`nombre: str`, `-> str` no: `: str` tras los paréntesis). Todo valor tiene un tipo conocido en compilación; `dynamic` existe pero es explícito y contagioso.
+- **Enums con payload** (`Circulo(float)`): cada variante puede llevar datos.
+- **`match` exhaustivo**: el compilador exige cubrir todas las variantes.
+- **Interpolación** con backticks: `` `Hola, ${nombre}...` ``.
+
+## Cómo leer esta guía
+
+| Quieres… | Ve a… |
+|---|---|
+| Declarar valores de cada tipo | [tipos](/lenguaje/tipos/) |
+| Funciones, métodos y closures | `funciones` (próximamente) |
+| Clases, interfaces y herencia | `clases-objetos` (próximamente) |
+| `match`, enums y control de flujo | `sentencias` (próximamente) |
+| `async`, tareas y aislamiento | `async` (próximamente) |
+| Qué trae la estándar | `biblioteca-estandar` (próximamente) |
+
+Las páginas marcadas "próximamente" aún conservan el texto migrado del repo original;
+se están reescribiendo una por una con ejemplos verificados. Lo que leas aquí
+corre: cada bloque de código de esta guía se ejecuta contra `vn` antes de publicarse.
+
+## Convenciones
+
+- `vn run archivo.vn` ejecuta; `vn check archivo.vn` solo revisa tipos.
+- Los ejemplos que usan `describe`/`it`/`expect` importan de `"std:test"`.
+- `str`, `int`, `float`, `bool` son los cuatro tipos que verás en todas partes;
+  el resto está en [tipos](/lenguaje/tipos/).

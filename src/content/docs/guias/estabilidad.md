@@ -3,7 +3,6 @@ title: "Estabilidad y versionado"
 sidebar:
   order: 4
 ---
-# Estabilidad y versionado
 
 Varn está en **pre-1.0**. Mientras la versión mayor sea `0`:
 

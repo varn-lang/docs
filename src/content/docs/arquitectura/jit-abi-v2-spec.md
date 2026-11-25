@@ -1,7 +1,6 @@
 ---
 title: "JIT ABI v2 — spec vigente"
 ---
-# JIT ABI v2 — spec vigente
 
 Contrato entre `vn-jit` (Cranelift) y `vn-vm`. Código manda; rutas abajo
 verificadas contra fuentes.

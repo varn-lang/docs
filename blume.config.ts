@@ -19,6 +19,6 @@ export default defineConfig({
     repo: "varn-docs",
   },
   deployment: {
-    site: "https://varn-lang.github.io/varn-docs/",
+    site: "https://varn.twwk.cc",
   },
 });

@@ -1,7 +1,6 @@
 ---
 title: "Especificación de la ABI JIT/Nativa"
 ---
-# Especificación de la ABI JIT/Nativa
 
 Contrato vigente entre código generado (`vn-jit`, Cranelift) y VM (`vn-vm`).
 Detalle completo en `docs/internals/JIT_ABI_V2_SPEC.md`; aquí el resumen normativo.

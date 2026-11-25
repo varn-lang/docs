@@ -196,7 +196,7 @@ async function asyncChain(): str {
 }
 ```
 
-Ver [`async_concurrency.md`](/lenguaje/async_concurrency/) para cobertura completa.
+Ver [concurrencia async](/lenguaje/async-concurrency/) para cobertura completa.
 
 ---
 
@@ -218,7 +218,7 @@ assertTrue("gen value 0", g0.value === 0)
 assertTrue("gen done 0",  !g0.done)
 ```
 
-Ver [`generators.md`](/lenguaje/generators/) para cobertura completa.
+Ver [generadores](/lenguaje/generators/) para cobertura completa.
 
 ---
 

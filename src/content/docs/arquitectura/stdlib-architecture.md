@@ -1,7 +1,6 @@
 ---
 title: "Arquitectura de la stdlib"
 ---
-# Arquitectura de la stdlib
 
 Tres capas, de abajo arriba:
 
@@ -12,8 +11,8 @@ Tres capas, de abajo arriba:
 | `std:*` | `std/` | Biblioteca en Varn sobre `runtime:*`; es lo que importa el usuario |
 
 La std se distribuye siempre como imagen `std.vnb` (ver
-[`MODULES_SYSTEM.md`](/arquitectura/modules_system/)); los nativos, ver
-[`LBI_ARCHITECTURE.md`](/arquitectura/lbi_architecture/).
+[`MODULES_SYSTEM.md`](/arquitectura/modules-system/)); los nativos, ver
+[`LBI_ARCHITECTURE.md`](/arquitectura/lbi-architecture/).
 
 ## `std/` (29 módulos, 152 archivos `.vn`)
 

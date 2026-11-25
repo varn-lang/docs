@@ -1,9 +1,8 @@
 ---
 title: "Runtime: tareas, scheduler, isolates"
 ---
-# Runtime: tareas, scheduler, isolates
 
-Complementa a [`VM_ARCHITECTURE.md`](/arquitectura/vm_architecture/) (intérprete, frames,
+Complementa a [`VM_ARCHITECTURE.md`](/arquitectura/vm-architecture/) (intérprete, frames,
 excepciones, generadores). No existe un crate `varn-runtime`: el runtime vive en
 `vn-vm` (ejecución, scheduler), `vn-builtins` (nativos de host) y la std en Varn.
 

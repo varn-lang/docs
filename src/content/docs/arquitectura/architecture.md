@@ -1,10 +1,9 @@
 ---
 title: "Arquitectura de Varn"
 ---
-# Arquitectura de Varn
 
 Mapa del compilador y del runtime. Cada cita es un archivo o símbolo del repo; si
-contradice al código, manda el código. Contrato de diseño: `AGENTS.md`.
+<!-- contradice al código, manda el código. Contrato de diseño: `AGENTS.md` -->
 
 ## Pipeline
 
@@ -30,7 +29,7 @@ Orden de compilación (`compile.rs::build_executable`): se descubre el grafo de 
 (`module_precompile::discover`; un ciclo es error), se bajan las dependencias antes que
 el módulo de entrada (`lower_dependencies`, orden topológico inverso) y cada módulo bajado
 publica sus plantillas en una `TemplateLibrary` que consume el paso `link` de sus
-importadores. Ver [arquitectura del compilador](/arquitectura/compiler_architecture/) y el
+importadores. Ver [arquitectura del compilador](/arquitectura/compiler-architecture/) y el
 ADR-0028 (`docs/decisions/ADR-0028-inlining-entre-modulos.md`, pendiente de publicar).
 
 No hay fase JIT en el pipeline: el tiering vive dentro de la VM
@@ -68,13 +67,13 @@ las resuelve con `ExceptionRange` del chunk.
 - **GC**: no copiante; generación joven `born` (umbral `YOUNG_THRESHOLD`) + old-gen con marcas pegajosas (`vn-vm/src/heap/`).
 - **Async**: `await` monta la tarea aguardada como frame de quien aguarda; solo una celda pendiente suspende.
 - **Generadores**: frame congelado que se reanuda sobre la pila de quien llama.
-- **JIT**: Cranelift, activaciones `Native`/`Framed`, try/catch puro sin `longjmp` en `vn-jit`. Ver [`JIT_ABI_V2_SPEC.md`](/arquitectura/jit_abi_v2_spec/).
-- **Std**: siempre desde una imagen `std.vnb` (embebida o construida en caché), con interfaz, bytecode y plantillas de inlining por módulo. Ver [`MODULES_SYSTEM.md`](/arquitectura/modules_system/).
+- **JIT**: Cranelift, activaciones `Native`/`Framed`, try/catch puro sin `longjmp` en `vn-jit`. Ver [`JIT_ABI_V2_SPEC.md`](/arquitectura/jit-abi-v2-spec/).
+- **Std**: siempre desde una imagen `std.vnb` (embebida o construida en caché), con interfaz, bytecode y plantillas de inlining por módulo. Ver [`MODULES_SYSTEM.md`](/arquitectura/modules-system/).
 
 ## Más detalle
 
-- [`COMPILER_ARCHITECTURE.md`](/arquitectura/compiler_architecture/) — TIR → SSA → pases → bytecode.
-- [`TIR_CONTRATO_TIPADO.md`](/arquitectura/tir_contrato_tipado/) — contrato `TirModule`/`BackendTy`.
-- [`VM_ARCHITECTURE.md`](/arquitectura/vm_architecture/), [`RUNTIME_ARCHITECTURE.md`](/arquitectura/runtime_architecture/) — VM, scheduler, isolates.
-- [`LBI_ARCHITECTURE.md`](/arquitectura/lbi_architecture/), [`NATIVE_ABI_SPEC.md`](/arquitectura/native_abi_spec/), [`HOST_BOUNDARY_SPEC.md`](/arquitectura/host_boundary_spec/) — nativos, ABI, permisos.
+- [`COMPILER_ARCHITECTURE.md`](/arquitectura/compiler-architecture/) — TIR → SSA → pases → bytecode.
+- [`TIR_CONTRATO_TIPADO.md`](/arquitectura/tir-contrato-tipado/) — contrato `TirModule`/`BackendTy`.
+- [`VM_ARCHITECTURE.md`](/arquitectura/vm-architecture/), [`RUNTIME_ARCHITECTURE.md`](/arquitectura/runtime-architecture/) — VM, scheduler, isolates.
+- [`LBI_ARCHITECTURE.md`](/arquitectura/lbi-architecture/), [`NATIVE_ABI_SPEC.md`](/arquitectura/native-abi-spec/), [`HOST_BOUNDARY_SPEC.md`](/arquitectura/host-boundary-spec/) — nativos, ABI, permisos.
 

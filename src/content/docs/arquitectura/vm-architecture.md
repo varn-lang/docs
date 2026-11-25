@@ -1,10 +1,9 @@
 ---
 title: "Arquitectura VM (`crates/vn-vm`)"
 ---
-# Arquitectura VM (`crates/vn-vm`)
 
 Intérprete de registros, frames, GC, excepciones y frontera con el JIT. Tareas,
-scheduler e isolates: [`RUNTIME_ARCHITECTURE.md`](/arquitectura/runtime_architecture/).
+scheduler e isolates: [`RUNTIME_ARCHITECTURE.md`](/arquitectura/runtime-architecture/).
 
 ## 1. Frames y registros
 

@@ -4,7 +4,6 @@ sidebar:
   order: 0
 ---
 
-# Getting started
 
 ## 1. Build `vn`
 

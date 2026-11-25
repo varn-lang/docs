@@ -1,7 +1,6 @@
 ---
 title: "Tooling: LSP / DAP / PM (estado código, sin timings)"
 ---
-# Tooling: LSP / DAP / PM (estado código, sin timings)
 
 ## `vn-lsp` — `crates/vn-lsp/src/`
 

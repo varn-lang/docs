@@ -1,7 +1,6 @@
 ---
 title: "Frontera host / VM"
 ---
-# Frontera host / VM
 
 Código manda. Fuentes: `crates/vn-types/src/capabilities.rs`, `crates/vn-cli/src/cli.rs`, `crates/vn-cli/src/commands/run.rs`, `crates/vn-builtins/src/dispatch/mod.rs`.
 

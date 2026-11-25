@@ -1,7 +1,6 @@
 ---
 title: "Sistema de módulos"
 ---
-# Sistema de módulos
 
 Fuentes: `crates/vn-modules/src/`, `crates/vn-cli/src/std_source.rs`,
 `crates/vn-builtins/src/provider_impl.rs`, `crates/vn-resolver/src/graph.rs`,
@@ -75,5 +74,5 @@ Los artefactos en disco (grafo compilado, interfaces) usan el sobre de
 ## Módulos nativos
 
 `runtime:*` y la parte nativa de `core:*` tienen un contrato `.vn` y una
-implementación Rust en `vn-builtins`. Ver [`LBI_ARCHITECTURE.md`](/arquitectura/lbi_architecture/).
+implementación Rust en `vn-builtins`. Ver [`LBI_ARCHITECTURE.md`](/arquitectura/lbi-architecture/).
 
