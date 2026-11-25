@@ -73,6 +73,19 @@ print(validarEdad(200))  // rango: imposible
 Un `catch (e: A | B)` captura la unión. Un `catch` sin tipo al final es la red
 de seguridad.
 
+## Errores del sistema
+
+Los que lanza el propio runtime y la std:
+
+- `IntegerOverflow`: aritmética `int` fuera de rango (usa `wrapping*`,
+  `saturating*` o `checked*` si lo esperas).
+- `DivisionByZero`: `1 / 0` en enteros.
+- `RangeError`: rango imposible (p. ej. validar una edad de 200).
+- `ChannelClosed`: operar sobre un canal cerrado.
+- `ParseError`: `new Regex` con patrón inválido.
+- `VN4302`: llamar sin la `@capability` que pide (ver [red](/lenguaje/standard-library/)).
+- `VN3025`: aviso (no error) al llamar algo `@deprecated`.
+
 ## `Result` y el `try` prefijo
 
 Para errores esperados (validar, buscar, parsear), `Result<T, E>` evita

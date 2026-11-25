@@ -116,6 +116,51 @@ interface Direccion {
 }
 ```
 
+## Enums con datos y métodos
+
+Un enum puede llevar payload por variante, campos compartidos con constructor
+y métodos que distinguen con `match (this)`:
+
+```ts
+enum Urgencia {
+    Baja(1, "sin prisa"),
+    Normal(2, "esta semana"),
+    Alta(3, "hoy mismo");
+
+    nivel: int
+    etiqueta: str
+
+    constructor(nivel: int, etiqueta: str) {
+        this.nivel = nivel
+        this.etiqueta = etiqueta
+    }
+}
+
+print(Urgencia.Alta.nivel)    // 3
+print(Urgencia.Alta.etiqueta) // hoy mismo
+print(Urgencia.Baja.name)     // Baja
+```
+
+Con payload y métodos (sin constructor explícito):
+
+```ts
+enum Forma {
+    Circulo(radio: float),
+    Rect(ancho: float, alto: float);
+
+    area(): float {
+        return match (this) {
+            Circulo(radio) => 3.14159 * radio * radio,
+            Rect(ancho, alto) => ancho * alto
+        }
+    }
+}
+
+print(Forma.Circulo(2.0).area())  // 12.56636
+```
+
+`match` sobre un enum exige cubrir todas las variantes.
+
 ## Colecciones
 
 - **Array**: `[1, 2, 3]`, tipo `int[]` o `Array<int>`. `.length`, `.map`, `.filter`,
