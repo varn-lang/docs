@@ -60,8 +60,17 @@ const filas = Csv.parse("nombre,stock\ntornillos,120")
 print(filas[0]["nombre"])  // tornillos
 print(Base64.decode(Base64.encode("tornillo-120")))  // tornillo-120
 ```
-- **`std:crypto`**: hash, KDF, UUID.
-- **`std:time`**: fechas, duraciones y parseo estricto.
+- **`std:crypto`**: hash, KDF, UUID (`Uuid.v4/v7`, `Uuid.isValid`).
+- **`std:time`**: fechas (`DateTime.now`), duraciones (`new Duration(ms)` con
+  `.totalMilliseconds`) y parseo estricto.
+
+```ts
+import { Uuid } from "std:crypto"
+import { Duration } from "std:time"
+
+print(Uuid.isValid(Uuid.v4()))  // true
+print(new Duration(5000).seconds)  // 5
+```
 - **`std:math`**: avanzada (`sin`, `cos`, `sqrt`).
 - **`std:collections`**: `PriorityQueue`, `LRUCache`.
 - **`std:markdown`**: parseo y render.
