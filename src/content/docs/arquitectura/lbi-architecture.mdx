@@ -7,6 +7,11 @@ Código manda. Fuentes: `crates/vn-macros/src/vn_contract/`, `crates/vn-macros/s
 
 ## Piezas reales
 
+```mermaid
+flowchart LR
+    vn["contrato .vn (declare function)"] --> macro["vn_contract! (parsea con parser real)"] --> reg["MODULE_REGISTRY + NATIVE_ENTRIES"] --> disp["dispatch por capability"]
+```
+
 1. **Contrato = un `.vn` por módulo**, junto a su `.rs` en `vn-builtins/src/modules/{core,runtime}/<mod>/`. Un directorio con más de un `.vn` aborta el build.
 2. **`vn_contract!`** (`vn-macros/src/vn_contract/mod.rs`): lee el `.vn` en tiempo de macro y lo parsea con el parser real (`contract_parse.rs`); no hay tabla intermedia. Contratos inline se rechazan. Por cada `declare function` (y miembros de clase) genera wrappers y un `NativeOpEntry`; exporta `NATIVE_ENTRIES: &[&NativeOpEntry]`. Un `include_bytes!` del `.vn` lo hace dependencia de compilación.
 3. **`build.rs` de `vn-builtins`**: recorre `src/modules/{core,runtime}`, parsea cada contrato con `vn-parser` y genera `MODULE_REGISTRY` (`registry.generated.rs`): id `core:<mod>`/`runtime:<mod>`, fuente embebida, exports y si el contrato trae código además de declaraciones.

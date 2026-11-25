@@ -25,6 +25,19 @@ clase. Los métodos `get`/`set` definen propiedades calculadas.
 
 ## Herencia
 
+```mermaid
+classDiagram
+    Mascota <|-- Perro
+    Mascota <|-- Gato
+    Mascota <|-- Pato
+    Nadador <|.. Pato : implements
+    Figura <|-- Cuadrado
+    class Mascota{
+        +nombre: str
+        +hablar(): str
+    }
+```
+
 `extends` hereda; `override` reimplementa; `super` invoca lo heredado:
 
 ```ts

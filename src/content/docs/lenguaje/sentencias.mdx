@@ -62,6 +62,14 @@ recorrible se recorre con `in`.
 
 ## `match`
 
+```mermaid
+flowchart TB
+    m["match (v)"] --> p1["patron 1"]
+    p1 --casa--> b1["brazo 1"]
+    p1 --no--> p2["patron 2 / _"]
+    p2 --> b2["brazo"]
+```
+
 `match` compara un valor contra patrones, de arriba abajo, y exige cubrir
 todos los casos (`_` es el comodín):
 

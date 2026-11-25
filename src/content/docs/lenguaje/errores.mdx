@@ -5,6 +5,14 @@ description: "throw, try/catch/finally, errores propios, catch tipado y el opera
 
 ## Lanzar y capturar
 
+```mermaid
+flowchart TB
+    t["try"] --> ok{"¿lanza?"}
+    ok --no--> sigue["sigue"]
+    ok --"si (tipo)"--> c1["catch (e: Tipo)"]
+    ok --"si (otro)"--> cN["catch general + finally"]
+```
+
 `throw` lanza un valor como error; `try`/`catch` lo captura; `finally` corre
 siempre:
 
