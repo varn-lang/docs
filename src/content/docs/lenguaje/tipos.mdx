@@ -63,7 +63,8 @@ print(ausente ?? "anon")   // anon
 ```
 
 - `?.` encadena sin romper: `usuario?.direccion?.ciudad` vale `null` si
-  cualquier eslabón es `null`.
+  cualquier eslabón es `null`. También vale en llamadas: `n?.profundidad()`
+  no llama si `n` es `null`.
 - `??` pone el valor por defecto: `nombre ?? "anónimo"`.
 - `T?` es azúcar de `T | null`; ambas formas son el mismo tipo.
 

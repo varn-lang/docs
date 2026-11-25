@@ -75,8 +75,9 @@ db.close()
 ```
 
 `Json.parse<T>` valida la forma: campos desconocidos o mal tipados son error,
-no `undefined` silencioso. El parseo de tiempo es estricto (un `2023-02-29` no
-existe y falla en vez de corregirse solo):
+no `undefined` silencioso. Al serializar, solo hay finitos: `NaN` e `Infinity`
+no tienen forma JSON y `Json.stringify` lanza. El parseo de tiempo es estricto
+(un `2023-02-29` no existe y falla en vez de corregirse solo):
 
 ```ts
 import { Json } from "std:encoding"
