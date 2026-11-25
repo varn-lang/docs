@@ -3,6 +3,14 @@ title: "Sistema de modulos"
 description: "Resolucion, grafo, imagen de std y LBI."
 ---
 
+```mermaid
+flowchart TB
+    src["fuentes .vn"] --> disc["descubre grafo (un ciclo es error)"]
+    disc --> topo["baja dependencias primero"]
+    topo --> link["link: llamadas directas"]
+    link --> img["imagen std / LBI"]
+```
+
 Fuentes: `crates/vn-modules/src/`, `crates/vn-cli/src/std_source.rs`,
 `crates/vn-builtins/src/provider_impl.rs`, `crates/vn-resolver/src/graph.rs`,
 `crates/vn-sem/src/resolver.rs`. Código manda.

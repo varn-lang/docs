@@ -3,7 +3,22 @@ title: "Tooling: LSP / DAP / PM"
 description: "Como el editor entiende Varn."
 ---
 
-## `vn-lsp` — `crates/vn-lsp/src/`
+## `vn-lsp` - `crates/vn-lsp/src/`
+
+```mermaid
+sequenceDiagram
+    participant E as Editor
+    participant S as vn lsp
+    participant A as Analyzer
+    E->>S: didOpen / didChange
+    S->>A: job en hilo dedicado
+    A-->>S: diagnosticos e indice
+    S-->>E: publishDiagnostics
+    E->>S: hover / completion
+    S->>A: consulta indice
+    A-->>S: resultado
+    S-->>E: respuesta
+```
 
 Directorios: `analysis, backend, db, document, features, index, pipeline, query, util, workspace` (+ `constants.rs`).
 
