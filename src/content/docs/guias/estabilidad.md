@@ -26,8 +26,3 @@ Los cambios incompatibles del lenguaje posteriores a 1.0 se agrupan en ediciones
 nombradas por año. Un proyecto declara su edición en su manifiesto y el compilador
 acepta las anteriores. Cada edición nueva pasa por el proceso de [`rfcs/`](https://github.com/varn-lang/varn/tree/main/rfcs/).
 
-
-
-
-
-

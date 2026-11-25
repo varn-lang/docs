@@ -56,6 +56,7 @@ corre: cada bloque de código de esta guía se ejecuta contra `vn` antes de publ
 ## Convenciones
 
 - `vn run archivo.vn` ejecuta; `vn check archivo.vn` solo revisa tipos.
-- Los ejemplos que usan `describe`/`it`/`expect` importan de `"std:test"`.
+- Los fragmentos se ejecutan tal cual con `vn run`: lo que ves impreso tras
+  `//` es lo que sale por consola. Sin andamiaje: sin `describe`, sin `expect`.
 - `str`, `int`, `float`, `bool` son los cuatro tipos que verás en todas partes;
   el resto está en [tipos](/lenguaje/tipos/).

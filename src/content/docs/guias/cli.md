@@ -117,4 +117,3 @@ para el `std` de `vn.toml`. `vn task` entra en la raíz del proyecto después de
 
 `scripts/verify.sh`: `--fast|-f`, `--skip-lint`, `--clean-cache`; sin `-Quick` ni cuadrante 5.
 
-

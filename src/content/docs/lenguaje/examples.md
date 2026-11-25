@@ -4,7 +4,6 @@ description: "Programas cortos que corren."
 ---
 > Verificado contra tests/*.vn citados. Código manda.
 
-
 Colección de ejemplos completos extraídos directamente de los archivos de prueba `tests/*.vn` (347 archivos, 345 importados por `tests/main.vn`).
 
 ---
@@ -12,21 +11,21 @@ Colección de ejemplos completos extraídos directamente de los archivos de prue
 ## 01 — Aritmética (`tests/arithmetic.test.vn`)
 
 ```ts
-assertTrue("int add",          1 + 2 === 3)
-assertTrue("int sub negative", 3 - 5 === -2)
-assertTrue("int mul zero",     42 * 0 === 0)
-assertTrue("int div",          10 / 2 === 5)
-assertTrue("int mod",          17 % 5 === 2)
-assertTrue("int mod negative", -7 % 3 === -1)
-assertTrue("int power",        2 ** 10 === 1024)
-assertTrue("float add",        0.1 + 0.2 > 0.29 && 0.1 + 0.2 < 0.31)
-assertTrue("unary neg",        -(5) === -5)
-assertTrue("bitwise and",      (12 & 10) === 8)
-assertTrue("bitwise or",       (12 | 3) === 15)
-assertTrue("bitwise xor",      (12 ^ 10) === 6)
-assertTrue("bitwise not",      ~0 === -1)
-assertTrue("left shift",       1 << 4 === 16)
-assertTrue("right shift",      64 >> 2 === 16)
+print(1 + 2 === 3)  // true
+print(3 - 5 === -2)  // true
+print(42 * 0 === 0)  // true
+print(10 / 2 === 5)  // true
+print(17 % 5 === 2)  // true
+print(-7 % 3 === -1)  // true
+print(2 ** 10 === 1024)  // true
+print(0.1 + 0.2 > 0.29 && 0.1 + 0.2 < 0.31)  // true
+print(-(5) === -5)  // true
+print((12 & 10) === 8)  // true
+print((12 | 3) === 15)  // true
+print((12 ^ 10) === 6)  // true
+print(~0 === -1)  // true
+print(1 << 4 === 16)  // true
+print(64 >> 2 === 16)  // true
 ```
 
 ---
@@ -34,12 +33,12 @@ assertTrue("right shift",      64 >> 2 === 16)
 ## 02 — Booleanos (`tests/boolean.test.vn`)
 
 ```ts
-assertTrue("and short-circuit", (false && (1/0 === 0)) === false)
-assertTrue("or short-circuit",  true  || (1/0 === 0) === true)
-assertTrue("not not",           !!true === true)
-assertTrue("triple eq str",     "abc" === "abc")
-assertTrue("triple neq str",    "abc" !== "def")
-assertTrue("triple eq null",    null === null)
+print((false && (1/0 === 0)) === false)  // true
+print(true  || (1/0 === 0) === true)  // true
+print(!!true === true)  // true
+print("abc" === "abc")  // true
+print("abc" !== "def")  // true
+print(null === null)  // true
 ```
 
 ---
@@ -48,26 +47,26 @@ assertTrue("triple eq null",    null === null)
 
 ```ts
 const s = "  Hello, World!  "
-assertTrue("trim",           s.trim() === "Hello, World!")
-assertTrue("toUpperCase",    "hello".toUpperCase() === "HELLO")
-assertTrue("includes",       "typescript".includes("script"))
-assertTrue("startsWith",     "hello world".startsWith("hello"))
-assertTrue("indexOf found",  "abcabc".indexOf("c") === 2)
-assertTrue("slice",          "hello world".slice(6, 11) === "world")
-assertTrue("replace",        "foo bar foo".replace("foo", "baz") === "baz bar foo")
-assertTrue("replaceAll",     "foo bar foo".replaceAll("foo", "baz") === "baz bar baz")
-assertTrue("split",          "a,b,c".split(",").length === 3)
-assertTrue("repeat",         "ab".repeat(3) === "ababab")
-assertTrue("padStart",       "5".padStart(3, "0") === "005")
-assertTrue("length",         "hello".length === 5)
-assertTrue("charCode A",     "A".charCode() === 65)
-assertTrue("isEmpty true",   "".isEmpty())
-assertTrue("capitalize",     "hello".capitalize() === "Hello")
-assertTrue("lines",          "a\nb\nc".lines().length === 3)
-assertTrue("str.from int",   str.from(42) === "42")
-assertTrue("str.EMPTY",      str.EMPTY === "")
-assertTrue("str.fromCharCode", str.fromCharCode(72, 105) === "Hi")
-assertTrue("str.join sep",   str.join(["a", "b", "c"], "-") === "a-b-c")
+print(s.trim() === "Hello, World!")  // true
+print("hello".toUpperCase() === "HELLO")  // true
+print("typescript".includes("script"))  // true
+print("hello world".startsWith("hello"))  // true
+print("abcabc".indexOf("c") === 2)  // true
+print("hello world".slice(6, 11) === "world")  // true
+print("foo bar foo".replace("foo", "baz") === "baz bar foo")  // true
+print("foo bar foo".replaceAll("foo", "baz") === "baz bar baz")  // true
+print("a,b,c".split(",").length === 3)  // true
+print("ab".repeat(3) === "ababab")  // true
+print("5".padStart(3, "0") === "005")  // true
+print("hello".length === 5)  // true
+print("A".charCode() === 65)  // true
+print("".isEmpty())  // true
+print("hello".capitalize() === "Hello")  // true
+print("a\nb\nc".lines().length === 3)  // true
+print(str.from(42) === "42")  // true
+print(str.EMPTY === "")  // true
+print(str.fromCharCode(72, 105) === "Hi")  // true
+print(str.join(["a", "b", "c"], "-") === "a-b-c")  // true
 ```
 
 ---
@@ -76,10 +75,10 @@ assertTrue("str.join sep",   str.join(["a", "b", "c"], "-") === "a-b-c")
 
 ```ts
 const tval = 42
-assertTrue("simple template",   `answer = ${tval}` === "answer = 42")
-assertTrue("expr in template",  `${tval * 2}` === "84")
-assertTrue("nested template",   `prefix_${"mid"}_suffix` === "prefix_mid_suffix")
-assertTrue("template + concat", `a${1 + 1}b` + "c" === "a2bc")
+print(`answer = ${tval}` === "answer = 42")  // true
+print(`${tval * 2}` === "84")  // true
+print(`prefix_${"mid"}_suffix` === "prefix_mid_suffix")  // true
+print(`a${1 + 1}b` + "c" === "a2bc")  // true
 ```
 
 ---
@@ -88,35 +87,35 @@ assertTrue("template + concat", `a${1 + 1}b` + "c" === "a2bc")
 
 ```ts
 const nums = [3, 1, 4, 1, 5, 9, 2, 6]
-assertTrue("length",  nums.length === 8)
-assertTrue("indexOf", nums.indexOf(5) === 4)
-assertTrue("includes",nums.includes(9))
+print(nums.length === 8)  // true
+print(nums.indexOf(5) === 4)  // true
+print(nums.includes(9))  // true
 
 const doubled = nums.map((n) => n * 2)
-assertTrue("map value", doubled[0] === 6)
+print(doubled[0] === 6)  // true
 
 const evens = nums.filter((n) => n % 2 === 0)
-assertTrue("filter", evens.length === 3)
+print(evens.length === 3)  // true
 
 const sum = nums.reduce((acc, n) => acc + n, 0)
-assertTrue("reduce sum", sum === 31)
+print(sum === 31)  // true
 
 const found = nums.find((n) => n > 5)
-assertTrue("find first", found === 9)
+print(found === 9)  // true
 
 const mut = [1, 2, 3]
 mut.push(4)
-assertTrue("push value", mut[3] === 4)
+print(mut[3] === 4)  // true
 const popped = mut.pop()
-assertTrue("pop value", popped === 4)
+print(popped === 4)  // true
 
 const spread = [...[1, 2], ...[3, 4]]
-assertTrue("spread value", spread[2] === 3)
+print(spread[2] === 3)  // true
 
 // Semantic identity: Array<T> ↔ T[]
 let explicitGeneric: Array<int> = [10, 20, 30]
 let explicitBracket: int[] = explicitGeneric
-assertTrue("Array<T> to T[]", explicitBracket[1] === 20)
+print(explicitBracket[1] === 20)  // true
 ```
 
 ---
@@ -126,23 +125,23 @@ assertTrue("Array<T> to T[]", explicitBracket[1] === 20)
 ```ts
 const obj1 = { a: 1, b: 2, c: 3 }
 const { a, b } = obj1
-assertTrue("obj destr basic", a === 1 && b === 2)
+print(a === 1 && b === 2)  // true
 
 const { a: renamed } = obj1
-assertTrue("obj destr rename", renamed === 1)
+print(renamed === 1)  // true
 
 const { name = "default", age = 0 } = { name: "Alice" }
-assertTrue("obj destr default name", name === "Alice")
-assertTrue("obj destr default age",  age === 0)
+print(name === "Alice")  // true
+print(age === 0)  // true
 
 const [f1, f2, f3] = [10, 20, 30]
 const [head, ...tail] = [1, 2, 3, 4]
-assertTrue("rest head", head === 1)
-assertTrue("rest tail", tail.length === 3)
+print(head === 1)  // true
+print(tail.length === 3)  // true
 
 const base = { x: 1, y: 2 }
 const ext  = { ...base, z: 3 }
-assertTrue("obj spread z", ext.z === 3)
+print(ext.z === 3)  // true
 ```
 
 ---
@@ -154,16 +153,16 @@ function makeAdder(n: int): (a: int) => int {
     return (x: int) => x + n
 }
 const add5 = makeAdder(5)
-assertTrue("closure add5",        add5(3) === 8)
-assertTrue("closure independent", add5(0) !== makeAdder(10)(0))
+print(add5(3) === 8)  // true
+print(add5(0) !== makeAdder(10)(0))  // true
 
 function makeCounter(): () => int {
     let c = 0
     return () => { c = c + 1; return c }
 }
 const cnt1 = makeCounter()
-assertTrue("counter1 first",  cnt1() === 1)
-assertTrue("counter1 second", cnt1() === 2)
+print(cnt1() === 1)  // true
+print(cnt1() === 2)  // true
 
 function compose<A, B, C>(f: (a:B) => C, g: (b:A) => B): (c:A) => C {
     return (x: A) => f(g(x))
@@ -171,7 +170,7 @@ function compose<A, B, C>(f: (a:B) => C, g: (b:A) => B): (c:A) => C {
 const double = (n: int) => n * 2
 const inc    = (n: int) => n + 1
 const doubleInc = compose(double, inc)
-assertTrue("compose", doubleInc(4) === 10)
+print(doubleInc(4) === 10)  // true
 ```
 
 ---
@@ -184,13 +183,13 @@ interface Profile { name: str; address?: Address }
 const p1: Profile? = { name: "Alice", address: { city: "NY" } }
 const p3: Profile? = null
 
-assertTrue("?. non-null chain", p1?.address?.city === "NY")
-assertTrue("?. null root",      p3?.name === null)
+print(p1?.address?.city === "NY")  // true
+print(p3?.name === null)  // true
 const maybe: int? = 42
-assertTrue("?? left non-null",  (maybe ?? 0) === 42)
-assertTrue("?? left null",      (null ?? 99) === 99)
-assertTrue("?. + ??",           (p3?.name ?? "anon") === "anon")
-assertTrue("?? chained",        (null ?? null ?? 7) === 7)
+print((maybe ?? 0) === 42)  // true
+print((null ?? 99) === 99)  // true
+print((p3?.name ?? "anon") === "anon")  // true
+print((null ?? null ?? 7) === 7)  // true
 ```
 
 ---
@@ -221,18 +220,18 @@ function sumOdds(max: int): int {
     }
     return total
 }
-assertTrue("for continue", sumOdds(10) === 25)
+print(sumOdds(10) === 25)  // true
 
 // for-in
 let forOfSum = 0
 for (const n in [10, 20, 30]) { forOfSum = forOfSum + n }
-assertTrue("for-in sum", forOfSum === 60)
+print(forOfSum === 60)  // true
 
 // for-in
 const obj2 = { x: 1, y: 2, z: 3 }
 let keyCount = 0
 for (const k in obj2) { keyCount = keyCount + 1 }
-assertTrue("for-in key count", keyCount === 3)
+print(keyCount === 3)  // true
 ```
 
 ---
@@ -248,8 +247,8 @@ function describeNum(n: int): str {
         _ => "other"
     }
 }
-assertTrue("match 2",     describeNum(2) === "two or three")
-assertTrue("match other", describeNum(99) === "other")
+print(describeNum(2) === "two or three")  // true
+print(describeNum(99) === "other")  // true
 ```
 
 ---
@@ -261,7 +260,7 @@ assertTrue("match other", describeNum(99) === "other")
 try {
     throw new TypeError("bad type")
 } catch (e) {
-    assertTrue("catch TypeError name", e.name === "TypeError")
+    print(e.name === "TypeError")  // true
 }
 
 // Error personalizado
@@ -278,8 +277,8 @@ class ValidationError extends Error {
 function withFinally(): int {
     try { return 42 } finally { finallyRan = true }
 }
-assertTrue("finally return value", withFinally() === 42)
-assertTrue("finally ran",          finallyRan)
+print(withFinally() === 42)  // true
+print(finallyRan)  // true
 ```
 
 ---
@@ -290,10 +289,10 @@ assertTrue("finally ran",          finallyRan)
 enum Direction { North, South, East, West }
 enum HttpMethod { GET = 0, POST = 1, PUT = 2, DELETE = 3 }
 
-assertTrue("enum value",    Direction.North === Direction.North)
-assertTrue("enum neq",      Direction.North !== Direction.South)
-assertTrue("enum explicit", HttpMethod.POST.rawValue === 1)
-assertTrue("enum rawValue", Direction.East.rawValue === 2)
+print(Direction.North === Direction.North)  // true
+print(Direction.North !== Direction.South)  // true
+print(HttpMethod.POST.rawValue === 1)  // true
+print(Direction.East.rawValue === 2)  // true
 
 function describeDir(d: Direction): str {
     return match (d) {
@@ -310,12 +309,12 @@ function describeDir(d: Direction): str {
 ## 19 — Pipeline (`tests/pipeline.test.vn`)
 
 ```ts
-assertTrue("pipe simple",      5 |> double2 === 10)
-assertTrue("pipe placeholder", 7 |> addN(_, 3) === 10)
-assertTrue("pipe multi _",     4 |> addN(_, _) === 8)
-assertTrue("pipe clamp lo",    -5 |> clamp2(0, 10, _) === 0)
+print(5 |> double2 === 10)  // true
+print(7 |> addN(_, 3) === 10)  // true
+print(4 |> addN(_, _) === 8)  // true
+print(-5 |> clamp2(0, 10, _) === 0)  // true
 const piped = (3 |> double2) |> double2
-assertTrue("pipe chained", piped === 12)
+print(piped === 12)  // true
 ```
 
 ---
@@ -328,8 +327,8 @@ function* range_gen(start: int, end: int) {
     while (i < end) { yield i; i = i + 1 }
 }
 const gen = range_gen(0, 5)
-assertTrue("gen value 0", gen.next().value === 0)
-assertTrue("gen done 0",  !gen.next().done)
+print(gen.next().value === 0)  // true
+print(!gen.next().done)  // true
 
 function* fib_gen() {
     let a = 0; let b = 1
@@ -341,7 +340,7 @@ function* fib_gen() {
 const fibs: int[] = []
 const fib2 = fib_gen()
 for (let i = 0; i < 8; i = i + 1) { fibs.push(fib2.next().value) }
-assertTrue("fib gen [7]", fibs[7] === 13)
+print(fibs[7] === 13)  // true
 ```
 
 ---
@@ -354,15 +353,15 @@ import { sleep, TaskGroup, spawn, parallel } from "std:task"
 async function asyncAdd(a: int, b: int): int { return a + b }
 
 async function runAsync(): void {
-    assertTrue("async add", await asyncAdd(5, 6) === 11)
+    print(await asyncAdd(5, 6) === 11)  // true
 
     const all = await parallel([asyncSquare(2), asyncSquare(3), asyncSquare(4)])
-    assertTrue("parallel[0]", all[0] === 4)
+    print(all[0] === 4)  // true
 
     using group = new TaskGroup<int>()
     const g1 = group.spawn(asyncAdd(7, 8))
     const joined = await group.join()
-    assertTrue("group joined[0]", joined[0] === 15)
+    print(joined[0] === 15)  // true
 }
 await runAsync()
 ```
@@ -389,10 +388,10 @@ extension IntUtils on int {
     }
 }
 
-assertTrue("str shout",    "hello".shout() === "hello!")
-assertTrue("str times",    "ab".times(3) === "ababab")
-assertTrue("int isEven",   (4).isEven() === true)
-assertTrue("int clamp lo", (2).clamp(5, 10) === 5)
+print("hello".shout() === "hello!")  // true
+print("ab".times(3) === "ababab")  // true
+print((4).isEven() === true)  // true
+print((2).clamp(5, 10) === 5)  // true
 ```
 
 ---
@@ -407,7 +406,7 @@ enum Token {
     Plus, Minus
 }
 const t1 = Token.Number(123)
-assertTrue("payload value", t1.value === 123)
+print(t1.value === 123)  // true
 
 // Shared fields + constructor
 enum HttpStatus {
@@ -416,7 +415,7 @@ enum HttpStatus {
     code: int; message: str
     constructor(code: int, message: str) { this.code = code; this.message = message }
 }
-assertTrue("shared field", HttpStatus.Ok.code === 200)
+print(HttpStatus.Ok.code === 200)  // true
 
 // Enum with methods
 enum Shape {
@@ -429,13 +428,13 @@ enum Shape {
         }
     }
 }
-assertTrue("circle area", Shape.Circle(10.0).area() === 314.159)
+print(Shape.Circle(10.0).area() === 314.159)  // true
 
 // Generic enum
 enum Result<T, E> { Ok(value: T), Err(error: E) }
 const resOk = Result.Ok<int, str>(42)
 const valOk = match (resOk) { Ok(val) => val, Err(err) => 0 }
-assertTrue("generic enum Ok", valOk === 42)
+print(valOk === 42)  // true
 ```
 
 ---
@@ -454,7 +453,7 @@ const in1 = channel<ValueMsg>(1)
 const out1 = channel<int>(1)
 const h1 = await spawnIsolate(workerMain, [in1.rx, out1.tx])
 await in1.tx.send({ value: 10 })
-assertTrue("response from basic worker", await out1.rx.receive() === 20)
+print(await out1.rx.receive() === 20)  // true
 await h1.join()
 ```
 
@@ -464,21 +463,21 @@ await h1.join()
 
 ```ts
 let t1 = (1, "hello", true)
-assertTrue("tuple elem 0", t1[0] == 1)
-assertTrue("tuple length", t1.length == 3)
+print(t1[0] == 1)  // true
+print(t1.length == 3)  // true
 let t2 = (1, "hello", true)
-assertTrue("tuple eq true", t1 == t2)
+print(t1 == t2)  // true
 
 struct Release { name: str; version: int }
 let r1 = new Release("Varn", 1)
-assertTrue("struct field", r1.name == "Varn")
+print(r1.name == "Varn")  // true
 let r2 = new Release("Varn", 1)
-assertTrue("struct eq", r1 == r2)
+print(r1 == r2)  // true
 
 struct Marker { point: (int, int); active: bool }
 let nested1 = new Marker((10, 20), true)
 let nested2 = new Marker((10, 20), true)
-assertTrue("nested eq true", nested1 == nested2)
+print(nested1 == nested2)  // true
 ```
 
 ---
@@ -498,7 +497,7 @@ function customTag(strings: str[], ...values: dynamic[]): str {
 let name = "Varn"
 let version = 1
 let output = customTag`Language: ${name}, Version: ${version}!`
-assertEqual(output, "Language: [Varn], Version: [1]!")
+print(output)  // "Language: [Varn], Version: [1]!"
 
 // Safe SQL with tagged templates
 let rows = db.sql`SELECT * FROM users WHERE role = ${targetRole} AND active = ${isActive}`
@@ -514,7 +513,7 @@ class User(public id: int, public name: str, private role: str = "guest") {
     greet(): str { return `User #${this.id}: ${this.name} [${this.role}]` }
 }
 let u1 = new User(1, "Alice", "admin")
-assertEqual(u1.greet(), "User #1: Alice [admin]")
+print(u1.greet())  // "User #1: Alice [admin]"
 
 // TypeScript style parameter properties
 class Hero {
@@ -524,9 +523,9 @@ class Hero {
 // ??= operator
 let a: int? = null
 a ??= 42
-assertEqual(a, 42)
+print(a)  // 42
 a ??= 999    // no cambia
-assertEqual(a, 42)
+print(a)  // 42
 ```
 
 ---
@@ -536,20 +535,20 @@ assertEqual(a, 42)
 ```ts
 let text = "Hello, World!"
 let greeting = text[0..5]
-assertEqual(greeting, "Hello")
+print(greeting)  // "Hello"
 
 let numbers = [10, 20, 30, 40, 50, 60]
 let slice = numbers[1..4]    // [20, 30, 40]
-assertEqual(slice.length, 3)
-assertEqual(slice[0], 20)
+print(slice.length)  // 3
+print(slice[0])  // 20
 
 let slice2 = numbers[1..=3]   // inclusivo
-assertEqual(slice2.length, 3)
+print(slice2.length)  // 3
 
 let fruits = ["apple", "banana", "cherry", "date"]
 let start = 1; let end = 4
 let picked = fruits[start..end]
-assertEqual(picked[0], "banana")
+print(picked[0])  // "banana"
 ```
 
 ---
@@ -562,26 +561,25 @@ let jsonStr = """{
   "name": "Varn",
   "path": "C:\Program Files\Varn"
 }""";
-expect(jsonStr.includes("\"name\": \"Varn\"")).toBe(true)
+print(jsonStr.includes("\"name\": \"Varn\""))  // true
 
 let text = """Hello "world" and 'quotes' without escapes!""";
-assertEqual(text, "Hello \"world\" and 'quotes' without escapes!")
+print(text)  // "Hello \"world\" and 'quotes' without escapes!"
 
 // with expressions
 class User(public id: int, public name: str, public role: str = "guest") {}
 
 let u1 = new User(10, "Alice", "admin")
 let u2 = u1 with { name: "Bob", role: "editor" }
-assertEqual(u2.id, 10)        // preservado
-assertEqual(u2.name, "Bob")   // sobreescrito
-assertEqual(u1.name, "Alice") // u1 inmutable
+print(u2.id)  // 10
+print(u2.name)  // "Bob"
+print(u1.name)  // "Alice"
 
 // with en objetos planos
 let baseConfig = { host: "localhost", port: 3000, debug: true }
 let prodConfig = baseConfig with { port: 8080, debug: false }
-assertEqual(prodConfig.host, "localhost")
-assertEqual(prodConfig.port, 8080)
-assertEqual(baseConfig.port, 3000)   // original intacto
+print(prodConfig.host)  // "localhost"
+print(prodConfig.port)  // 8080
+print(baseConfig.port)  // 3000
 ```
-
 

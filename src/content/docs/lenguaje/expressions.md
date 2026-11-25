@@ -3,7 +3,6 @@ title: "Expresiones"
 description: "Operadores, plantillas, llamadas y precedencia."
 ---
 
-
 ---
 
 ## 1. Expresiones Literales
@@ -63,8 +62,8 @@ const explicit: str = "world"
 | 17 | `=`, `??=` |
 
 ```ts
-assertTrue("precedence *+",    2 + 3 * 4 === 14)    // tests/arithmetic.test.vn
-assertTrue("precedence parens",(2 + 3) * 4 === 20)
+print(2 + 3 * 4 === 14)  // true
+print((2 + 3) * 4 === 20)  // true
 ```
 
 ---
@@ -72,12 +71,12 @@ assertTrue("precedence parens",(2 + 3) * 4 === 20)
 ## 4. Literals de Array
 
 ```ts
-const nums = [3, 1, 4, 1, 5, 9]     // tests/arrays.test.vn
+const nums = [3, 1, 4, 1, 5, 9]
 const spread = [...[1, 2], ...[3, 4]]   // spread
 let explicitGeneric: Array<int> = [10, 20, 30]
 
 // Acceso por índice
-assertTrue("index", nums[0] === 3)
+print(nums[0] === 3)  // true
 
 // Acceso por rango
 let slice = nums[1..4]    // [1, 4, 1]  (tests/range-indexing.test.vn)
@@ -89,7 +88,7 @@ let sliceInc = nums[1..=4]
 ## 5. Literals de Objeto
 
 ```ts
-const obj1 = { a: 1, b: 2, c: 3 }    // tests/destructuring.test.vn
+const obj1 = { a: 1, b: 2, c: 3 }
 const base = { x: 1, y: 2 }
 const ext  = { ...base, z: 3 }        // spread en objeto
 ```
@@ -105,9 +104,9 @@ let r = new Release("Varn", 1)   // Struct
 
 // Igualdad estructural profunda con ==
 let t2 = (1, "hello", true)
-assertTrue("tuple eq", t == t2)
+print(t == t2)  // true
 let r2 = new Release("Varn", 1)
-assertTrue("struct eq", r == r2)
+print(r == r2)  // true
 ```
 
 ---
@@ -116,11 +115,11 @@ assertTrue("struct eq", r == r2)
 
 ```ts
 // Positional
-assertTrue("int add", 1 + 2 === 3)
+print(1 + 2 === 3)  // true
 identity<int>(42)        // con parámetro de tipo explícito
 
 // Named arguments
-describe(name: "Alice", age: 30, city: "London")   // tests/named-arguments.test.vn
+describe(name: "Alice", age: 30, city: "London")
 describe(age: 25, name: "Bob")                      // fuera de orden
 describe("Charlie", age: 40)                         // mezcla posicional y nombrado
 
@@ -196,7 +195,7 @@ function makeAdder(n: int): (a: int) => int {
     return (x: int) => x + n   // captura 'n'
 }
 const add5 = makeAdder(5)
-assertTrue("closure add5", add5(3) === 8)   // tests/closures.test.vn
+print(add5(3) === 8)  // true
 
 // Closure mutable
 function makeCounter(): () => int {
@@ -207,8 +206,8 @@ function makeCounter(): () => int {
     }
 }
 const cnt1 = makeCounter()
-assertTrue("counter1 first",  cnt1() === 1)
-assertTrue("counter1 second", cnt1() === 2)
+print(cnt1() === 1)  // true
+print(cnt1() === 2)  // true
 ```
 
 ### Composición de funciones
@@ -218,7 +217,7 @@ function compose<A, B, C>(f: (a:B) => C, g: (b:A) => B): (c:A) => C {
     return (x: A) => f(g(x))
 }
 const doubleInc = compose(double, inc)
-assertTrue("compose", doubleInc(4) === 10)   // tests/closures.test.vn
+print(doubleInc(4) === 10)  // true
 ```
 
 ---
@@ -227,15 +226,15 @@ assertTrue("compose", doubleInc(4) === 10)   // tests/closures.test.vn
 
 ```ts
 function describeNum(n: int): str {
-    return match (n) {        // tests/match.test.vn
+    return match (n) {
         0 => "zero",
         1 => "one",
         2 | 3 => "two or three",
         _ => "other"
     }
 }
-assertTrue("match 2",     describeNum(2) === "two or three")
-assertTrue("match other", describeNum(99) === "other")
+print(describeNum(2) === "two or three")  // true
+print(describeNum(99) === "other")  // true
 ```
 
 Match sobre enums con payload (`tests/advanced-enums.test.vn`):
@@ -248,7 +247,7 @@ let v = match x {
     A(n) => n,
     B(_) => -1,
 }
-assertTrue("match ok", v === 42)
+print(v === 42)  // true
 ```
 
 Match en métodos de enum:
@@ -270,13 +269,13 @@ area(): float {
 function double2(n: int): int { return n * 2 }
 function addN(n: int, x: int): int { return n + x }
 
-assertTrue("pipe simple",      5 |> double2 === 10)            // tests/pipeline.test.vn
-assertTrue("pipe placeholder", 7 |> addN(_, 3) === 10)
-assertTrue("pipe multi _",     4 |> addN(_, _) === 8)
-assertTrue("pipe clamp lo",    -5 |> clamp2(0, 10, _) === 0)
+print(5 |> double2 === 10)  // true
+print(7 |> addN(_, 3) === 10)  // true
+print(4 |> addN(_, _) === 8)  // true
+print(-5 |> clamp2(0, 10, _) === 0)  // true
 
 const piped = (3 |> double2) |> double2
-assertTrue("pipe chained", piped === 12)
+print(piped === 12)  // true
 ```
 
 ---
@@ -285,7 +284,7 @@ assertTrue("pipe chained", piped === 12)
 
 ```ts
 let u1 = new User(10, "Alice", "admin")
-let u2 = u1 with { name: "Bob", role: "editor" }  // tests/raw-strings-and-with-expressions.test.vn
+let u2 = u1 with { name: "Bob", role: "editor" }
 ```
 
 Ver [clases y objetos](/lenguaje/classes-objects/) §9 para detalles completos.
@@ -295,10 +294,10 @@ Ver [clases y objetos](/lenguaje/classes-objects/) §9 para detalles completos.
 ## 13. Null Coalescing (`??`) y Optional Chaining (`?.`)
 
 ```ts
-assertTrue("?? left null",     (null ?? 99) === 99)      // tests/null-safety.test.vn
-assertTrue("?. non-null",      p1?.address?.city === "NY")
-assertTrue("?. + ??",          (p3?.name ?? "anon") === "anon")
-assertTrue("?? chained",       (null ?? null ?? 7) === 7)
+print((null ?? 99) === 99)  // true
+print(p1?.address?.city === "NY")  // true
+print((p3?.name ?? "anon") === "anon")  // true
+print((null ?? null ?? 7) === 7)  // true
 ```
 
 ---
@@ -326,7 +325,7 @@ items[1] ??= "overwritten_1"   // no cambia: "existing"
 ```ts
 // Interpolación estándar
 const tval = 42
-assertTrue("template", `answer = ${tval}` === "answer = 42")  // tests/templates.test.vn
+print(`answer = ${tval}` === "answer = 42")  // true
 
 // Tagged template: función + backtick
 function customTag(strings: str[], ...values: dynamic[]): str {
@@ -340,10 +339,10 @@ function customTag(strings: str[], ...values: dynamic[]): str {
 let name = "Varn"
 let version = 1
 let output = customTag`Language: ${name}, Version: ${version}!`
-assertTrue("tagged template", output === "Language: [Varn], Version: [1]!")   // tests/tagged-templates.test.vn
+print(output === "Language: [Varn], Version: [1]!")  // true
 
 // SQL parametrizado con tagged templates
-let rows = db.sql`SELECT * FROM users WHERE role = ${targetRole} AND active = ${isActive}`   // tests/tagged-templates.test.vn
+let rows = db.sql`SELECT * FROM users WHERE role = ${targetRole} AND active = ${isActive}`
 ```
 
 ---
@@ -351,8 +350,8 @@ let rows = db.sql`SELECT * FROM users WHERE role = ${targetRole} AND active = ${
 ## 16. `instanceof` y `typeof`
 
 ```ts
-assertTrue("instanceof Dog",  pd instanceof Dog)           // tests/classes.test.vn
-assertTrue("instanceof Error", ve instanceof Error)        // tests/errors.test.vn
+print(pd instanceof Dog)  // true
+print(ve instanceof Error)  // true
 
 // typeof verificado: "str", "int" (tests/control-flow-narrowing.test.vn),
 // "float" (tests/numeric-conversions.test.vn), "class" (tests/network-apis-overhaul.test.vn)
@@ -364,7 +363,7 @@ assertTrue("instanceof Error", ve instanceof Error)        // tests/errors.test.
 
 ```ts
 function describeChar(c: char): str {
-    if (c is char) return "yes"   // tests/char-type.test.vn
+    if (c is char) return "yes"
     return "no"
 }
 ```
@@ -376,8 +375,8 @@ function describeChar(c: char): str {
 
 ```ts
 let jsonObj = JSON.parse("{\"message\": \"hello\", \"status\": 200}")
-let status = (jsonObj as dynamic).status    // tests/std-csv.test.vn
-assertEqual(status, 200)
+let status = (jsonObj as dynamic).status
+print(status)  // 200
 ```
 
 ---
@@ -385,11 +384,11 @@ assertEqual(status, 200)
 ## 19. `new` — Creación de Instancias
 
 ```ts
-const map = new Map<str, int>()         // tests/map-set.test.vn
-const intBox = new Box<int>(10)         // tests/generics.test.vn
+const map = new Map<str, int>()
+const intBox = new Box<int>(10)
 const b = new Box(1)                    // deduce Box<int> (tests/generic-instantiation-from-new.test.vn)
-const u1 = new User(1, "Alice", "admin")   // tests/primary-constructors-nullish-assign.test.vn
-const db = new Database(":memory:")     // tests/stdlib-sqlite-ws-archive.test.vn
+const u1 = new User(1, "Alice", "admin")
+const db = new Database(":memory:")
 ```
 
 ---
@@ -397,7 +396,7 @@ const db = new Database(":memory:")     // tests/stdlib-sqlite-ws-archive.test.v
 ## 20. Operador Ternario
 
 ```ts
-const label = n < 0 ? "neg" : n === 0 ? "zero" : "pos"  // tests/control-flow.test.vn
+const label = n < 0 ? "neg" : n === 0 ? "zero" : "pos"
 ```
 
 ---
@@ -409,5 +408,4 @@ const spread = [...[1, 2], ...[3, 4]]          // array spread
 const ext    = { ...base, z: 3 }               // object spread
 function rolesDeco(...r: str[]) { /* rest params */ }   // rest parameters
 ```
-
 

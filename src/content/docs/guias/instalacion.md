@@ -85,4 +85,3 @@ Matriz puerta = 4 cuadrantes (`ci.yml`): std `dev-checkout`/`@embedded` × JIT/`
 
 Lista completa de variables: [`CLI_REFERENCE.md`](/guias/cli/#variables-de-entorno).
 
-

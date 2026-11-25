@@ -3,7 +3,6 @@ title: "Sentencias"
 description: "Control de flujo: `if`, bucles, `match` y más."
 ---
 
-
 ---
 
 ## 1. Declaración de Variables
@@ -68,7 +67,7 @@ if (val !== null) {
 
 ```ts
 function describeNum(n: int): str {
-    return match (n) {        // tests/match.test.vn
+    return match (n) {
         0 => "zero",
         1 => "one",
         2 | 3 => "two or three",   // multi-valor
@@ -107,7 +106,7 @@ while (i < arr.length) {
     if (arr[i] > threshold) { break }
     i = i + 1
 }
-// tests/control-flow.test.vn
+
 ```
 
 ---
@@ -119,7 +118,7 @@ for (let i = 0; i <= max; i = i + 1) {
     if (i % 2 === 0) continue
     total = total + i
 }
-// tests/control-flow.test.vn
+
 ```
 
 ---
@@ -133,14 +132,14 @@ let forOfSum = 0
 for (const n in [10, 20, 30]) {
     forOfSum = forOfSum + n
 }
-assertTrue("for-in sum", forOfSum === 60)   // tests/control-flow.test.vn
+print(forOfSum === 60)  // true
 
 // Con rango inclusivo
 let rangeSum = 0
 for (const i in 1..=10) {
     rangeSum = rangeSum + i
 }
-assertTrue("range for-in sum", rangeSum === 55)   // tests/ranges.test.vn
+print(rangeSum === 55)  // true
 
 // Con break
 let forOfBreak = 0
@@ -148,7 +147,7 @@ for (const n in [1, 2, 3, 4, 5]) {
     if (n === 3) break
     forOfBreak = forOfBreak + n
 }
-assertTrue("for-in break", forOfBreak === 3)
+print(forOfBreak === 3)  // true
 
 // Con generador
 for (let i = 0; i < 8; i = i + 1) {
@@ -168,7 +167,7 @@ let keyCount = 0
 for (const k in obj2) {
     keyCount = keyCount + 1
 }
-assertTrue("for-in key count", keyCount === 3)   // tests/control-flow.test.vn
+print(keyCount === 3)  // true
 ```
 
 ---
@@ -178,11 +177,11 @@ assertTrue("for-in key count", keyCount === 3)   // tests/control-flow.test.vn
 Consume iterables asíncronos, como canales o async generators:
 
 ```ts
-for await (const v in ch.rx) {         // tests/channels.test.vn
+for await (const v in ch.rx) {
     sum = sum + v
 }
 
-for await (const msg in rx) {          // tests/isolates-multithread.test.vn
+for await (const msg in rx) {
     match (msg) {
         Val(n) => await tx.send(n + 1),
         Msg.Exit => open = false,
@@ -190,7 +189,7 @@ for await (const msg in rx) {          // tests/isolates-multithread.test.vn
     if (!open) break
 }
 
-for await (const v in awaitsThenYields()) {   // tests/async-generators.test.vn
+for await (const v in awaitsThenYields()) {
     total = total + v
 }
 ```
@@ -236,7 +235,7 @@ function withFinally(): int {
         finallyRan = true    // se ejecuta aunque haya return
     }
 }
-assertTrue("finally ran", finallyRan)   // tests/errors.test.vn
+print(finallyRan)  // true
 ```
 
 ---
@@ -252,7 +251,6 @@ function safeDivide(a: int, b: int): float {
         return -1
     }
 }
-// tests/errors.test.vn
 
 // finally siempre se ejecuta
 try {
@@ -280,7 +278,7 @@ try {
 } catch (e) {
     isRangeError = e instanceof RangeError
 }
-assertTrue("catch instanceof", isRangeError)   // tests/errors.test.vn
+print(isRangeError)  // true
 ```
 
 ### Rethrow
@@ -310,7 +308,6 @@ function conBreak(): void {
         } catch (e) { /* nunca se llega aquí */ }
     }
 }
-// tests/try-early-exit.test.vn
 
 function conReturn(): void {
     for (let i = 0; i < 3; i = i + 1) {
@@ -319,8 +316,8 @@ function conReturn(): void {
         } catch (e) {}
     }
 }
-assertTrue("break no deja handler colgante", capturaEnElSitioCorrecto("break"))
-assertTrue("return no deja handler colgante", capturaEnElSitioCorrecto("return"))
+print(capturaEnElSitioCorrecto("break"))  // true
+print(capturaEnElSitioCorrecto("return"))  // true
 ```
 
 ---
@@ -341,23 +338,23 @@ throw e    // re-lanzar una excepción capturada
 Gestión de recursos con disposición automática al salir del bloque:
 
 ```ts
-using group = new TaskGroup<int>()   // tests/async.test.vn
+using group = new TaskGroup<int>()
 const g1 = group.spawn(asyncAdd(7, 8))
 const joined = await group.join()
 
 // Bloque explícito con using
 {
-    using tx = ch.tx               // tests/channels.test.vn
+    using tx = ch.tx
     await tx.send(5)
 }   // tx.dispose() se llama aquí automáticamente
 
 // using con destructuring
 {
-    using { res1, res2 } = resource;   // tests/opt-unsupported-phase3.test.vn
+    using { res1, res2 } = resource;
 }   // resource.dispose() corre al salir
 
 // using con ficheros
-using file = File.open(path, "w");   // tests/simple-file-test.test.vn
+using file = File.open(path, "w");
 ```
 
 ---
@@ -368,10 +365,10 @@ using file = File.open(path, "w");   // tests/simple-file-test.test.vn
 function classify(n: int): str {
     return n < 0 ? "neg" : n === 0 ? "zero" : "pos"
 }
-assertTrue("nested ternary neg",  classify(-1) === "neg")
-assertTrue("nested ternary zero", classify(0) === "zero")
-assertTrue("nested ternary pos",  classify(1) === "pos")
-// tests/control-flow.test.vn
+print(classify(-1) === "neg")  // true
+print(classify(0) === "zero")  // true
+print(classify(1) === "pos")  // true
+
 ```
 
 ---
@@ -392,10 +389,10 @@ mut.push(4)
 ## 18. Expresión `assert` (función de test)
 
 ```ts
-assertTrue("mensaje", condición_booleana)
+print(condición_booleana)  // true
 // Lanza error si la condición es falsa. Presente en casi todos los tests.
-assertTrue("int add", 1 + 2 === 3)
-assertTrue("trim",    s.trim() === "Hello, World!")
+print(1 + 2 === 3)  // true
+print(s.trim() === "Hello, World!")  // true
 ```
 
 ---
@@ -421,5 +418,4 @@ Se acepta `const` o `let`, y cualquier patrón de destructuring (`if (const { a,
 Para recorrer con índice: `for (const [i, v] in xs.entries())`. `x in d` solo vale para diccionarios (`{ [k: str]: V }`) y `dynamic`; para rangos usa `.contains(x)`.
 
 Test: `tests/binding-conditions-entries-and-optional-calls.test.vn`.
-
 

@@ -33,7 +33,9 @@ pnpm blume validate --strict  # enlaces, anclas, redirects; debe pasar en verde
 - Fuente de verdad: el código y la suite de `varn-lang` (`vn test`), nunca
   ingeniería inversa de papeles viejos. Los ejemplos de la guía son originales
   y se ejecutan contra `vn` antes de publicarse: prohibido citar archivos
-  `tests/*.vn` o copiar sus ejemplos.
+  `tests/*.vn` o copiar sus ejemplos. Los ejemplos son programas con `print()`,
+  jamás andamiaje de test (`describe`/`it`/`expect`/`assert*` solo existen en
+  `std:test`, que se documenta aparte).
 - Cada página necesita `title` en el frontmatter (esquema estricto: claves
   desconocidas rompen el build).
 - Enlaces internos en raíz (`/guias/instalacion/`): Blume los mueve al locale

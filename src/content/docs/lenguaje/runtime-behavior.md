@@ -3,7 +3,6 @@ title: "Comportamiento en runtime"
 description: "Cómo se ejecuta lo que declaras."
 ---
 
-
 Sin cifras: FrameStore, GC, JIT y pipeline ya están documentados en esos archivos.
 No duplicarlos aquí.
 

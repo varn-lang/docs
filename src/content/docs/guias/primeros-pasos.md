@@ -78,20 +78,15 @@ vn run main.vn
 
 ## 5. Tests
 
-```ts
-import { describe, it, expect } from "std:test"
-
-await describe("suma", async () => {
-    await it("suma enteros", () => {
-        expect(1 + 2).toBe(3)
-    })
-})
-```
+Organiza tus pruebas en archivos `*.test.vn` y `vn test` los descubre y ejecuta:
 
 ```bash
-vn test               # cada .vn de tests/
-vn test ruta/al/archivo.vn
+vn test                    # todos los .test.vn del proyecto
+vn test ruta/al/archivo.vn # uno solo
 ```
+
+El framework de aserciones vive en el módulo `std:test` (su referencia completa
+llegará con la página de la `biblioteca-estandar`).
 
 ## Siguiente
 

@@ -3,7 +3,6 @@ title: "Funciones y métodos"
 description: "Funciones, métodos, closures y genéricos."
 ---
 
-
 ---
 
 ## 1. Declaración de Funciones
@@ -39,16 +38,15 @@ function describe(name: str, age: int, city: str | null = null): str {
     if (city == null) { city = "Unknown" }
     return name + " is " + age.toString() + " years old and lives in " + city
 }
-// tests/named-arguments.test.vn
 
 // Básico en orden
-assertTrue("in-order", describe(name: "Alice", age: 30, city: "London") == "Alice is 30 years old and lives in London")
+print(describe(name: "Alice", age: 30, city: "London") == "Alice is 30 years old and lives in London")  // true
 
 // Fuera de orden
-assertTrue("out-of-order", describe(age: 25, name: "Bob") == "Bob is 25 years old and lives in Unknown")
+print(describe(age: 25, name: "Bob") == "Bob is 25 years old and lives in Unknown")  // true
 
 // Mezcla de posicional y nombrado
-assertTrue("mixed", describe("Charlie", age: 40) == "Charlie is 40 years old and lives in Unknown")
+print(describe("Charlie", age: 40) == "Charlie is 40 years old and lives in Unknown")  // true
 ```
 
 ---
@@ -57,13 +55,12 @@ assertTrue("mixed", describe("Charlie", age: 40) == "Charlie is 40 years old and
 
 ```ts
 function describe(name: str, age: int, city: str | null = null): str { /* … */ }
-// tests/named-arguments.test.vn
 
 function greet(greeting: str, formal: bool | null = null): str {
     if (formal == true) return greeting + ", " + this.name
     return greeting + " " + this.name
 }
-// tests/named-arguments.test.vn
+
 ```
 
 ---
@@ -71,25 +68,25 @@ function greet(greeting: str, formal: bool | null = null): str {
 ## 4. Funciones Genéricas
 
 ```ts
-function identity<T>(v: T): T { return v }                     // tests/generics.test.vn
-assertTrue("generic id int",  identity<int>(42) === 42)
-assertTrue("generic id str",  identity<str>("hi") === "hi")
+function identity<T>(v: T): T { return v }
+print(identity<int>(42) === 42)  // true
+print(identity<str>("hi") === "hi")  // true
 
 function swap<A, B>(a: A, b: B): B { return b }
-assertTrue("generic swap", swap<int, str>(1, "x") === "x")
+print(swap<int, str>(1, "x") === "x")  // true
 
-function applyFunc<T, U>(f: (T) => U, val: T): U {            // tests/generics.test.vn
+function applyFunc<T, U>(f: (T) => U, val: T): U {
     return f(val)
 }
-assertTrue("generic fn infer", applyFunc((x: int) => x.toString(), 123) === "123")
+print(applyFunc((x: int) => x.toString(), 123) === "123")  // true
 ```
 
 Funciones genéricas con named args:
 
 ```ts
 function identity<T>(value: T, label: str): T { return value }
-assertTrue("generic named args", identity<int>(value: 42, label: "Answer") == 42)
-// tests/named-arguments.test.vn
+print(identity<int>(value: 42, label: "Answer") == 42)  // true
+
 ```
 
 ---
@@ -100,7 +97,6 @@ assertTrue("generic named args", identity<int>(value: 42, label: "Answer") == 42
 function pipe<A, B, C>(f: (A) => B, g: (B) => C): (A) => C {
     return (x: A) => g(f(x))
 }
-// tests/advanced-generics.test.vn
 
 function flip<A, B, C>(f: (A, B) => C): (B, A) => C {
     return (b: B, a: A) => f(a, b)
@@ -109,11 +105,11 @@ function flip<A, B, C>(f: (A, B) => C): (B, A) => C {
 const toStr = (n: int) => `${n}`
 const addBang = (s: str) => s + "!"
 const numToExclaim = pipe(toStr, addBang)
-assertTrue("pipe result", numToExclaim(42) === "42!")
+print(numToExclaim(42) === "42!")  // true
 
 const sub = (a: int, b: int) => a - b
 const flippedSub = flip(sub)
-assertTrue("flip result", flippedSub(3, 10) === 7)
+print(flippedSub(3, 10) === 7)  // true
 ```
 
 ---
@@ -126,9 +122,9 @@ function makeAdder(n: int): (a: int) => int {
 }
 const add5 = makeAdder(5)
 const add10 = makeAdder(10)
-assertTrue("closure add5",  add5(3) === 8)     // tests/closures.test.vn
-assertTrue("closure add10", add10(3) === 13)
-assertTrue("closure independent", add5(0) !== add10(0))
+print(add5(3) === 8)  // true
+print(add10(3) === 13)  // true
+print(add5(0) !== add10(0))  // true
 
 // Contador con estado mutable
 function makeCounter(): () => int {
@@ -139,8 +135,8 @@ function makeCounter(): () => int {
     }
 }
 const cnt = makeCounter()
-assertTrue("counter first",  cnt() === 1)
-assertTrue("counter second", cnt() === 2)
+print(cnt() === 1)  // true
+print(cnt() === 2)  // true
 ```
 
 ---
@@ -152,13 +148,13 @@ function fib(n: int): int {
     if (n <= 1) return n
     return fib(n - 1) + fib(n - 2)
 }
-assertTrue("fib 10", fib(10) === 55)   // tests/recursion.test.vn
+print(fib(10) === 55)  // true
 
 function power(base: int, exp: int): int {
     if (exp === 0) return 1
     return base * power(base, exp - 1)
 }
-assertTrue("power 2^10", power(2, 10) === 1024)
+print(power(2, 10) === 1024)  // true
 ```
 
 ### Recursión mutua
@@ -172,8 +168,8 @@ function isOdd2(n: int): bool {
     if (n === 0) return false
     return isEven2(n - 1)
 }
-assertTrue("mutual even", isEven2(4))    // tests/recursion.test.vn
-assertTrue("mutual odd",  isOdd2(7))
+print(isEven2(4))  // true
+print(isOdd2(7))  // true
 ```
 
 ---
@@ -186,7 +182,6 @@ import { sleep, spawn, parallel } from "std:task"
 async function asyncAdd(a: int, b: int): int {
     return a + b
 }
-// tests/async.test.vn
 
 async function asyncChain(): str {
     const x = await asyncAdd(3, 4)
@@ -209,12 +204,11 @@ function* range_gen(start: int, end: int) {
         i = i + 1
     }
 }
-// tests/generators.test.vn
 
 const gen = range_gen(0, 5)
 const g0 = gen.next()
-assertTrue("gen value 0", g0.value === 0)
-assertTrue("gen done 0",  !g0.done)
+print(g0.value === 0)  // true
+print(!g0.done)  // true
 ```
 
 Ver [generadores](/lenguaje/generators/) para cobertura completa.
@@ -234,12 +228,11 @@ function customTag(strings: str[], ...values: dynamic[]): str {
     }
     return res
 }
-// tests/tagged-templates.test.vn
 
 let name = "Varn"
 let version = 1
 let output = customTag`Language: ${name}, Version: ${version}!`
-assertEqual(output, "Language: [Varn], Version: [1]!")
+print(output)  // "Language: [Varn], Version: [1]!"
 ```
 
 ---
@@ -259,12 +252,11 @@ function memoize<T>(f: (a:int) => T): (int) => T {
         return result
     }
 }
-// tests/advanced-generics.test.vn
 
 let callCount = 0
 const cached = memoize((n) => { callCount = callCount + 1; return n })
 cached(5); cached(5); cached(5)
-assertTrue("memoize called once", callCount === 1)
+print(callCount === 1)  // true
 ```
 
 ---
@@ -279,17 +271,16 @@ function makeAccumulator<T>(init: T, combine: (T, T) => T): (v: T) => T {
         return state
     }
 }
-// tests/advanced-generics.test.vn
 
 const sumAcc = makeAccumulator<int>(0, (a, b) => a + b)
 sumAcc(5); sumAcc(3)
 const total = sumAcc(2)
-assertTrue("accumulator sum", total === 10)
+print(total === 10)  // true
 
 const strAcc = makeAccumulator<str>("", (a, b) => a + b)
 strAcc("foo"); strAcc("bar")
 const built = strAcc("!")
-assertTrue("accumulator str", built === "foobar!")
+print(built === "foobar!")  // true
 ```
 
 ---
@@ -306,5 +297,4 @@ const add5: (a: int) => int = makeAdder(5)
 // Rest parameters
 function rolesDeco(...r: str[]) { /* r es str[] */ }
 ```
-
 

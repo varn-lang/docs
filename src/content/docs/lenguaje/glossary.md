@@ -335,4 +335,3 @@ Bucle que repite mientras la condición sea `true`.
 **`yield`**  
 Sentencia dentro de un generador que produce un valor y suspende la ejecución hasta el próximo `.next()`.
 
-

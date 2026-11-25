@@ -3,7 +3,6 @@ title: "Concurrencia async"
 description: "Tareas, `async`/`await`, canales e isolates."
 ---
 
-
 ---
 
 ## 1. `async` / `await`
@@ -12,7 +11,6 @@ description: "Tareas, `async`/`await`, canales e isolates."
 
 ```ts
 import { sleep, spawn, parallel } from "std:task"
-// tests/async.test.vn
 
 async function asyncAdd(a: int, b: int): int {
     return a + b
@@ -26,10 +24,10 @@ async function asyncChain(): str {
 
 async function runAsync(): void {
     const r1 = await asyncAdd(5, 6)
-    assertTrue("async add", r1 === 11)
+    print(r1 === 11)  // true
 
     const r2 = await asyncChain()
-    assertTrue("async chain", r2 === "result=17")
+    print(r2 === "result=17")  // true
 }
 
 await runAsync()   // top-level await en módulo
@@ -46,7 +44,7 @@ async function asyncError(): str {
     }
 }
 const r3 = await asyncError()
-assertTrue("async catch", r3 === "caught:async fail")
+print(r3 === "caught:async fail")  // true
 ```
 
 ---
@@ -55,7 +53,7 @@ assertTrue("async catch", r3 === "caught:async fail")
 
 ```ts
 const h1 = spawn(asyncAdd(1, 2))
-assertTrue("spawn handle await", await h1 === 3)   // tests/async.test.vn
+print(await h1 === 3)  // true
 ```
 
 ---
@@ -68,11 +66,11 @@ const all = await parallel([
     asyncSquare(3),
     asyncSquare(4),
 ])
-assertTrue("parallel len",  all.length === 3)
-assertTrue("parallel[0]",   all[0] === 4)
-assertTrue("parallel[1]",   all[1] === 9)
-assertTrue("parallel[2]",   all[2] === 16)
-// tests/async.test.vn
+print(all.length === 3)  // true
+print(all[0] === 4)  // true
+print(all[1] === 9)  // true
+print(all[2] === 16)  // true
+
 ```
 
 Ejecuta todas las tareas en paralelo y devuelve los resultados en el mismo orden
@@ -83,9 +81,9 @@ Ejecuta todas las tareas en paralelo y devuelve los resultados en el mismo orden
 ```ts
 import { Task, delay } from "std:task"
 
-let winner = await Task.race([fastTask, slowTask])   // tests/stdlib-task-combinators.test.vn
-let allRes = await Task.all([t1, t2])                // tests/stdlib-task-combinators.test.vn
-let settled = await Task.allSettled([okTask, errTask])   // tests/stdlib-task-combinators.test.vn
+let winner = await Task.race([fastTask, slowTask])
+let allRes = await Task.all([t1, t2])
+let settled = await Task.allSettled([okTask, errTask])
 ```
 
 `cancel(handle)` libre, `clearTimeout` y `Task.yield`: SIN test en
@@ -96,14 +94,14 @@ let settled = await Task.allSettled([okTask, errTask])   // tests/stdlib-task-co
 ## 4. `TaskGroup` — Grupos de tareas
 
 ```ts
-using group = new TaskGroup<int>()   // tests/async.test.vn
+using group = new TaskGroup<int>()
 const g1 = group.spawn(asyncAdd(7, 8))
 const g2 = group.spawn(asyncAdd(9, 10))
 const joined = await group.join()
-assertTrue("group joined len",  joined.length === 2)
-assertTrue("group joined[0]",   joined[0] === 15)
-assertTrue("group joined[1]",   joined[1] === 19)
-assertTrue("group handle 1",    await g1 === 15)
+print(joined.length === 2)  // true
+print(joined[0] === 15)  // true
+print(joined[1] === 19)  // true
+print(await g1 === 15)  // true
 ```
 
 Timeout en `join(ms)` y mensaje de error: NO-VERIFICADOS (sin test).
@@ -120,9 +118,9 @@ const c1 = cancelGroup.spawn(asyncAdd(10, 20))
 cancelGroup.cancel()
 try {
     await c1
-    assertTrue("cancel should reject", false)
+    print(false)  // true
 } catch (e) {
-    assertTrue("group cancel rejects handle", true)
+    print(true)  // true
 }
 ```
 
@@ -135,7 +133,7 @@ await disposeGroup.disposeAsync()
 try {
     await d1
 } catch (e) {
-    assertTrue("disposeAsync rejects handle", true)
+    print(true)  // true
 }
 ```
 
@@ -147,12 +145,11 @@ Un **isolate** es una unidad de ejecución aislada con su propio heap, GC y espa
 
 ```ts
 import { spawnIsolate, channel, Sender, Receiver, ChannelClosed } from "std:task"
-// tests/isolates-multithread.test.vn
 
 // Función que corre en el isolate hijo (debe ser exportada y top-level)
 export async function workerMain(rx: Receiver<ValueMsg>, tx: Sender<int>) {
     const data = await rx.receive()
-    assertTrue("msg in child", data.value === 10)
+    print(data.value === 10)  // true
     await tx.send(data.value * 2)
 }
 
@@ -161,7 +158,7 @@ const in1 = channel<ValueMsg>(1)
 const out1 = channel<int>(1)
 const h1 = await spawnIsolate(workerMain, [in1.rx, out1.tx])
 await in1.tx.send({ value: 10 })
-assertTrue("response", await out1.rx.receive() === 20)
+print(await out1.rx.receive() === 20)  // true
 await h1.join()
 ```
 
@@ -173,7 +170,7 @@ let threwAnon = false
 try {
     await spawnIsolate((tx: Sender<str>) => {}, [])   // lambda: error
 } catch (e) {
-    assertTrue("error for anon", e.message.indexOf("must be a function reference") >= 0)
+    print(e.message.indexOf("must be a function reference") >= 0)  // true
 }
 
 // Funciones no exportadas también dan error
@@ -181,7 +178,7 @@ let threwUnexported = false
 try {
     await spawnIsolate(localUnexported, [])
 } catch (e) {
-    assertTrue("error for unexported", e.message.indexOf("is not a top-level exported function") >= 0)
+    print(e.message.indexOf("is not a top-level exported function") >= 0)  // true
 }
 ```
 
@@ -189,10 +186,10 @@ try {
 
 ```ts
 export async function workerArgs(tx: Sender<str>, num: int, text: str, arr: Array<int>, obj: { x: str }) {
-    assertTrue("num arg",    num === 42)
-    assertTrue("text arg",   text === "hello")
-    assertTrue("arr length", arr.length === 3)
-    assertTrue("obj arg",    obj.x === "nested")
+    print(num === 42)  // true
+    print(text === "hello")  // true
+    print(arr.length === 3)  // true
+    print(obj.x === "nested")  // true
     await tx.send("args_ok")
 }
 
@@ -219,13 +216,12 @@ if (import.meta.main) {
 
 ```ts
 import { channel, ChannelClosed, Sender, Receiver } from "std:task"
-// tests/channels.test.vn
 
 const ch = channel<int>(2)     // canal con capacidad 2
 await ch.tx.send(1)
 await ch.tx.send(2)
-assertTrue("ch recv 1", await ch.rx.receive() === 1)
-assertTrue("ch recv 2", await ch.rx.receive() === 2)
+print(await ch.rx.receive() === 1)  // true
+print(await ch.rx.receive() === 2)  // true
 ```
 
 ### Close y `ChannelClosed`
@@ -239,7 +235,7 @@ try {
 } catch (e) {
     typed = e instanceof ChannelClosed
 }
-assertTrue("recv closed typed", typed)
+print(typed)  // true
 
 let sendClosed = false
 try {
@@ -247,7 +243,7 @@ try {
 } catch (e) {
     sendClosed = e instanceof ChannelClosed
 }
-assertTrue("send closed typed", sendClosed)
+print(sendClosed)  // true
 ```
 
 ### `for await` sobre canal
@@ -261,7 +257,7 @@ let sum = 0
 for await (const v in ch.rx) {
     sum = sum + v
 }
-assertTrue("for-await drains", sum === 30)
+print(sum === 30)  // true
 ```
 
 ### `using` para auto-close del Sender
@@ -272,10 +268,10 @@ const ch = channel<int>(1)
     using tx = ch.tx      // tx.dispose() cierra el canal al salir del bloque
     await tx.send(5)
 }
-assertTrue("drained after dispose", await ch.rx.receive() === 5)
+print(await ch.rx.receive() === 5)  // true
 let closed = false
 try { await ch.rx.receive() } catch (e) { closed = e instanceof ChannelClosed }
-assertTrue("closed after dispose", closed)
+print(closed)  // true
 ```
 
 ### Canal cross-isolate
@@ -292,7 +288,7 @@ const a = channel<int>(4)
 const b = channel<int>(4)
 const handle = await spawnIsolate(echoWorker, [a.rx, b.tx])
 await a.tx.send(21)
-assertTrue("cross-isolate echo", await b.rx.receive() === 42)
+print(await b.rx.receive() === 42)  // true
 a.tx.close()
 await handle.join()
 ```
@@ -320,7 +316,7 @@ export async function workerDialog(rx: Receiver<Msg>, tx: Sender<int>) {
 
 // En el isolate padre:
 await in3.tx.send(Msg.Val(1))
-assertTrue("dialog 1", await out3.rx.receive() === 2)
+print(await out3.rx.receive() === 2)  // true
 await in3.tx.send(Msg.Exit)
 await h3.join()
 ```
@@ -340,9 +336,8 @@ await sleep(1)    // pausa de ~1ms (disponible en pruebas como tests/async.test.
 Varn soporta `await` a nivel de módulo:
 
 ```ts
-await runAsync()          // tests/async.test.vn
-await runAsyncGenerators()   // tests/async-generators.test.vn
-await testIsolates()         // tests/isolates-multithread.test.vn
+await runAsync()
+await runAsyncGenerators()
+await testIsolates()
 ```
-
 

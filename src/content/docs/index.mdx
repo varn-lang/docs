@@ -7,8 +7,6 @@ mode: center
 Sintaxis de alto nivel, rendimiento de bajo nivel. Un lenguaje estáticamente tipado con sintaxis familiar, compilado a bytecode de registros con VM propia y JIT.
 
 ```ts
-import { describe, it, expect } from "std:test"
-
 enum Forma { Circulo(float), Rect(float, float) }
 
 function area(f: Forma): float {
@@ -17,6 +15,9 @@ function area(f: Forma): float {
         Rect(w, h) => w * h,
     }
 }
+
+print(area(Forma.Circulo(2.0))) // 12.56636
+print(area(Forma.Rect(3.0, 4.0))) // 12.0
 ```
 
 <CardGroup>

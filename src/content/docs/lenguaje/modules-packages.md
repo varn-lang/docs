@@ -3,7 +3,6 @@ title: "Módulos y paquetes"
 description: "`import`, `export` y el sistema de paquetes."
 ---
 
-
 ---
 
 ## 1. Declaraciones `import`
@@ -11,12 +10,11 @@ description: "`import`, `export` y el sistema de paquetes."
 ### Importación nombrada desde stdlib
 
 ```ts
-import { sleep, TaskGroup, spawn, parallel } from "std:task"   // tests/async.test.vn
-import { channel, Sender, Receiver, ChannelClosed, spawnIsolate } from "std:task"   // tests/isolates-multithread.test.vn
-import { describe, it, expect } from "std:test"   // tests/async.test.vn
-import { MetaKey, ClassRef } from "std:reflect"   // tests/decorators.test.vn
-import { WebSocket } from "std:ws"   // tests/stdlib-sqlite-ws-archive.test.vn
-import { readText, writeText, remove, exists } from "std:fs"   // tests/capabilities-security.test.vn
+import { sleep, TaskGroup, spawn, parallel } from "std:task"
+import { channel, Sender, Receiver, ChannelClosed, spawnIsolate } from "std:task"
+import { MetaKey, ClassRef } from "std:reflect"
+import { WebSocket } from "std:ws"
+import { readText, writeText, remove, exists } from "std:fs"
 import { Env } from "std:env"
 import { platform, cwd } from "std:sys"
 ```
@@ -38,7 +36,7 @@ import { workerMain } from "./some-module"
 export async function workerMain(rx: Receiver<ValueMsg>, tx: Sender<int>) {
     // ...
 }
-// tests/isolates-multithread.test.vn
+
 ```
 
 Solo las funciones exportadas (`export`) de nivel superior pueden usarse con `spawnIsolate`.
@@ -59,7 +57,7 @@ function* touchesModuleState() {
     yield bumpCounter()    // accede a moduleCounter del módulo
     yield bumpCounter()
 }
-// tests/generator-values.test.vn
+
 ```
 
 ---
@@ -70,11 +68,10 @@ Ver `standard_library.md` (mapa: `../STDLIB_ARCHITECTURE.md`). Aquí solo los
 imports ejercitados:
 
 ```ts
-import { sleep, TaskGroup, spawn, parallel } from "std:task"   // tests/async.test.vn
-import { channel, Sender, Receiver, ChannelClosed, spawnIsolate } from "std:task"   // tests/isolates-multithread.test.vn
-import { describe, it, expect } from "std:test"   // tests/async.test.vn
-import { MetaKey, ClassRef } from "std:reflect"   // tests/decorators.test.vn
-import { readText, writeText, remove, exists } from "std:fs"   // tests/capabilities-security.test.vn
+import { sleep, TaskGroup, spawn, parallel } from "std:task"
+import { channel, Sender, Receiver, ChannelClosed, spawnIsolate } from "std:task"
+import { MetaKey, ClassRef } from "std:reflect"
+import { readText, writeText, remove, exists } from "std:fs"
 import { Env } from "std:env"
 import { platform, cwd } from "std:sys"
 ```
@@ -82,5 +79,4 @@ import { platform, cwd } from "std:sys"
 APIs por paquete (`CSV`, `Regex`, `UUID`, `DateTime`, `Process`, `Compress`,
 `CLI`, `Env`, `Path`, `Database`, `WebSocket`): solo lo citado en
 `standard_library.md` con `tests/*.vn`.
-
 

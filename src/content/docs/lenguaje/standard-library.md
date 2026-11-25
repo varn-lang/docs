@@ -53,10 +53,9 @@ Este archivo no duplica esa lista; solo ancla lo ejercitado por la suite.
 
 ## Test y reflexión
 
-- `std:test` (`describe/it/expect`): `tests/async.test.vn`,
-  `tests/stdlib-task-combinators.test.vn`; framework: `tests/stdlib-test-framework.test.vn`.
-- `std:reflect` (`MetaKey`, `ClassRef`; contextos de decorador globales):
-  `tests/decorators.test.vn`.
+- `std:test`: el framework de pruebas (`describe`/`it`/`expect` y aserciones).
+  Vive solo en archivos de test ejecutados con `vn test`, nunca en programas.
+- `std:reflect` (`MetaKey`, `ClassRef`): metadatos y reflexión para decoradores.
 - `std:fs` (`readText/writeText/remove/exists`), `std:env` (`Env`), `std:sys` (`platform/cwd`):
   `tests/capabilities-security.test.vn`.
 - Ficheros vía `using`: `tests/implicit-extensions-test.test.vn`,

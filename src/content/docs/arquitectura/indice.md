@@ -19,4 +19,3 @@ Cómo está construido Varn. Para usar el lenguaje, ver [lenguaje/](/lenguaje/in
 | LSP | [LSP_ARCHITECTURE](/arquitectura/lsp-architecture/) |
 | UI | [UI-SPEC](/arquitectura/ui-spec/) |
 
-

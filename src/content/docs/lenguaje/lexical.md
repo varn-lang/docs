@@ -3,7 +3,6 @@ title: "Sintaxis léxica"
 description: "Comentarios, literales y tokens."
 ---
 
-
 ---
 
 ## 1. Identificadores
@@ -57,10 +56,10 @@ NO son keywords: `record`, `spawn`, `parallel`, `dynamic`, `meta` (en `import.me
 ### 4.1 Literales enteros (`int`)
 
 ```ts
-assertTrue("int add",      1 + 2 === 3)       // tests/arithmetic.test.vn
-assertTrue("int power",    2 ** 10 === 1024)  // tests/arithmetic.test.vn
-assertTrue("bitwise and",  (12 & 10) === 8)   // tests/arithmetic.test.vn
-assertTrue("left shift",   1 << 4 === 16)     // tests/arithmetic.test.vn
+print(1 + 2 === 3)  // true
+print(2 ** 10 === 1024)  // true
+print((12 & 10) === 8)  // true
+print(1 << 4 === 16)  // true
 ```
 
 Soporta notación decimal. Las operaciones son: `+`, `-`, `*`, `/`, `%`, `**` (potencia), `&`, `|`, `^`, `~`, `<<`, `>>`.
@@ -68,8 +67,8 @@ Soporta notación decimal. Las operaciones son: `+`, `-`, `*`, `/`, `%`, `**` (p
 ### 4.2 Literales flotantes (`float`)
 
 ```ts
-assertTrue("float add",  0.1 + 0.2 > 0.29 && 0.1 + 0.2 < 0.31)  // tests/arithmetic.test.vn
-assertTrue("float div",  1.0 / 3.0 > 0.333 && 1.0 / 3.0 < 0.334)  // tests/arithmetic.test.vn
+print(0.1 + 0.2 > 0.29 && 0.1 + 0.2 < 0.31)  // true
+print(1.0 / 3.0 > 0.333 && 1.0 / 3.0 < 0.334)  // true
 ```
 
 Requiere punto decimal. `int / int` es `int` truncado
@@ -81,10 +80,10 @@ Requiere punto decimal. `int / int` es `int` truncado
 Sufijo `d`. Precisión exacta para cálculos financieros.
 
 ```ts
-const d1: decimal = 1.5d    // tests/decimal-bigint.test.vn
+const d1: decimal = 1.5d
 const d2: decimal = 2.5d
-assertTrue("decimal add", d1 + d2 === 4.0d)   // tests/decimal-bigint.test.vn
-assertTrue("decimal toFixed 2", (3.14159d).toFixed(2) === "3.14")  // tests/decimal-bigint.test.vn
+print(d1 + d2 === 4.0d)  // true
+print((3.14159d).toFixed(2) === "3.14")  // true
 ```
 
 ### 4.4 Literales `bigint`
@@ -92,19 +91,19 @@ assertTrue("decimal toFixed 2", (3.14159d).toFixed(2) === "3.14")  // tests/deci
 Sufijo `n`. Enteros de precisión arbitraria.
 
 ```ts
-const bi1: bigint = 100n     // tests/decimal-bigint.test.vn
-assertTrue("bigint toString", bi1.toString() === "100")
-assertTrue("bigint toInt",    bi1.toInt() === 100)
-assertTrue("bigint lt",       1n < 100n)
+const bi1: bigint = 100n
+print(bi1.toString() === "100")  // true
+print(bi1.toInt() === 100)  // true
+print(1n < 100n)  // true
 ```
 
 ### 4.5 Literales booleanos (`bool`)
 
 ```ts
-assertTrue("and short-circuit", (false && (1/0 === 0)) === false)  // tests/boolean.test.vn
-assertTrue("or short-circuit",  true  || (1/0 === 0) === true)    // tests/boolean.test.vn
-assertTrue("not false",         !false === true)                   // tests/boolean.test.vn
-assertTrue("triple eq null",    null === null)                     // tests/boolean.test.vn
+print((false && (1/0 === 0)) === false)  // true
+print(true  || (1/0 === 0) === true)  // true
+print(!false === true)  // true
+print(null === null)  // true
 ```
 
 ### 4.6 Literales de cadena (`str`)
@@ -113,9 +112,9 @@ Entre comillas dobles. Admiten secuencias de escape estándar: `\n`, `\t`, `\r`,
 
 ```ts
 const s = "  Hello, World!  "
-assertTrue("trim",       s.trim() === "Hello, World!")   // tests/strings.test.vn
-assertTrue("slice",      "hello world".slice(6, 11) === "world")
-assertTrue("length",     "hello".length === 5)
+print(s.trim() === "Hello, World!")  // true
+print("hello world".slice(6, 11) === "world")  // true
+print("hello".length === 5)  // true
 ```
 
 ### 4.7 Raw String Literals (`"""…"""`)
@@ -128,10 +127,9 @@ let jsonStr = """{
   "path": "C:\Program Files\Varn",
   "escapes": "\n \t \r"
 }""";
-// tests/raw-strings-and-with-expressions.test.vn
 
 let text = """Hello "world" and 'quotes' without escapes!""";
-// tests/raw-strings-and-with-expressions.test.vn
+
 ```
 
 - Pueden ser multilínea sin barras invertidas adicionales.
@@ -142,10 +140,10 @@ let text = """Hello "world" and 'quotes' without escapes!""";
 
 ```ts
 const tval = 42
-assertTrue("simple template",   `answer = ${tval}` === "answer = 42")   // tests/templates.test.vn
-assertTrue("expr in template",  `${tval * 2}` === "84")                  // tests/templates.test.vn
-assertTrue("nested template",   `prefix_${"mid"}_suffix` === "prefix_mid_suffix")
-assertTrue("template + concat", `a${1 + 1}b` + "c" === "a2bc")
+print(`answer = ${tval}` === "answer = 42")  // true
+print(`${tval * 2}` === "84")  // true
+print(`prefix_${"mid"}_suffix` === "prefix_mid_suffix")  // true
+print(`a${1 + 1}b` + "c" === "a2bc")  // true
 ```
 
 Las interpolaciones `${expr}` admiten cualquier expresión.
@@ -155,23 +153,23 @@ Las interpolaciones `${expr}` admiten cualquier expresión.
 Entre comillas simples. Tipo primitivo distinto de `str`.
 
 ```ts
-const a: char = 'a'             // tests/char-type.test.vn
-assertTrue("char code point", 'A'.charCodeAt() === 65)
-assertTrue("char from code",  char.fromCode(65) === 'A')
-assertTrue("char toString",   'x'.toString() === "x")
+const a: char = 'a'
+print('A'.charCodeAt() === 65)  // true
+print(char.fromCode(65) === 'A')  // true
+print('x'.toString() === "x")  // true
 ```
 
 ### 4.10 Literal `null`
 
 ```ts
-const p3: Profile? = null    // tests/null-safety.test.vn
-assertTrue("triple eq null", null === null)
+const p3: Profile? = null
+print(null === null)  // true
 ```
 
 ### 4.11 Literales de expresión regular (`Regex`)
 
 ```ts
-const fecha = /(\d{4})-(\d{2})/       // tests/regex-literals.test.vn
+const fecha = /(\d{4})-(\d{2})/
 const m = fecha.exec("el 2026-10")
 const ok = /^ab+c$/i.test("ABBC")
 ```
@@ -219,9 +217,9 @@ Con cortocircuito: `&&` no evalúa el lado derecho si el izquierdo es falso; `||
 ### 5.5 Null-coalescing
 ```ts
 const maybe: int? = 42
-assertTrue("?? left non-null", (maybe ?? 0) === 42)  // `??` sobre un no-nulo es error (VN3028)
-assertTrue("?? left null",     (null ?? 99) === 99)   // tests/null-safety.test.vn
-assertTrue("?? chained",       (null ?? null ?? 7) === 7)
+print((maybe ?? 0) === 42)  // `??` sobre un no-nulo es error (VN3028)  // true
+print((null ?? 99) === 99)  // true
+print((null ?? null ?? 7) === 7)  // true
 ```
 
 ### 5.6 Null-coalescing Assignment (`??=`)
@@ -235,18 +233,18 @@ Asigna el valor derecho únicamente si la variable (o propiedad, o índice) es `
 
 ### 5.7 Optional Chaining (`?.`)
 ```ts
-assertTrue("?. non-null chain",  p1?.address?.city === "NY")   // tests/null-safety.test.vn
-assertTrue("?. missing nested",  p2?.address?.city === null)
-assertTrue("?. null root",       p3?.name === null)
+print(p1?.address?.city === "NY")  // true
+print(p2?.address?.city === null)  // true
+print(p3?.name === null)  // true
 ```
 
 ### 5.8 Pipeline (`|>`)
 ```ts
-assertTrue("pipe simple",       5 |> double2 === 10)             // tests/pipeline.test.vn
-assertTrue("pipe placeholder",  7 |> addN(_, 3) === 10)          // tests/pipeline.test.vn
-assertTrue("pipe multi _",      4 |> addN(_, _) === 8)
+print(5 |> double2 === 10)  // true
+print(7 |> addN(_, 3) === 10)  // true
+print(4 |> addN(_, _) === 8)  // true
 const piped = (3 |> double2) |> double2
-assertTrue("pipe chained", piped === 12)
+print(piped === 12)  // true
 ```
 
 El `_` en el lado derecho actúa como marcador de posición del valor del lado izquierdo.
@@ -254,27 +252,27 @@ El `_` en el lado derecho actúa como marcador de posición del valor del lado i
 ### 5.9 Ternary
 ```ts
 function classify(n: int): str {
-    return n < 0 ? "neg" : n === 0 ? "zero" : "pos"  // tests/control-flow.test.vn
+    return n < 0 ? "neg" : n === 0 ? "zero" : "pos"
 }
 ```
 
 ### 5.10 Spread (`...`)
 ```ts
-const spread = [...[1, 2], ...[3, 4]]          // tests/arrays.test.vn
-const ext    = { ...base, z: 3 }               // tests/destructuring.test.vn
+const spread = [...[1, 2], ...[3, 4]]
+const ext    = { ...base, z: 3 }
 ```
 
 ### 5.11 Instanceof y typeof
 ```ts
-assertTrue("instanceof PoliceDog", pd instanceof PoliceDog)  // tests/classes.test.vn
-assertTrue("processTypeof string", typeof "abc" === "str")   // tests/control-flow-narrowing.test.vn
+print(pd instanceof PoliceDog)  // true
+print(typeof "abc" === "str")  // true
 ```
 // `typeof` verificado: `"str"`, `"int"`, `"float"`, `"class"` (ver `identifiers.md` §6).
 
 ### 5.12 Type Assertion (`is`)
 ```ts
 function describeChar(c: char): str {
-    if (c is char) return "yes"   // tests/char-type.test.vn
+    if (c is char) return "yes"
     return "no"
 }
 ```
@@ -295,5 +293,4 @@ function describeChar(c: char): str {
 | `\'` | Comilla simple |
 
 En **Raw Strings** (`"""…"""`), ninguna de estas secuencias se procesa; el texto es literal.
-
 

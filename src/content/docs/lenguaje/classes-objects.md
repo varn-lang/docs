@@ -3,7 +3,6 @@ title: "Clases y objetos"
 description: "Clases, interfaces, herencia y extensiones."
 ---
 
-
 ---
 
 ## 1. Declaración de Clases
@@ -11,7 +10,7 @@ description: "Clases, interfaces, herencia y extensiones."
 ### Forma estándar
 
 ```ts
-class Animal {                         // tests/classes.test.vn
+class Animal {
     name: str
     constructor(n: str) { this.name = n }
     speak() { return "..." }
@@ -22,7 +21,7 @@ class Animal {                         // tests/classes.test.vn
 ### Clases con visibilidad de campos
 
 ```ts
-class Temperature {                    // tests/classes.test.vn
+class Temperature {
     private _celsius: float
     constructor(c: float) { this._celsius = c }
     get celsius() { return this._celsius }
@@ -31,10 +30,10 @@ class Temperature {                    // tests/classes.test.vn
 }
 
 const t = new Temperature(100.0)
-assertTrue("getter celsius",    t.celsius === 100.0)
-assertTrue("getter fahrenheit", t.fahrenheit === 212.0)
+print(t.celsius === 100.0)  // true
+print(t.fahrenheit === 212.0)  // true
 t.celsius = 0.0
-assertTrue("setter works",      t.celsius === 0.0)
+print(t.celsius === 0.0)  // true
 ```
 
 ---
@@ -50,15 +49,14 @@ class User(public id: int, public name: str, private role: str = "guest") {
     }
     getRole(): str { return this.role }
 }
-// tests/primary-constructors-nullish-assign.test.vn
 
 let u1 = new User(1, "Alice", "admin")
-assertTrue("id",    u1.id === 1)
-assertTrue("name",  u1.name === "Alice")
-assertTrue("greet", u1.greet() === "User #1: Alice [admin]")
+print(u1.id === 1)  // true
+print(u1.name === "Alice")  // true
+print(u1.greet() === "User #1: Alice [admin]")  // true
 
 let u2 = new User(2, "Bob")   // usa el default "guest"
-assertTrue("default role", u2.getRole() === "guest")
+print(u2.getRole() === "guest")  // true
 ```
 
 ```ts
@@ -66,7 +64,7 @@ class Point(public x: int, public y: int) {
     sum(): int { return this.x + this.y }
 }
 let pt = new Point(10, 25)
-assertTrue("sum", pt.sum() === 35)
+print(pt.sum() === 35)  // true
 ```
 
 ### Estilo TypeScript: parámetros con modificadores en el constructor
@@ -76,11 +74,10 @@ class Hero {
     constructor(public id: int, public name: str, private power: float = 95.5) {}
     getPower(): float { return this.power }
 }
-// tests/primary-constructors-nullish-assign.test.vn
 
 let h = new Hero(101, "Superman")
-assertTrue("id",    h.id === 101)
-assertTrue("power", h.getPower() === 95.5)
+print(h.id === 101)  // true
+print(h.getPower() === 95.5)  // true
 ```
 
 ---
@@ -88,7 +85,7 @@ assertTrue("power", h.getPower() === 95.5)
 ## 3. Herencia
 
 ```ts
-class Dog extends Animal {             // tests/classes.test.vn
+class Dog extends Animal {
     constructor(n: str) { super(n) }
     override speak() { return "Woof" }
 }
@@ -102,10 +99,10 @@ class PoliceDog extends Dog {
 }
 
 const pd = new PoliceDog("K9", 42)
-assertTrue("police dog speak",     pd.speak() === "Woof!")
-assertTrue("instanceof PoliceDog", pd instanceof PoliceDog)
-assertTrue("instanceof Dog",       pd instanceof Dog)
-assertTrue("instanceof Animal",    pd instanceof Animal)
+print(pd.speak() === "Woof!")  // true
+print(pd instanceof PoliceDog)  // true
+print(pd instanceof Dog)  // true
+print(pd instanceof Animal)  // true
 ```
 
 ---
@@ -113,7 +110,7 @@ assertTrue("instanceof Animal",    pd instanceof Animal)
 ## 4. Clases Abstractas
 
 ```ts
-abstract class Shape {               // tests/classes.test.vn
+abstract class Shape {
     abstract area(): float
     describe(): str { return `shape with area ${this.area()}` }
 }
@@ -130,8 +127,8 @@ class Rect extends Shape {
 }
 
 const circ = new Circle(1.0)
-assertTrue("circle area",    circ.area() > 3.14 && circ.area() < 3.15)
-assertTrue("abstract describe", circ.describe().startsWith("shape with area"))
+print(circ.area() > 3.14 && circ.area() < 3.15)  // true
+print(circ.describe().startsWith("shape with area"))  // true
 ```
 
 ---
@@ -139,7 +136,7 @@ assertTrue("abstract describe", circ.describe().startsWith("shape with area"))
 ## 5. Métodos y Campos Estáticos
 
 ```ts
-class IdGen {                         // tests/classes.test.vn
+class IdGen {
     private static _next: int = 1
     static next(): int {
         const id = IdGen._next
@@ -149,10 +146,10 @@ class IdGen {                         // tests/classes.test.vn
     static reset(): void { IdGen._next = 1 }
 }
 
-assertTrue("static method 1", IdGen.next() === 1)
-assertTrue("static method 2", IdGen.next() === 2)
+print(IdGen.next() === 1)  // true
+print(IdGen.next() === 2)  // true
 IdGen.reset()
-assertTrue("static reset",    IdGen.next() === 1)
+print(IdGen.next() === 1)  // true
 ```
 
 ---
@@ -160,14 +157,14 @@ assertTrue("static reset",    IdGen.next() === 1)
 ## 6. Clases Genéricas
 
 ```ts
-class Box<T> {                        // tests/generics.test.vn
+class Box<T> {
     value: T
     constructor(v: T) { this.value = v }
     get(): T { return this.value }
     map<U>(f: (T) => U): Box<U> { return new Box<U>(f(this.value)) }
 }
 
-class Node<T> {                       // tests/objects.test.vn
+class Node<T> {
     value: T
     next: Node<T> | null
     constructor(v: T) { this.value = v; this.next = null }
@@ -181,7 +178,7 @@ class Node<T> {                       // tests/objects.test.vn
 Las extensiones añaden métodos a un tipo existente sin modificar su definición original.
 
 ```ts
-extension StringUtils on str {         // tests/extensions.test.vn
+extension StringUtils on str {
     shout(): str { return this + "!" }
     times(n: int): str {
         let result = ""
@@ -192,8 +189,8 @@ extension StringUtils on str {         // tests/extensions.test.vn
     wordCount(): int { /* ... */ }
 }
 
-assertTrue("str shout", "hello".shout() === "hello!")
-assertTrue("str times", "ab".times(3) === "ababab")
+print("hello".shout() === "hello!")  // true
+print("ab".times(3) === "ababab")  // true
 ```
 
 Extensiones con `get`/`set` (NO-VERIFICADO: sin cita en `tests/*.vn`):
@@ -203,7 +200,7 @@ extension SlotAccessor on Slot {
     get label(): str { return "Slot(" + this.value + ")" }
     set label(s: str) { this.value = s.length }
 }
-assertTrue("slot getter", slot.label === "Slot(5)")
+print(slot.label === "Slot(5)")  // true
 ```
 
 Extensiones sobre primitivos:
@@ -217,14 +214,14 @@ extension IntUtils on int {
         return this
     }
 }
-assertTrue("int isEven", (4).isEven() === true)
-assertTrue("int clamp",  (2).clamp(5, 10) === 5)
+print((4).isEven() === true)  // true
+print((2).clamp(5, 10) === 5)  // true
 ```
 
 Extensiones sobre clases propias:
 
 ```ts
-extension PointOps on Point {          // tests/extensions-comprehensive.test.vn
+extension PointOps on Point {
     distanceTo(other: Point): float {
         let dx: float = this.x - other.x
         let dy: float = this.y - other.y
@@ -236,8 +233,8 @@ extension PointOps on Point {          // tests/extensions-comprehensive.test.vn
 
 const p1 = new Point(3, 4)
 const p2 = new Point(0, 0)
-assertTrue("distance", p1.distanceTo(p2) > 4.9 && p1.distanceTo(p2) < 5.1)
-assertTrue("negate",   p1.negate().x === -3)
+print(p1.distanceTo(p2) > 4.9 && p1.distanceTo(p2) < 5.1)  // true
+print(p1.negate().x === -3)  // true
 ```
 
 ---
@@ -249,7 +246,7 @@ Los decoradores son funciones aplicadas a clases o métodos en tiempo de declara
 ### Decoradores de clase
 
 ```ts
-import { ClassRef, FunctionRef } from "std:reflect"   // tests/decorators.test.vn
+import { ClassRef, FunctionRef } from "std:reflect"
 // los bloques siguientes de esta sección reutilizan este import
 
 let deco_log: str[] = []
@@ -259,8 +256,8 @@ function trackClass(cls: ClassRef): void {
 
 @trackClass
 class DecoratedA {}
-assertTrue("class deco called", deco_log.length === 1)
-assertTrue("class deco name",   deco_log[0] === "DecoratedA")
+print(deco_log.length === 1)  // true
+print(deco_log[0] === "DecoratedA")  // true
 ```
 
 ### Decoradores con argumentos
@@ -275,8 +272,8 @@ function markDeco(label: str) {
 @markDeco("outer")
 @markDeco("inner")     // los decoradores se aplican de dentro hacia fuera
 class DecoratedB {}
-assertTrue("inner first",  deco_log[1] === "inner:DecoratedB")
-assertTrue("outer second", deco_log[2] === "outer:DecoratedB")
+print(deco_log[1] === "inner:DecoratedB")  // true
+print(deco_log[2] === "outer:DecoratedB")  // true
 ```
 
 ### Metadatos con `MetaKey`
@@ -290,7 +287,7 @@ function routeDeco(path: str) {
 @routeDeco("/api/items")
 class ItemController {}
 
-assertTrue("meta route", RouteKey.get(ItemController) === "/api/items")
+print(RouteKey.get(ItemController) === "/api/items")  // true
 ```
 
 ### Decoradores de métodos
@@ -311,7 +308,7 @@ class DecoratedCalc {
     @logMethod
     mul(a: int, b: int): int { return a * b }
 }
-assertTrue("method deco result", (new DecoratedCalc()).mul(3, 5) === 15)
+print((new DecoratedCalc()).mul(3, 5) === 15)  // true
 ```
 
 ### Decoradores de accessors y propiedades
@@ -354,15 +351,14 @@ Clona un objeto o instancia de clase sobreescribiendo solo los campos especifica
 
 ```ts
 class User(public id: int, public name: str, public role: str = "guest") {}
-// tests/raw-strings-and-with-expressions.test.vn
 
 let u1 = new User(10, "Alice", "admin")
 let u2 = u1 with { name: "Bob", role: "editor" }
 
-assertTrue("u2 id",    u2.id === 10)         // preservado de u1
-assertTrue("u2 name",  u2.name === "Bob")    // sobreescrito
-assertTrue("u2 role",  u2.role === "editor") // sobreescrito
-assertTrue("u1 inmutable", u1.name === "Alice")
+print(u2.id === 10)  // true
+print(u2.name === "Bob")  // true
+print(u2.role === "editor")  // true
+print(u1.name === "Alice")  // true
 ```
 
 ### En objetos planos
@@ -371,9 +367,9 @@ assertTrue("u1 inmutable", u1.name === "Alice")
 let baseConfig = { host: "localhost", port: 3000, debug: true }
 let prodConfig = baseConfig with { port: 8080, debug: false }
 
-assertTrue("host preservado", prodConfig.host === "localhost")
-assertTrue("port nuevo",      prodConfig.port === 8080)
-assertTrue("baseConfig intacto", baseConfig.port === 3000)
+print(prodConfig.host === "localhost")  // true
+print(prodConfig.port === 8080)  // true
+print(baseConfig.port === 3000)  // true
 ```
 
 ### Cadenas de `with`
@@ -385,9 +381,9 @@ let node1 = new ServerNode("10.0.0.1", 5000, false)
 let node2 = node1 with { port: 5001 }
 let node3 = node2 with { isMaster: true }
 
-assertTrue("node3 host",     node3.host === "10.0.0.1")   // heredado de node1 via node2
-assertTrue("node3 port",     node3.port === 5001)
-assertTrue("node3 isMaster", node3.isMaster === true)
+print(node3.host === "10.0.0.1")  // true
+print(node3.port === 5001)  // true
+print(node3.isMaster === true)  // true
 ```
 
 ---
@@ -395,7 +391,7 @@ assertTrue("node3 isMaster", node3.isMaster === true)
 ## 10. Errores y Excepciones Personalizadas
 
 ```ts
-class ValidationError extends Error {   // tests/errors.test.vn
+class ValidationError extends Error {
     field: str
     constructor(field: str, msg: str) {
         super(msg)
@@ -408,10 +404,10 @@ try {
     throw new ValidationError("email", "invalid format")
 } catch (e) {
     if (e instanceof ValidationError) {
-        assertTrue("custom error name",    e.name === "ValidationError")
-        assertTrue("custom error message", e.message === "invalid format")
-        assertTrue("custom error field",   e.field === "email")
-        assertTrue("instanceof Error",     e instanceof Error)
+        print(e.name === "ValidationError")  // true
+        print(e.message === "invalid format")  // true
+        print(e.field === "email")  // true
+        print(e instanceof Error)  // true
     }
 }
 ```
@@ -421,7 +417,7 @@ try {
 ## 11. Patrón Builder (Método Chaining)
 
 ```ts
-class Builder {                       // tests/objects.test.vn
+class Builder {
     private parts: str[]
     constructor() { this.parts = [] }
     add(s: str): Builder {
@@ -432,16 +428,15 @@ class Builder {                       // tests/objects.test.vn
 }
 
 const result = new Builder().add("hello").add("from").add("builder").build()
-assertTrue("builder pattern", result === "hello from builder")
+print(result === "hello from builder")  // true
 ```
-
 
 ## Structs
 
 `struct` es un tipo valor nominal: una clase restringida cuyos campos, en orden, son su constructor.
 
 ```ts
-// tests/struct.test.vn
+
 struct Point {
     x: int;
     y: int;

@@ -150,4 +150,3 @@ cerrar lo pendiente en `docs/dev/plans/2026-10-16-plan-unificado.md`.
   y dos directorios y compare todos los artefactos.
 - **Puerta.** Esa sonda en `verify.ps1`.
 
-

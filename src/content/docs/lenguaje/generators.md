@@ -3,7 +3,6 @@ title: "Generadores"
 description: "`function*`, `yield` y protocolos de iteración."
 ---
 
-
 ---
 
 ## 1. Funciones Generadoras (`function*`)
@@ -18,17 +17,16 @@ function* range_gen(start: int, end: int) {
         i = i + 1
     }
 }
-// tests/generators.test.vn
 
 const gen = range_gen(0, 5)
-assertTrue("gen value 0", gen.next().value === 0)
-assertTrue("gen done 0",  !gen.next().done)
+print(gen.next().value === 0)  // true
+print(!gen.next().done)  // true
 gen.next()
 gen.next()
 const g3 = gen.next()
-assertTrue("gen value 3", g3.value === 3)
+print(g3.value === 3)  // true
 const gend = gen.next()
-assertTrue("gen done",    gend.done)   // value es null cuando done === true
+print(gend.done)  // true
 ```
 
 ---
@@ -46,16 +44,15 @@ function* fib_gen() {
         b = tmp
     }
 }
-// tests/generators.test.vn
 
 const fib2 = fib_gen()
 const fibs: int[] = []
 for (let i = 0; i < 8; i = i + 1) {
     fibs.push(fib2.next().value)
 }
-assertTrue("fib gen [0]", fibs[0] === 0)
-assertTrue("fib gen [1]", fibs[1] === 1)
-assertTrue("fib gen [7]", fibs[7] === 13)
+print(fibs[0] === 0)  // true
+print(fibs[1] === 1)  // true
+print(fibs[7] === 13)  // true
 ```
 
 ---
@@ -68,20 +65,19 @@ Los generadores pueden hacer `yield` de cualquier tipo de heap: strings, arrays,
 function* yieldsStrings() {
     yield "a string"
 }
-assertTrue("yielded string", yieldsStrings().next().value === "a string")
+print(yieldsStrings().next().value === "a string")  // true
 
 function* yieldsArrays() {
     yield [1, 2, 3]
 }
 const arr = yieldsArrays().next().value
-assertTrue("yielded array", arr.length === 3 && arr[1] === 2)
-// tests/generator-values.test.vn
+print(arr.length === 3 && arr[1] === 2)  // true
 
 function* yieldsObjects() {
     yield { a: 1, b: 2 }
 }
 const obj = yieldsObjects().next().value
-assertTrue("yielded object", obj.a === 1 && obj.b === 2)
+print(obj.a === 1 && obj.b === 2)  // true
 ```
 
 ---
@@ -99,9 +95,9 @@ function* touchesModuleState() {
     yield bumpCounter()
 }
 const counted = touchesModuleState()
-assertTrue("gen sees module state, first",  counted.next().value === 1)
-assertTrue("gen sees module state, second", counted.next().value === 2)
-// tests/generator-values.test.vn
+print(counted.next().value === 1)  // true
+print(counted.next().value === 2)  // true
+
 ```
 
 ---
@@ -118,8 +114,8 @@ function* returnsAHeapValue() {
 const returning = returnsAHeapValue()
 returning.next()
 const finalResult = returning.next()
-assertTrue("returned heap value", finalResult.done && finalResult.value[0] === 9)
-// tests/generator-values.test.vn
+print(finalResult.done && finalResult.value[0] === 9)  // true
+
 ```
 
 ---
@@ -134,8 +130,8 @@ function* yieldsAGenerator() {
     yield inner()    // yield el generador como valor
 }
 const nested = yieldsAGenerator().next().value
-assertTrue("generator yields a generator", nested.next().value === 41)
-// tests/generator-values.test.vn
+print(nested.next().value === 41)  // true
+
 ```
 
 ---
@@ -170,13 +166,12 @@ async function* awaitsThenYields() {
     yield await tenTimes(2)    // 20
     yield await tenTimes(3)    // 30
 }
-// tests/async-generators.test.vn
 
 const manual = awaitsThenYields()
-assertTrue("async gen first",  manual.next().value === 10)
-assertTrue("async gen second", manual.next().value === 20)
-assertTrue("async gen third",  manual.next().value === 30)
-assertTrue("async gen done",   manual.next().done)
+print(manual.next().value === 10)  // true
+print(manual.next().value === 20)  // true
+print(manual.next().value === 30)  // true
+print(manual.next().done)  // true
 ```
 
 ### `await` entre yields
@@ -190,8 +185,8 @@ async function* awaitsBetweenYields() {
 }
 
 const between = awaitsBetweenYields()
-assertTrue("await before first yield", between.next().value === 40)
-assertTrue("await between yields",     between.next().value === 50)
+print(between.next().value === 40)  // true
+print(between.next().value === 50)  // true
 ```
 
 ### Heap values desde async generators
@@ -201,7 +196,7 @@ async function* yieldsHeapValues() {
     yield [await tenTimes(1), await tenTimes(2)]   // [10, 20]
 }
 const heaps = yieldsHeapValues().next().value
-assertTrue("async gen heap value", heaps.length === 2 && heaps[1] === 20)
+print(heaps.length === 2 && heaps[1] === 20)  // true
 ```
 
 ### `for await` sobre async generators
@@ -211,14 +206,14 @@ let total = 0
 for await (const v in awaitsThenYields()) {
     total = total + v
 }
-assertTrue("for await sums", total === 60)
+print(total === 60)  // true
 
 // También funciona con for...of normal (valores ya settled)
 let plain = 0
 for (const v in awaitsThenYields()) {
     plain = plain + v
 }
-assertTrue("plain for over async gen", plain === 60)
+print(plain === 60)  // true
 ```
 
 ### Manejo de errores dentro de async generators
@@ -232,7 +227,7 @@ async function* catchesItsOwnRejection() {
         yield 99
     }
 }
-assertTrue("async gen catches rejection", catchesItsOwnRejection().next().value === 99)
+print(catchesItsOwnRejection().next().value === 99)  // true
 ```
 
 ### `await` de suspensiones reales
@@ -242,7 +237,7 @@ async function* awaitsSleep() {
     await sleep(1)
     yield 7
 }
-assertTrue("async gen awaits sleep", awaitsSleep().next().value === 7)
+print(awaitsSleep().next().value === 7)  // true
 ```
 
 ---
@@ -273,5 +268,4 @@ Un generador suspendido dentro de un `try/finally` ejecuta sus `finally` cuando 
 - En un `async function*`, `close()` devuelve una `Task`: `await gen.close()`.
 
 Los tests son `tests/generator-close-runs-finally.test.vn` y los fixtures `tests/errors/yield-*.vn`.
-
 

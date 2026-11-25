@@ -3,7 +3,6 @@ title: "Identificadores"
 description: "Identificadores y palabras reservadas."
 ---
 
-
 ---
 
 ## 1. Reglas de Identificadores
@@ -89,11 +88,11 @@ En destructuring y en el operador pipeline, `_` tiene significado especial:
 ```ts
 // Descarte en destructuring de array
 const [skip1, _, skip3] = [100, 200, 300]
-assertTrue("arr destr skip", skip1 === 100 && skip3 === 300)
+print(skip1 === 100 && skip3 === 300)  // true
 
 // Placeholder en pipeline
-assertTrue("pipe placeholder", 7 |> addN(_, 3) === 10)
-assertTrue("pipe multi _",     4 |> addN(_, _) === 8)
+print(7 |> addN(_, 3) === 10)  // true
+print(4 |> addN(_, _) === 8)  // true
 ```
 
 ---
@@ -106,5 +105,4 @@ Verificado en tests: `"str"`, `"int"`, `"float"`, `"class"`
 Nombres canónicos: `"str"` nunca `"string"`, `"int"` nunca `"integer"`.
 Otros valores (`"bool"`, `"char"`, `"null"`, `"object"`, `"array"`,
 `"function"`): NO-VERIFICADOS.
-
 
