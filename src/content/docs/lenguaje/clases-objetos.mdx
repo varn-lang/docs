@@ -107,6 +107,10 @@ print(hacerNadar(new Pato("Lucas")))  // Lucas nada 10m
 Una función que recibe la interfaz acepta cualquier clase que la cumpla. Los
 campos de interfaz pueden ser opcionales (`puerto?: int`).
 
+`Display` (`toString()`) y `Debug` (`debug()`) son contratos para mostrar
+valores, pero se llaman explícitos: `print` renderiza la estructura (`Caja {
+kilos: 12 }`), no tu `toString`.
+
 ## Extensiones
 
 `extension Nombre on Tipo` añade métodos a un tipo existente sin tocar su

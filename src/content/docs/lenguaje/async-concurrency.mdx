@@ -123,25 +123,43 @@ try {
 
 ## 5. Isolates: hilos con heap propio
 
-Un **isolate** corre con su propio heap y GC. Se comunica con el padre solo por **canales tipados**. El worker debe ser una función top-level exportada:
+Un **isolate** corre con su propio heap y GC. Se comunica con el padre solo por **canales tipados**. El worker debe ser una función top-level exportada **de otro módulo** (el hijo lo carga y ejecuta su top-level; si viviera en el de entrada, el hijo repetiría tu programa):
+
+`obreros.vn`:
 
 ```ts
-import { spawnIsolate, channel, Sender, Receiver } from "std:task"
+import { Sender, Receiver } from "std:task"
 
 export async function worker(rx: Receiver<int>, tx: Sender<int>): Task<void> {
     const n = await rx.receive()
     await tx.send(n * 2)
 }
 
+export async function parteWorker(tx: Sender<str>, nombre: str, cantidad: int): Task<void> {
+    await tx.send(`${nombre}:${cantidad}`)
+}
+```
+
+Programa principal. Ojo: los argumentos van en **tupla** `(a, b)`, no en array `[a, b]` (la tupla conserva cada tipo; el array los une y no compila):
+
+```ts
+import { spawnIsolate, channel } from "std:task"
+import { worker, parteWorker } from "./obreros.vn"
+
 const entrada = channel<int>(1)
 const salida = channel<int>(1)
-const h = await spawnIsolate(worker, [entrada.rx, salida.tx])
+const h = await spawnIsolate(worker, (entrada.rx, salida.tx))
 await entrada.tx.send(21)
 print(await salida.rx.receive())  // 42
 await h.join()
+
+const sal = channel<str>(1)
+const h2 = await spawnIsolate(parteWorker, (sal.tx, "tornillos", 120))
+print(await sal.rx.receive())  // tornillos:120
+await h2.join()
 ```
 
-Solo funciones top-level exportadas valen como worker; una lambda o una función no exportada es error. El hijo carga el módulo del worker y ejecuta su top-level; `import.meta.main` es `true` solo en el módulo de entrada del proceso.
+Solo funciones top-level exportadas valen como worker; una lambda o una función no exportada es error. `import.meta.main` es `true` solo en el módulo de entrada del proceso.
 
 ## 6. Canales tipados
 
