@@ -51,7 +51,7 @@ const presente: str? = "Ada"
 
 print(ausente)            // null
 print(ausente == null)    // true
-print(ausente ?? "anon")  // anonimo
+print(ausente ?? "anon")   // anon
 ```
 
 - `?.` encadena sin romper: `usuario?.direccion?.ciudad` vale `null` si
