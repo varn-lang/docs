@@ -1,4 +1,4 @@
-# varn-docs — página oficial y documentación de Varn
+# docs — página oficial y documentación de Varn
 
 Sitio [Blume](https://useblume.dev) (antes Astro Starlight, migrado el 2026-11-25;
 ver commit `baseline pre-blume`). Es es el idioma por defecto; en vive bajo `/en/`.

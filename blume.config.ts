@@ -21,7 +21,7 @@ export default defineConfig({
   },
   github: {
     owner: "varn-lang",
-    repo: "varn-docs",
+    repo: "docs",
   },
   deployment: {
     site: "https://varn.twwk.cc",
