@@ -136,6 +136,28 @@ stock.delete("tornillos")
 print(stock.size)              // 0
 ```
 
+## `str`: texto en la práctica
+
+```ts
+const parte = "  EJE-42  "
+print(parte.trim())               // EJE-42
+print(parte.trim().toLowerCase()) // eje-42
+print("eje-42".startsWith("eje")) // true
+print("eje-42".indexOf("42"))     // 4
+print("eje-42".indexOf("zz"))     // null (no -1 como en JS)
+print("eje-42-X".slice(0, 6))     // eje-42
+print("a,b,c".split(",").length)  // 3
+print("7".padStart(3, "0"))       // 007
+print("".isEmpty())               // true
+print("7".isDigit())              // true
+print("eje".capitalize())         // Eje
+print(str.join(["a", "b"], "-"))  // a-b
+```
+
+`trim/trimStart/trimEnd`, `includes`, `endsWith`, `replace/replaceAll`,
+`repeat`, `padEnd`, `at`, `charCode`, `concat`, `substr`, `isBlank`,
+`isLetter`, `reverse`, `lines`, `words` y `compare` completan la API.
+
 ## Aritmética exacta de `int`
 
 `int` es 64 bits sin wrap: desbordar lanza `IntegerOverflow`. Para controlarlo:

@@ -37,6 +37,21 @@ Todo se importa por esquema: `import { x } from "std:modulo"`. Sin rutas.
 - **`std:sqlite`**: base embebida.
 - **`std:db`**: `db.sql`, `db.sqlOne` con tagged templates.
 
+`Json.parse<T>` valida la forma: campos desconocidos o mal tipados son error,
+no `undefined` silencioso. El parseo de tiempo es estricto (un `2023-02-29` no
+existe y falla en vez de corregirse solo):
+
+```ts
+import { Json } from "std:encoding"
+import { fromISO, toISOString } from "std:time"
+
+const albaran = Json.parse<{ id: int; cliente: str }>(
+    "{\"id\": 7, \"cliente\": \"Taller Ruiz\"}")
+print(albaran.cliente)  // Taller Ruiz
+print(toISOString(fromISO("2024-02-29T12:00:00Z")))
+// 2024-02-29T12:00:00.000Z
+```
+
 ## App
 
 - **`std:ui`**: ventanas y widgets (headless por defecto; `VN_UI_REAL=1` para real).
