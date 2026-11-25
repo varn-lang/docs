@@ -166,6 +166,9 @@ Pasa la izquierda como primer argumento de la derecha. `_` marca la posición.
 **Primary Constructor**
 `class User(public id: int, public name: str)`: los parámetros con `public`/`private` se vuelven campos.
 
+**`print`**
+Salida integrada. Acepta varios valores y los separa con espacio: `print("tornillos", 120)`.
+
 ## R
 
 **Raw string (`"""…"""`)**
