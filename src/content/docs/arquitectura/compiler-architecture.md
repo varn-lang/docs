@@ -1,8 +1,9 @@
 ---
 title: "Compilador: TIR → SSA → bytecode"
+description: "Del TIR tipado al bytecode de registros."
 ---
 
-Entrada: `TirModule` (contrato en [`TIR_CONTRATO_TIPADO.md`](/arquitectura/tir-contrato-tipado/)).
+Entrada: `TirModule` (contrato en [contrato TIR](/arquitectura/tir-contrato-tipado/)).
 Salida: `FunctionProto` con bytecode de registros, metadatos de registros y SSA
 portable para el JIT. Todo vive en `crates/vn-compiler/src/`.
 
