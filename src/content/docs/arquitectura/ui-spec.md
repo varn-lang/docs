@@ -1,5 +1,6 @@
 ---
-title: "Varn Native UI Specification"
+title: "UI nativa"
+description: "Widgets, layout y backend headless y real."
 ---
 
 Version: 1.0-draft

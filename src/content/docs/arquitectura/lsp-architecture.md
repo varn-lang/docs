@@ -1,5 +1,6 @@
 ---
-title: "Tooling: LSP / DAP / PM (estado código, sin timings)"
+title: "Tooling: LSP / DAP / PM"
+description: "Como el editor entiende Varn."
 ---
 
 ## `vn-lsp` — `crates/vn-lsp/src/`

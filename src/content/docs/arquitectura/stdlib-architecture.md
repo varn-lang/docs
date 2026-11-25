@@ -1,5 +1,6 @@
 ---
 title: "Arquitectura de la stdlib"
+description: "Como se organiza y empaqueta la std."
 ---
 
 Tres capas, de abajo arriba:

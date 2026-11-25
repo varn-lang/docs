@@ -1,5 +1,6 @@
 ---
-title: "JIT ABI v2 — spec vigente"
+title: "JIT ABI v2"
+description: "Contrato entre la VM y el codigo generado."
 ---
 
 Contrato entre `vn-jit` (Cranelift) y `vn-vm`. Código manda; rutas abajo

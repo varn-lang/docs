@@ -1,5 +1,6 @@
 ---
-title: "Sistema de módulos"
+title: "Sistema de modulos"
+description: "Resolucion, grafo, imagen de std y LBI."
 ---
 
 Fuentes: `crates/vn-modules/src/`, `crates/vn-cli/src/std_source.rs`,

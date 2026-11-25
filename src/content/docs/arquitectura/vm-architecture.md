@@ -1,5 +1,6 @@
 ---
-title: "Arquitectura VM (`crates/vn-vm`)"
+title: "Arquitectura VM"
+description: "Bytecode de registros y bucle de ejecucion."
 ---
 
 Intérprete de registros, frames, GC, excepciones y frontera con el JIT. Tareas,

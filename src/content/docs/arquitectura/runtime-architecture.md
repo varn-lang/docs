@@ -1,5 +1,6 @@
 ---
 title: "Runtime: tareas, scheduler, isolates"
+description: "Tareas, scheduler, isolates y GC."
 ---
 
 Complementa a [`VM_ARCHITECTURE.md`](/arquitectura/vm-architecture/) (intérprete, frames,

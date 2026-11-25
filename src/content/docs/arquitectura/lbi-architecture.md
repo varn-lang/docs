@@ -1,5 +1,6 @@
 ---
-title: "LBI: nativos con contrato `.vn`"
+title: "LBI: nativos con contrato"
+description: "Nativos con contrato .vn e inlining entre modulos."
 ---
 
 Código manda. Fuentes: `crates/vn-macros/src/vn_contract/`, `crates/vn-macros/src/contract_parse.rs`, `crates/vn-builtins/build.rs`, `crates/vn-builtins/src/modules/mod.rs`, `crates/vn-builtins/src/dispatch/mod.rs`, `crates/vn-core/src/op_id.rs`, `crates/vn-core/src/abi.rs`.

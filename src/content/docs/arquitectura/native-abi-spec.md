@@ -1,5 +1,6 @@
 ---
-title: "Especificación de la ABI JIT/Nativa"
+title: "ABI JIT y nativa"
+description: "Llamadas entre Rust y codigo generado."
 ---
 
 Contrato vigente entre código generado (`vn-jit`, Cranelift) y VM (`vn-vm`).

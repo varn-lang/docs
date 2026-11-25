@@ -1,5 +1,6 @@
 ---
 title: "Frontera host / VM"
+description: "Permisos, capabilities y frontera con el host."
 ---
 
 Código manda. Fuentes: `crates/vn-types/src/capabilities.rs`, `crates/vn-cli/src/cli.rs`, `crates/vn-cli/src/commands/run.rs`, `crates/vn-builtins/src/dispatch/mod.rs`.

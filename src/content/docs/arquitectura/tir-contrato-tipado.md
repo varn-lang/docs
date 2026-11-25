@@ -1,5 +1,6 @@
 ---
-title: "TIR — contrato tipado (estado código)"
+title: "TIR: contrato tipado"
+description: "El IR tipado que emite el checker."
 ---
 
 Emite: `vn-emit::emit_module` (`crates/vn-emit/src/lib.rs`): `(program, ast_arena, bind, expr_table, call_mappings, desugar) -> TirModule`.
