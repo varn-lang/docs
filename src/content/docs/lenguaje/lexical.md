@@ -223,10 +223,13 @@ Con cortocircuito: `&&` no evalúa el lado derecho si el izquierdo es falso; `||
 ### 5.5 Null-coalescing
 ```ts
 const maybe: int? = 42
-print((maybe ?? 0) == 42)  // true
+print((maybe ?? 0) == 42)  // true (`maybe` es `int?`, puede ser null)
 print((null ?? 99) == 99)  // true
 print((null ?? null ?? 7) == 7)  // true
 ```
+
+`??` sobre un tipo que el compilador ya sabe no-nulo es error (`VN3028`):
+solo tiene sentido donde puede haber `null`.
 
 ### 5.6 Null-coalescing Assignment (`??=`)
 ```ts

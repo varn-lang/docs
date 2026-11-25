@@ -12,8 +12,18 @@ Todo se importa por esquema: `import { x } from "std:modulo"`. Sin rutas.
 ## Ficheros y sistema
 
 - **`std:fs`**: `readText`, `writeText`, `remove`, `exists`.
+
+```ts
+import { readText, writeText, remove, exists } from "std:fs"
+
+writeText("albaran.tmp", "tornillos:120")
+print(exists("albaran.tmp"))  // true
+print(readText("albaran.tmp"))  // tornillos:120
+remove("albaran.tmp")
+print(exists("albaran.tmp"))  // false
+```
 - **`std:path`**: unir, resolver y normalizar rutas.
-- **`std:env`**: variables de entorno.
+- **`std:env`**: variables de entorno (`Env.get` devuelve `str`, nunca `null`).
 - **`std:process`**: procesos, args y salida.
 - **`std:sys`**: plataforma y directorio actual.
 - **`std:io`**: streams y binario.
