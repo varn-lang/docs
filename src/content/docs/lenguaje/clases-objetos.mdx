@@ -216,7 +216,8 @@ Las interfaces de capacidad (`Equatable`, `Comparable`, `Add`, `Indexable`,
 
 Un decorador con `@` envuelve la declaración que sigue. Los de método reciben
 `(fn, ctx)` y devuelven la función que la reemplaza; los de clase reciben la
-clase. Con varios, se evalúan de abajo arriba:
+clase. Se evalúan y aplican de abajo arriba, uno a uno (primero el más cercano
+a la declaración).
 
 ```ts
 import { ClassRef, FunctionRef } from "std:reflect"
@@ -259,9 +260,20 @@ print(EstanteKey.get(Harina))  // A-3
 
 El contexto dice qué se decora: `MethodContext` (`name`, `isStatic`),
 `GetterContext`, `SetterContext`, `ConstructorContext`, `PropertyContext`.
-En posición de decorador, un nombre builtin siempre gana al del ámbito.
+El envoltorio pierde `this`/`super`: un método decorado que los use es error.
+
+Tres reglas que el compilador exige:
+
+- **Preservar `async`**: envolver un método `async` con una función que no
+  devuelve `Task` es error (`VN4401`); rompería cada `await` en silencio.
+- **Nada abstracto**: un decorador de usuario sobre un miembro abstracto es
+  error (`VN2013`); no hay cuerpo que envolver. Los de metadatos
+  (`@deprecated`, `@capability`, …) sí valen.
+- **Sin shadowing**: en posición de decorador un builtin siempre gana, y si
+  hay un binding con el mismo nombre visible, es error (`VN2013`):
+  renombra el tuyo.
 
 Integrados: `@deprecated("usa X en su lugar")` avisa (`VN3025`) pero ejecuta;
-`@pure` marca funciones sin efectos; `@test` marca objetivos de `vn test`;
-`@capability("fs.read")` exige el permiso al llamador y se propaga (ver
-[frontera con el host](/arquitectura/host-boundary-spec/)).
+`@pure` marca funciones sin efectos; `@test` marca objetivos de `vn test`
+(sin parámetros obligatorios); `@capability("fs.read")` exige el permiso al
+llamador y se propaga (ver [frontera con el host](/arquitectura/host-boundary-spec/)).
