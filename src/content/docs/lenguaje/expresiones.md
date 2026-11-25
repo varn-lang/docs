@@ -55,6 +55,19 @@ print(etiqueta`Destino ${"Burgos"}, peso ${12}kg`)
 // [ENVIO] Destino <Burgos>, peso <12>kg
 ```
 
+## `with`: clonar cambiando campos
+
+`base with { campo: valor }` devuelve una copia con esos campos cambiados; el
+original queda intacto:
+
+```ts
+const ficha = { nombre: "Iker", ruta: 7, turno: "manana" }
+const cambio = ficha with { turno: "tarde" }
+
+print(cambio.turno)  // tarde
+print(ficha.turno)   // manana
+```
+
 ## `|>` (pipe) y rangos
 
 `|>` pasa el valor de la izquierda como primer argumento de la derecha:

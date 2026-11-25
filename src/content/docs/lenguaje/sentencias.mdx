@@ -121,3 +121,31 @@ match (i) {
 
 Un `break` dentro de un brazo sale del bucle que rodea al `match`, no del
 `match`. No hay `switch`: `match` lo cubre todo.
+
+## Guardas y predicados
+
+Un brazo admite guarda con `if`: casa solo si el patrón casa y la condición es
+verdad (puede leer variables de fuera). Una función que devuelve `v is T`
+es un predicado y estrecha al llamador:
+
+```ts
+function clasificarPaquete(peso: int, fragil: bool): str {
+    return match (peso) {
+        p if p <= 0 => "invalido",
+        p if p < 5 && fragil => "mensajeria fragil",
+        p if p < 5 => "mensajeria",
+        p if p < 20 => "paqueteria",
+        _ => "carga"
+    }
+}
+
+print(clasificarPaquete(3, true))   // mensajeria fragil
+print(clasificarPaquete(12, false)) // paqueteria
+
+function esTexto(v: dynamic): v is str {
+    return v is str
+}
+
+print(esTexto("hola"))  // true
+print(esTexto(42))      // false
+```

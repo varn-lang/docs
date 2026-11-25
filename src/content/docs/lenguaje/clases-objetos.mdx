@@ -117,6 +117,19 @@ class Cuadrado extends Figura {
 print(new Cuadrado(3.0).describir())  // area 9.0
 ```
 
+## Constructores primarios
+
+Los parámetros con `public` o `private` se vuelven campos sin escribir el
+constructor:
+
+```ts
+class Repartidor(public nombre: str, public ruta: int) {}
+
+const r = new Repartidor("Iker", 7)
+print(r.nombre)  // Iker
+print(r.ruta)    // 7
+```
+
 ## Decoradores
 
 Un decorador con `@` envuelve la declaración que sigue. Los de método reciben
