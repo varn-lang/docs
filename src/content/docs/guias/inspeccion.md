@@ -1,94 +1,70 @@
 ---
 title: "Inspección por fases"
+description: "Usa vn debug para ver tokens, AST, tipos, bytecode, TIR y JIT de cualquier programa."
 sidebar:
   order: 3
 ---
-# Inspección fases (`vn debug`)
 
-Código manda. Fuentes: `crates/vn-cli/src/cli.rs`, `crates/vn-cli/src/commands/debug.rs`, `crates/vn-debug/src/registry.rs`, `crates/vn-debug/src/flags/phases.rs`, `crates/vn-core/src/debug_flags/state.rs`, `crates/vn-debug/src/clif.rs`.
-
-## CLI (`cli.rs`)
-
-```rust
-pub struct DebugArgs {
-    pub file: Option<String>,
-    pub eval: Option<String>,      // -e/--eval CODE
-    pub phase: String,             // -p/--phase, default "all"
-    pub fn_filter: Option<String>, // --fn NAME
-    pub list_phases: bool,         // --list-phases
-}
-```
-
-Flujo (`commands/debug.rs`): `--list-phases` → `print_phases()` y sale. Si no: `parse_debug_opt(phase)` (`commands/debug.rs` → `parse_debug_flags`) + `fn_filter`, requiere file o `--eval`, `no_run = !needs_execution()` (solo `gc` necesita correr, `state.rs`).
+`vn debug` muestra lo que ve el compilador en cada fase. Es la forma más rápida de entender por qué un programa no compila o por qué el JIT decide no acelerar una función.
 
 ## Uso
 
 ```bash
 vn debug --list-phases
-vn debug -p <fase> file.vn
-vn debug -p <fase> -e '<codigo>'
-vn debug -p bytecode --fn NAME file.vn
+vn debug -p <fase> archivo.vn
+vn debug -p <fase> -e 'codigo'
+vn debug -p bytecode --fn nombre archivo.vn
 ```
 
-Lista fases nunca se copia de docs: obtener con `--list-phases` (imprime por stage + grupos + sub-fases, `flags/phases.rs`).
+La lista exacta de fases la da `--list-phases`; esta página la resume.
 
-## Fases registradas (`registry.rs`)
+## Fases
 
-`ALL` hoy (16 ids):
+| Id | Qué muestra |
+|---|---|
+| `tokens` | Flujo de tokens del lexer. |
+| `ast` | Árbol sintáctico. |
+| `modules` | Imports y exports del módulo. |
+| `symbols` | Tabla de símbolos con tipos inferidos. |
+| `check:types` | Volcado determinista de la tabla de tipos, apto para diff. |
+| `bytecode` | Bytecode por función. |
+| `scope` | Árbol de scopes. |
+| `caps` | Traza de capabilities (`cap` y `cap-trace` son alias). |
+| `graph` | Grafo de dependencias de módulos. |
+| `summary` | Tamaños, exports y top-10 de funciones. |
+| `typeloss` | Opcodes genéricos con equivalente tipado: dónde se pierde lo estático. |
+| `tir` | IR tipado que emite el checker. |
+| `layout` | Layout de cada clase: offset, bytes y representación por campo. |
+| `tiers` | Tier por función: `clif`, `gate` o `bail`. |
+| `bails` | Solo lo que no rutea al JIT, agrupado por causa. |
+| `clif` | Lowering Cranelift desde SSA (`route`, `kinds`, `ir`, `asm`, `check`). |
+| `gc` | Estado de young/old-gen e interners al terminar (la única fase que ejecuta el programa). |
 
-| Id | Título | Stage | En `all` |
-|---|---|---|---|
-| `tokens` | flujo tokens lexer | Lex | sí |
-| `ast` | árbol sintáctico | Parse | sí |
-| `modules` | imports/exports | Parse | sí |
-| `symbols` | tabla símbolos + tipos | Check | sí (grupo `check`) |
-| `check:types` | tabla tipos diffeable | Check | no |
-| `bytecode` | bytecode por función | Compile | sí |
-| `scope` | árbol scopes | Compile | sí |
-| `caps` (alias `cap`, `cap-trace`) | traza capabilities | Compile | sí |
-| `graph` | grafo dependencias | Compile | sí |
-| `summary` | tamaños, exports, top-10 | Compile | sí |
-| `typeloss` | opcodes genéricos con equivalente tipado | Compile | no |
-| `tir` | IR tipado del checker | Compile | no |
-| `tiers` | tier por función clif/gate/bail | Compile | sí |
-| `bails` | lo que no rutea, por causa | Compile | sí |
-| `clif` | lowering Cranelift | Compile | sí |
-| `gc` | young/old-gen/interners al terminar | Exec | no (única que ejecuta) |
+Grupos: `check` equivale a símbolos más tipos; `all` equivale a todas las fases incluidas en el volcado completo.
 
-Grupos: `check` = símbolos+tipos, `all` = fases con `in_all` (`flags/phases.rs`).
-
-## Sub-fases (`flags/phases.rs`)
+## Sub-fases
 
 ```bash
-vn debug -p check:types file.vn
-vn debug -p tir:check file.vn
-vn debug -p clif:route file.vn
-vn debug -p clif:kinds file.vn
-vn debug -p clif:ir file.vn
-vn debug -p clif:asm file.vn
-vn debug -p clif:check file.vn
-vn debug -p clif:all file.vn
+vn debug -p check:types archivo.vn
+vn debug -p tir:check archivo.vn
+vn debug -p clif:route archivo.vn
+vn debug -p clif:kinds archivo.vn
+vn debug -p clif:ir archivo.vn
+vn debug -p clif:asm archivo.vn
+vn debug -p clif:check archivo.vn
+vn debug -p clif:all archivo.vn
 ```
 
-`clif:check` solo informa bails sin volcado (`clif.rs`).
+`clif:check` solo informa los bails, sin volcado.
 
-Vistas del IDE (mismo análisis que el LSP): `lsp:hovers`, `lsp:semantic`, `lsp:types`,
-`lsp:completions`, `lsp:symbols`, `lsp:colorize`, `lsp:hints`, `lsp:all`, y
-`lsp:interact@Ln:Col;...` para consultas puntuales (ver `--list-phases`).
+Las vistas del IDE usan el mismo análisis que el LSP: `lsp:hovers`, `lsp:semantic`, `lsp:types`, `lsp:completions`, `lsp:symbols`, `lsp:colorize`, `lsp:hints`, `lsp:all`, y `lsp:interact@Ln:Col;...` para consultas puntuales.
 
-Variable `VN_GC_TRACE=1`: una línea por colección menor en cualquier comando.
+## Filtros
 
-## JIT (`clif`)
-
-```bash
-vn debug -p clif --fn NAME file.vn
-```
-
-`debug_clif` (`clif.rs`): ISA host vía `shared_isa()`, recorre proto + funciones anidadas, filtra por `--fn` (substring sobre nombre, `clif.rs`), inspecciona con `vn_jit::clif::debug::inspect` (lowering puro, sin enlazar). Flags `DebugFlags` (`state.rs`): `clif`, `clif_route`, `clif_kinds`, `clif_ir`, `clif_asm`, `clif_check`.
-
-## Flags resto (`state.rs`)
-
-`tokens ast bytecode symbols symbols_all binds modules types types_all types_range expr expr_range check_types errors trace calls consts scope graph cap_trace info lsp* tir tir_check tiers bails summary typeloss gc fn_filter`. Parseo en `vn-debug/src/flags/spec.rs`; rangos `types:N`, `expr:N` (`flags/phases.rs`).
+- `--fn <nombre>`: limita los volcados a las funciones cuyo nombre coincide.
+- `types:N`, `types:all`, `expr:N`: limitan el volcado a un rango de líneas.
+- `VN_GC_TRACE=1`: una línea por colección menor, en cualquier comando.
+- `VN_GC_STRESS=N`: colecciona cada `N` objetos jóvenes (por ejemplo `64`); sirve para cazar raíces perdidas.
 
 ## Ejemplos
 
@@ -99,4 +75,3 @@ vn debug -p bytecode hola.vn
 vn debug -p tiers hola.vn
 vn run --trace hola.vn
 ```
-
