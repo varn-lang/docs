@@ -5,6 +5,9 @@ sidebar:
   order: 3
 ---
 
+El editor habla con `vn` por stdio. La extensión oficial usa `lsp` por defecto;
+`explain` traduce cualquier `VNxxxx` a lenguaje humano.
+
 | Comando | Uso |
 |---|---|
 | `lsp` | `vn lsp [-p PORT] [--tcp HOST:PORT] [--stdio]` (stdio por defecto) |

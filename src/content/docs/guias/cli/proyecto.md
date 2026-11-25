@@ -28,6 +28,15 @@ main = "main.vn"
 dev = ["check main.vn", "run main.vn"]
 ```
 
-`[fmt]` y `[test]` aceptan `include` y `exclude`: patrones relativos a la raíz del proyecto con `*`, `?` y `**`, que limitan los archivos que `vn fmt` y `vn test` recorren (un archivo dado explícitamente no se filtra).
+`[fmt]` y `[test]` aceptan `include` y `exclude`: patrones relativos a la raíz del
+proyecto con `*`, `?` y `**`. Limitan lo que recorren `vn fmt` y `vn test`;
+un archivo dado explícitamente no se filtra.
 
-Cada línea de una tarea es una línea de comando de `vn` (sin el `vn`); la primera que falla corta la secuencia, `task otra` dentro de una tarea la encadena y un ciclo es un error. Los argumentos tras `--` se añaden a la última línea. La raíz del proyecto es el directorio con `vn.toml` más cercano al archivo (comandos con archivo) o al cwd (comandos de proyecto). Al arrancar, antes de interpretar el comando, se leen en este orden de prioridad `.env.local`, `.env` y `.vn/.env` del cwd y de la raíz del proyecto que contiene el cwd; lo mismo vale para el `std` de `vn.toml`. `vn task` entra en la raíz del proyecto después de eso.
+Cada línea de una tarea es una línea de comando de `vn` (sin el `vn`): la primera que
+falla corta la secuencia, `task otra` dentro de una tarea la encadena y un ciclo es un
+error. Los argumentos tras `--` se añaden a la última línea.
+
+La raíz del proyecto es el `vn.toml` más cercano al archivo (comandos con archivo)
+o al cwd (comandos de proyecto). Al arrancar se leen en este orden `.env.local`,
+`.env` y `.vn/.env` del cwd y de la raíz; lo mismo vale para el `std` de `vn.toml`.
+`vn task` entra en la raíz del proyecto después de eso.

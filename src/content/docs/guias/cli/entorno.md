@@ -5,6 +5,10 @@ sidebar:
   order: 4
 ---
 
+En el día a día solo importan cuatro: `VN_STD` (qué std usas), `VN_CACHE_DIR` y
+`VN_HOME` (dónde guarda estado) y `VN_NO_JIT=1` (forzar intérprete). El resto es
+para depurar el JIT, el GC o el LSP.
+
 | Variable | Efecto |
 |---|---|
 | `VN_STD` | Raíz de la std (directorio fuente) o `@embedded` |
