@@ -89,7 +89,14 @@ import { Duration } from "std:time"
 print(Uuid.isValid(Uuid.v4()))  // true
 print(new Duration(5000).seconds)  // 5
 ```
-- **`std:math`**: avanzada (`sin`, `cos`, `sqrt`).
+- **`std:math`**: `sqrt`, `sin`, `cos`, `floor`, `ceil`, `pow`, `random`,
+  `Stats` (suma compensada…).
+
+```ts
+import { sqrt } from "std:math"
+
+print(sqrt(144.0))  // 12.0
+```
 - **`std:collections`**: `List`, `Stack`, `Queue`, `PriorityQueue`, `LRUCache`.
 
 ```ts
@@ -152,6 +159,20 @@ print(toISOString(fromISO("2024-02-29T12:00:00Z")))
 - **`std:log`**: niveles y destinos: `trace`, `debug`, `info`, `warn`, `error`, o `getLogger(nombre, nivel)`.
 
 ## Herramientas
+
+- **`std:signals`**: reactivo (`signal`, `computed`, `effect`, `batch`).
+  `signal(120)` guarda; `computed(() => ...)` deriva; `.peek()` lee sin
+  suscribirse (dentro de un `computed`, `.value`); `batch` agrupa avisos:
+
+```ts
+import { signal, computed, batch } from "std:signals"
+
+const stock = signal(120)
+const doble = computed((): int => stock.value * 2)
+print(doble.peek())  // 240
+batch(() => { stock.set(100) })
+print(doble.peek())  // 200
+```
 
 - **`std:test`**: `describe`, `it`, `expect` y aserciones. Solo en `*.test.vn` con `vn test`, nunca en programas.
 - **`std:reflect`**: `MetaKey` y reflexión para decoradores.
