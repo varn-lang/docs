@@ -131,14 +131,39 @@ function describir(n: int): str {
 ```
 
 Los patrones pueden ser literales, alternativas con `|`, variantes de enum
-con payload (`Circulo(r)`), tuplas y tipos (`is`). También funciona como
-sentencia, con bloques como brazos:
+con payload posicional (`Circulo(r)`) o por nombre (`Tuerca { paso }`),
+tuplas y `_`:
 
 ```ts
-match (i) {
-    1 => { continue },
-    _ => { visto = visto + "." }
+enum Pieza {
+    Tornillo(diametro: float),
+    Tuerca(paso: float),
+    Arandela
 }
+
+function describe(p: Pieza): str {
+    return match (p) {
+        Tornillo(d) => `tornillo de ${d}mm`,
+        Tuerca { paso } => `tuerca paso ${paso}`,
+        Arandela => "arandela plana"
+    }
+}
+
+print(describe(Pieza.Tuerca(paso: 1.25)))  // tuerca paso 1.25
+```
+
+También funciona como sentencia, con bloques como brazos:
+
+```ts
+let conteo = 0
+for (const p in [1, 2, 99]) {
+    match (p) {
+        1 => { conteo = conteo + 10 }
+        2 => { conteo = conteo + 20 }
+        _ => { conteo = conteo + 1 }
+    }
+}
+print(conteo)  // 31
 ```
 
 Un `break` dentro de un brazo sale del bucle que rodea al `match`, no del

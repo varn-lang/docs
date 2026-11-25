@@ -217,6 +217,11 @@ print(stock.get("tornillos"))  // 120
 print(stock.has("tuercas"))    // false
 stock.delete("tornillos")
 print(stock.size)              // 0
+
+// Contar con valor por defecto:
+const puntos = new Map<str, int>()
+puntos.set("tornillos", (puntos.get("tornillos") ?? 0) + 10)
+print(puntos.get("tornillos"))  // 10
 ```
 
 ## `str`: texto en la práctica
