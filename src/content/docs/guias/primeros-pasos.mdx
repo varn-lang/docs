@@ -88,7 +88,17 @@ vn run main.vn
 
 ## 5. Tests
 
-Organiza tus pruebas en archivos `*.test.vn` y `vn test` los descubre y ejecuta:
+Organiza tus pruebas en archivos `*.test.vn` y `vn test` los descubre y ejecuta.
+Una función marcada con `@test` corre como objetivo propio (`archivo::nombre`):
+
+```ts
+@test
+function sumaTaller(): void {
+    if (1 + 1 != 2) {
+        throw new Error("aritmetica rota")
+    }
+}
+```
 
 ```bash
 vn test                    # todos los .test.vn del proyecto
