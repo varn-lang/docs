@@ -35,8 +35,8 @@ flowchart LR
 > (`minWidth`/`minHeight`: etiqueta de botón, relleno de `Box`). `Text` no tiene mínimo
 > porque se recorta con elipsis; un `Row`/`Column` anidado tampoco aporta mínimo todavía.
 > Un `Responsive` toma la clase de la ventana (`Constraints.windowClass`), no del ancho de su caja.
-> Ventana: `UiWindow.open(title, w, h)` abre ventana por defecto; `headless: true` para
-> tests. `run(title, build, w, h)` y `present(win, fr)` son las entradas de bucle.
+> Ventana: `UiWindow.open(title, w, h)` abre una ventana headless por defecto; `headless: false` abre la
+> ventana real (`run` la abre con `--window`). `run(title, build, w, h)` y `present(win, fr)` son las entradas de bucle.
 > Puertas: `tests/ui-declarative.test.vn`, `tests/ui-layout.test.vn`,
 > `tests/ui-controls.test.vn`, `tests/ui-reactive.test.vn`, `tests/ui-wrap-bounds.test.vn`,
 > `tests/signals.test.vn`, `tests/signals-tasks.test.vn`.
