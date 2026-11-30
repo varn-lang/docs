@@ -1,0 +1,103 @@
+---
+title: "Permisos y capabilities"
+description: "Dominios, manifiesto de vn check/build y denegaciones con el flag exacto."
+sidebar:
+  order: 6
+---
+
+Cada operación con el host (leer disco, red, entorno, FFI, UI) pertenece a un
+**dominio de capability**: `fs.read`, `fs.write`, `net.client`, `net.server`,
+`sys.env`, `sys.exec`, `sys.ffi`, `ui`. El programa **no declara nada**: llama
+a la std y la herramienta le dice qué permiso necesita.
+
+```ts
+import { readText } from "std:fs"
+
+function leerNotas(): str {
+    return readText("notas.txt")
+}
+
+print(leerNotas().length)
+```
+
+Sin decoradores, sin listas de permisos en el código. Al compilar:
+
+```bash
+vn check notas.vn
+# [Varn] notas.vn requires fs.read
+```
+
+El manifiesto agrega lo que pide el archivo **y sus dependencias**: si un
+helper importa `std:fs`, `vn check main.vn` también reporta `fs.read` aunque
+`main.vn` nunca mencione archivos. Si el programa no necesita nada, `vn check`
+no imprime línea de requisitos.
+
+## Dominios y flags
+
+| Capability | Flag | Notas |
+|---|---|---|
+| `fs.read` | `--allow-read[=PATHS]` | Sin valor: todo el disco. Con valor: solo esos paths |
+| `fs.write` | `--allow-write[=PATHS]` | Igual que lectura |
+| `net.client`, `net.server` | `--allow-net[=HOSTS]` | Un solo flag abre cliente y servidor; `host:puerto` filtra |
+| `sys.env` | `--allow-env[=VARS]` | Nombres de variables |
+| `sys.exec` | *(sin flag propio)* | Solo con `-A/--allow-all` o sin ningún `--allow-*` |
+| `sys.ffi` | `--allow-ffi` | Bibliotecas dinámicas |
+| `ui` | `--allow-ui` | Ventanas (`std:ui`) |
+
+Reglas del CLI (ver [Ejecutar y comprobar](/guias/cli/ejecutar/)): sin ningún
+`--allow-*` el programa corre con todo; con alguno, solo lo pedido;
+`--sandbox` lo niega todo; `-A/--allow-all` lo concede todo.
+
+## Denegación: el error trae el flag
+
+Corre el ejemplo anterior sin el permiso:
+
+```bash
+vn run notas.vn --sandbox
+# error: CapabilityError: permission denied (fs.read) for runtime:fs:readFileText$ (run with --allow-read)
+#     at readText (std:fs/ops:34)
+#     at leerNotas (notas.vn:4)
+```
+
+El mensaje nombra el dominio, el objetivo y el flag exacto que lo concede,
+con la pila hasta tu código. Es un error recuperable con `try/catch`.
+
+## `@capability` es cota superior, no requisito
+
+`@capability(...)` sobre una función o método declara el **máximo** que ese
+código puede usar. Si el cuerpo excede lo declarado, el checker lo rechaza
+(`VN4302`):
+
+```ts
+import { UiWindow } from "std:ui/window"
+
+@capability("fs.read")
+function abrir(): UiWindow {
+    return UiWindow.open("demo", 640, 480)  // error: pide 'ui'
+}
+```
+
+```bash
+vn check demo.vn
+# error[VN4302]: calling 'open' requires capability 'ui' (outside this scope's `@capability` declaration)
+```
+
+Lo que **no** existe: propagación obligatoria. Una función sin decorador puede
+llamar a lo que sea; el compilador calcula los requisitos transitivamente y
+te los informa en `vn check` en vez de exigirte que los redeclares en cada
+eslabón. Quien declara límites es la std y quien quiera documentar los suyos
+(cada decorador de más es una promesa que el checker verifica, no papeleo).
+
+## Builds
+
+`vn build` informa y embebe el manifiesto en el artefacto (`.vnc` o
+ejecutable):
+
+```bash
+vn build app.vn --emit bytecode
+# Built 'app.vn' -> 'app.vnc' (8 KB, target: bytecode)
+# [Varn] requires fs.read, fs.write, ui
+```
+
+Detalle del gate en tiempo de ejecución y la máscara por proceso en
+[frontera con el host](/arquitectura/host-boundary-spec/).

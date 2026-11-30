@@ -275,5 +275,6 @@ Tres reglas que el compilador exige:
 
 Integrados: `@deprecated("usa X en su lugar")` avisa (`VN3025`) pero ejecuta;
 `@pure` marca funciones sin efectos; `@test` marca objetivos de `vn test`
-(sin parámetros obligatorios); `@capability("fs.read")` exige el permiso al
-llamador y se propaga (ver [frontera con el host](/arquitectura/host-boundary-spec/)).
+(sin parámetros obligatorios); `@capability("fs.read")` declara el máximo que
+ese código puede usar y el checker lo verifica (`VN4302` si el cuerpo lo
+excede). No se propaga al llamador (ver [Permisos](/guias/permisos/)).

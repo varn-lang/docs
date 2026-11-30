@@ -27,6 +27,20 @@ flowchart TB
     flags --"--sandbox"--> none["ningún permiso"]
 ```
 
-Sin ningún `--allow-*` el programa corre con todos los permisos. Con alguno, solo lo pedido. `--sandbox` lo niega todo. Detalle en [frontera con el host](/arquitectura/host-boundary-spec/).
+Sin ningún `--allow-*` el programa corre con todos los permisos. Con alguno, solo lo pedido. `--sandbox` lo niega todo. Detalle en [frontera con el host](/arquitectura/host-boundary-spec/) y guía completa en [Permisos](/guias/permisos/).
 
 `-A/--allow-all`, `--allow-read[=PATHS]`, `--allow-write[=PATHS]`, `--allow-net[=HOSTS]`, `--allow-env[=VARS]`, `--allow-ffi`, `--allow-ui`, `--sandbox`.
+
+No necesitas adivinar qué pedir: `vn check` calcula el manifiesto del programa y sus dependencias:
+
+```bash
+vn check notas.vn
+# [Varn] notas.vn requires fs.read
+```
+
+Y si corres restringido sin el permiso, la denegación trae el flag exacto:
+
+```bash
+vn run notas.vn --sandbox
+# error: CapabilityError: permission denied (fs.read) for runtime:fs:readFileText$ (run with --allow-read)
+```

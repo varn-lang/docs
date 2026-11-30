@@ -44,18 +44,17 @@ print(basename("taller/stock.vn"))  // stock.vn
 - **`std:ws`**: websockets.
 
 Servidor y cliente en el mismo programa (puerto `0` = aleatorio). La red exige
-capability: sin `@capability("net.server", "net.client")` el checker lo rechaza
-con `VN4302`:
+capability, pero no tienes que declararla: el checker la calcula y
+`vn check` te dice qué pedir (`requires net.client, net.server`):
 
 ```ts
 import { fetch, HttpServer, json, Request } from "std:http"
 import { delay } from "std:task"
 
-@capability("net.server", "net.client")
 async function inventario(): Task<void> {
     let almacen = new HttpServer()
     almacen.get("/stock", async (req: Request) =>
-        json({ tornillos: 120, tuercas: 80 }))
+        json(#{ tornillos: 120, tuercas: 80 }))
     almacen.listen(0)
     await delay(150)
 
