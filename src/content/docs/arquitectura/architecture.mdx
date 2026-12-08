@@ -50,7 +50,7 @@ El TIR lo emite después `vn-emit` a partir de esos artefactos.
 | Frontend | `vn-lexer`, `vn-parser`, `vn-sem` (tipos semánticos), `vn-binder`, `vn-resolver`, `vn-checker`, `vn-modules` |
 | Backend | `vn-emit` (AST → TIR), `vn-compiler` (TIR → SSA → bytecode, regalloc interno) |
 | Runtime | `vn-vm`, `vn-jit` (Cranelift), `vn-builtins` (nativos + registro de módulos), `vn-macros`, `vn-gpu`, `vn-ui`, `vn-text`, `vn-rt` (AOT mínimo) |
-| Herramientas | `vn-pipeline`, `vn-cli` (`vn`), `vn-lsp`, `vn-dap`, `vn-debug`, `vn-pm`, `vn-shadow` |
+| Herramientas | `vn-pipeline`, `vn-cli` (`vn`), `vn-lsp`, `vn-dap`, `vn-debug`, `vn-pm` |
 
 No existen `varn-runtime` ni `varn-regalloc`: el regalloc es
 `vn-compiler/src/regalloc/` (`run_post_passes` al final de `compile_module`).
