@@ -85,7 +85,7 @@ Los que lanza el propio runtime y la std:
 - `ParseError`: `new Regex` con patrón inválido (lleva `position`).
 - `VN4001`: `match` no exhaustivo (falta el brazo `_` u otros casos).
 - `VN4302`: el cuerpo usa una capability fuera de su `@capability` declarada (ver [Permisos](/guias/permisos/)).
-- `VN3025`: aviso (no error) al llamar algo `@deprecated`.
+- `VN3025`: aviso (no error) al importar o usar algo `@deprecated`. Si la declaración indica `@deprecated("mensaje", replacedBy: "nombre")`, `vn fix` lo reescribe (ver [Ediciones](/guias/cli/proyecto/#ediciones)).
 
 Los errores de la std viven en `std:error` (`StdError`, `IoError`,
 `ParseError`, `DecodeError`, `CapabilityError`, `TimeoutError`…) y encadenan

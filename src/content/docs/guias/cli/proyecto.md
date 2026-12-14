@@ -36,6 +36,17 @@ dev = ["check main.vn", "run main.vn"]
 - Un año **anterior** al más antiguo soportado es un error del manifiesto.
 - Si falta, se asume la más antigua soportada, de modo que un proyecto sin `edition` no cambia de significado al actualizar `vn`.
 
+### Migrar con `vn fix`
+
+Una API que cambia de nombre se marca `@deprecated("mensaje", replacedBy: "nombre")`. Durante una edición el nombre viejo sigue compilando con el aviso `VN3025`, y `vn fix` lo reescribe por el nuevo, tanto en el `import` como en cada uso:
+
+```sh
+vn fix --check   # no escribe; sale con error si algún archivo cambiaría
+vn fix           # aplica los reemplazos
+```
+
+Solo aplica los reemplazos que el compilador marca como automáticos. Un `import { viejo as v }` conserva el alias y cambia solo el nombre importado. Si el nombre nuevo ya se importa en la misma línea, el `import` viejo queda sin reescribir (lo retira `vn lint --fix` por no usarse).
+
 `vn doctor` muestra la más nueva, la más antigua soportada y la del proyecto.
 
 `[fmt]` y `[test]` aceptan `include` y `exclude`: patrones relativos a la raíz del
