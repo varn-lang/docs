@@ -361,6 +361,7 @@ MatchPattern  = "_"
               | "[" [ MatchPattern { "," MatchPattern } ] [ "..." [ Identifier ] ] "]"   (* array *)
               | "#{" Field { "," Field } [ "," "..." ] "}"                  (* record *)
               | Identifier
+              | "-" Number                                                 (* literal numérico negativo *)
               | Primary ;                                                  (* literal *)
 Field         = Identifier [ ":" MatchPattern ] ;
 ```
