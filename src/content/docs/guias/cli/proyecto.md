@@ -15,7 +15,7 @@ sidebar:
 
 ## El manifiesto `vn.toml`
 
-Un solo archivo, `vn.toml`, con campos planos: `name`, `version`, `main`, `std`, `exports`, `dependencies`, `dev_dependencies`, `peer_dependencies`, `workspaces` y `tasks`, `fmt` y `test`. Una clave desconocida es un error que nombra la clave y el archivo. Las secciones `[package]` y `[project]` ya no existen.
+Un solo archivo, `vn.toml`, con campos planos: `name`, `version`, `edition`, `main`, `std`, `exports`, `dependencies`, `dev_dependencies`, `peer_dependencies`, `workspaces` y `tasks`, `fmt` y `test`. Una clave desconocida es un error que nombra la clave y el archivo. Las secciones `[package]` y `[project]` ya no existen.
 
 ```toml
 name = "app"
@@ -27,6 +27,16 @@ main = "main.vn"
 [tasks]
 dev = ["check main.vn", "run main.vn"]
 ```
+
+### Ediciones
+
+`edition` es el año de la superficie del lenguaje y de la biblioteca estándar con la que se escribió el proyecto: `edition = 2026`. `vn init` la escribe con la más nueva que conoce.
+
+- Un año **más nuevo** que el de tu `vn` es un error del manifiesto que pide actualizar `vn`.
+- Un año **anterior** al más antiguo soportado es un error del manifiesto.
+- Si falta, se asume la más antigua soportada, de modo que un proyecto sin `edition` no cambia de significado al actualizar `vn`.
+
+`vn doctor` muestra la más nueva, la más antigua soportada y la del proyecto.
 
 `[fmt]` y `[test]` aceptan `include` y `exclude`: patrones relativos a la raíz del
 proyecto con `*`, `?` y `**`. Limitan lo que recorren `vn fmt` y `vn test`;
