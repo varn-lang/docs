@@ -191,8 +191,10 @@ print(r.ruta)    // 7
 
 ## Operadores por métodos
 
-Una clase con `add`, `equals` o `compare` gana `+`, `==` y `<` sin declarar
-nada más (`-`, `*`, `/`, `%`, `**` y `neg` funcionan igual):
+Una clase con `add` o `compare` gana `+` y `<` sin declarar nada más
+(`-`, `*`, `/`, `%`, `**` y `neg` funcionan igual). `==` no se habilita con
+`equals`: es solo para tipos por valor (`VN3010` en clases); la identidad se
+pregunta con `sameValue` y la igualdad lógica con `equals` explícito:
 
 ```ts
 class Mezcla {

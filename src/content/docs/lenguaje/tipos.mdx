@@ -106,23 +106,73 @@ print(par[0])  // 1
 print(par[1])  // uno
 ```
 
-El registro agrupa por nombre con `#{...}`; la interfaz le pone contrato:
+## Objetos: dos ejes, cero confusión
+
+Todo valor compuesto se entiende con dos preguntas independientes:
+
+1. **¿Valor o referencia?** Decide `==` y qué congela `const`.
+   - *Valores*: primitivos, tuplas, records y structs. `==` compara por
+     estructura. `const` congela (mutar un campo es error `VN3005`); `let`
+     permite mutar campos. Excepción: las tuplas son siempre inmutables.
+   - *Referencias*: clases, `Map` y `Set`. `==` no existe (`VN3010`): la
+     identidad se pregunta con `sameValue` y la igualdad lógica con un método
+     `equals` llamado explícito. Mutables aun bajo `const` (el binding no se
+     reasigna; el objeto sí cambia).
+
+2. **¿Nominal o estructural?** Decide `is` y a qué se puede asignar.
+   - *Nominal con identidad en runtime*: clases, structs, enums, tipos builtin
+     y uniones de ellos → `is` funciona.
+   - *Estructural sin identidad*: records anónimos e interfaces → `is` es
+     error (`VN3036`); la forma se valida con `as`.
+
+## Literales: `#{...}`, `{...}`, `new`, `#[...]`
+
+| Forma | Es | Necesita |
+|---|---|---|
+| `#{ k: v }` | record anónimo | nada: **siempre** es record |
+| `{ k: v }` | literal struct/objeto | un tipo nominal o interfaz en contexto; sin contexto es error (`VN3040`: escríbelo con `#`) |
+| `new C(...)` / `new S(...)` | instancia de clase/struct | su constructor |
+| `#[a, b]` / `#[]` | tupla / unidad | nada |
+| `[a, b]` | array | nada |
+| `new Map([...])`, `new Set([...])` | `Map` / `Set` | constructor (no hay literal) |
+
+El registro agrupa por nombre con `#{...}`:
 
 ```ts
 const registro = #{ nombre: "Ada", edad: 36 }
 print(registro.nombre)  // Ada
-
-interface Direccion {
-    ciudad: str
-    cp?: int        // campo opcional
-}
+print(registro == #{ nombre: "Ada", edad: 36 })  // true (estructural)
 ```
 
-## Structs: valores con igualdad estructural
+`with` construye una copia con cambios, sin mutar el original (vale para
+records, structs y clases):
 
-`struct` es un valor nominal inmutable: dos structs con los mismos campos son
-`==`. Se construye con literal o con `new`; los campos omitidos toman su
-defecto:
+```ts
+const adulta = registro with { edad: 37 }
+print(adulta.edad)  // 37
+print(registro.edad)  // 36 (intacto)
+```
+
+Con `...` se mezclan records: si dos spreads comparten campo, gana el último.
+Un campo explícito no puede repetir uno del spread (`VN3035`): para cambiar
+un campo usa `with`:
+
+```ts
+const base = #{ x: 1, y: 2 }
+const mov = #{ ...base, ...#{ y: 20, z: 30 } }
+print(mov.y)  // 20 (gana el último spread)
+print(mov.z)  // 30
+```
+
+Ojo: una clave computada (`#{ [k]: v }`) pierde la forma estática, y `in`
+solo vale para `Map` (`VN3010` en el resto: usa `.has` en `Set`).
+
+## Structs: nominales con igualdad estructural
+
+`struct` declara un valor con nombre: sin `extends`, sin constructor declarado
+(`new` recibe los campos en orden) y con métodos que usan `this`. Los campos
+omitidos toman su defecto; si falta uno sin defecto es error. Los campos de
+más en el literal se aceptan:
 
 ```ts
 struct PuntoEntrega {
@@ -133,9 +183,12 @@ struct PuntoEntrega {
 
 const a: PuntoEntrega = { calle: "Mayor", numero: 7 }
 print(a.piso)  // bajo (defecto)
-print(a == new PuntoEntrega("Mayor", 7, "bajo"))  // true
+print(a == new PuntoEntrega("Mayor", 7, "bajo"))  // true (estructural)
+print(a is PuntoEntrega)  // true (nominal)
+```
 
-Los structs también tienen métodos:
+Como todo valor, `const` lo congela (`VN3005` al mutar); con `let` sus campos
+se pueden actualizar. Los structs también tienen métodos:
 
 ```ts
 struct Punto {
@@ -150,6 +203,48 @@ struct Punto {
 
 print(new Punto(3, -4).manhattan())  // 7
 ```
+
+## Interfaces: contratos sin identidad
+
+Una interfaz nombra una forma: la cumplen los literales `{...}` (incluidos
+sus métodos) y las clases o structs que la declaran con `implements`. Un
+literal `#{...}` **nunca** es directamente una interfaz (`VN3040`): escríbelo
+sin `#`:
+
+```ts
+interface PuntoI {
+    x: int
+    y: int
+}
+
+function suma(p: PuntoI): int {
+    return p.x + p.y
+}
+
+print(suma({ x: 1, y: 2 }))  // 3
+```
+
+Las interfaces no tienen identidad en runtime: `p is PuntoI` es error
+(`VN3036`). Para validar una forma usa `as`, que comprueba en compilación y en
+ejecución:
+
+```ts
+const r = #{ x: 1, y: 2 }
+const q = r as PuntoI
+print(q.x)  // 1
+```
+
+## Tuplas: posición fija, siempre inmutables
+
+La tupla agrupa valores heterogéneos de tamaño fijo con `#[...]`; se indexa
+por posición (`#[]` es la unidad). `==` compara por estructura e `is`
+funciona con el tipo tupla:
+
+```ts
+const par: #[int, str] = #[1, "uno"]
+print(par[0])  // 1
+print(par == #[1, "uno"])  // true
+print(par is #[int, str])  // true
 ```
 
 ## Enums con datos y métodos
@@ -205,8 +300,9 @@ print(Forma.Circulo(2.0).area())  // 12.56636
   `.reduce`, `.find`, `.includes`, `.slice`, `.join`, `.concat`.
 - **Map**: `new Map([#["a", 1], #["b", 2]])`, tipo `Map<str, int>`. `.get(k)`,
   `.set(k, v)`, `.has(k)`, `.delete(k)`, `.clear()`, `.size`, `.keys()`,
-  `.values()`; también `m[k]` y `k in m`. Nunca un literal de objeto: `{...}` es
-  registro, no `Map`.
+  `.values()`; también `m[k]` y `k in m`. Nunca un literal de objeto: `#{...}`
+  es registro, no `Map` (`{...}` sin tipo nominal en contexto ni siquiera
+  compila: `VN3040`).
 - **Set**: `new Set([...])`, pertenencia sin duplicados: `.add`, `.has`,
   `.delete`, `.clear()`, `.size`. Ojo: `in` solo vale en `Map`; en `Set`
   usa `.has` (`VN3010` si lo intentas).

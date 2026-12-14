@@ -1,36 +1,257 @@
 ---
 title: Varn
 description: High-level syntax, low-level performance. Official documentation for the Varn language.
-mode: center
+mode: custom
 ---
 
-High-level syntax, low-level performance. A statically typed language with familiar syntax, compiled to register bytecode with its own VM and JIT.
+<div class="border-b border-border bg-muted/50">
+<div class="mx-auto max-w-6xl px-6 py-14 grid gap-10 md:grid-cols-2 md:items-center not-prose">
 
+<div>
+<div class="flex flex-wrap gap-2 mb-5">
+<Badge variant="accent" shape="pill" stroke>pre-1.0 · under active development</Badge> <Badge shape="pill" stroke>v0.1.0</Badge> <Badge shape="pill" stroke>Statically typed</Badge> <Badge shape="pill" stroke>Own VM + JIT</Badge>
+</div>
+
+<h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">High-level syntax, <span class="text-accent">low-level performance.</span></h1>
+
+<p class="text-lg text-muted-foreground mb-6">Varn reads like TypeScript but behaves like a systems language: it compiles to <strong class="text-foreground">register bytecode</strong> through a typed TIR, with its own VM and JIT. No external VM, no unpredictable GC pauses. What you declare is what runs.</p>
+
+<ul class="space-y-2 mb-8 text-[15px]">
+<li>✓ Enums with data and methods, exhaustive <code>match</code> enforced by the compiler</li>
+<li>✓ Explicit nulls <code>str?</code> with <code>?.</code>, <code>??</code> and early return via <code>try</code></li>
+<li>✓ Real <code>async</code>: <code>parallel</code>, typed channels, extensions with no boilerplate</li>
+</ul>
+
+<div class="flex flex-wrap items-center gap-3 mb-4">
+<a href="/guias/primeros-pasos/" style="text-decoration:none" class="inline-flex items-center gap-2 rounded-blume bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground hover:opacity-90">Get started in 5 minutes →</a>
+<a href="/lenguaje/indice/" style="text-decoration:none" class="inline-flex items-center gap-2 rounded-blume border border-border bg-background px-6 py-3 text-sm font-semibold hover:bg-muted">Language tour</a>
+<a href="https://github.com/varn-lang/varn" style="text-decoration:none" class="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold hover:underline">GitHub ↗</a>
+</div>
+
+<p class="text-sm text-muted-foreground"><a href="/guias/estabilidad/" class="underline">Version 0.1.0, pre-1.0</a> · <code>vn doctor</code> checks your setup · <a href="/arquitectura/indice/" class="underline">how it works inside</a></p>
+</div>
+
+<div>
+<Tabs>
+<Tab title="Enums + match">
 ```ts
-enum Shape { Circle(float), Rect(float, float) }
+enum Shape {
+    Circle(radius: float),
+    Rect(width: float, height: float);
 
-function area(s: Shape): float {
-    return match (s) {
-        Circle(r) => 3.14159 * r * r,
-        Rect(w, h) => w * h,
+    area(): float {
+        return match (this) {
+            Circle(radius) => 3.14159 * radius * radius,
+            Rect(width, height) => width * height
+        }
     }
 }
 
-print(area(Shape.Circle(2.0))) // 12.56636
-print(area(Shape.Rect(3.0, 4.0))) // 12.0
+print(Shape.Circle(2.0).area()) // 12.56636
+print(Shape.Rect(3.0, 4.0).area()) // 12.0
+```
+</Tab>
+<Tab title="Nulls without fear">
+```ts
+function lookup(ids: Map<str, int>, key: str): int? {
+    let id: int = try ids.get(key)
+    return id + 1000
+}
+
+const table = new Map([#["ana", 101]])
+print(lookup(table, "ana")) // 1101
+print(lookup(table, "zoe")) // null
+print(table.get("zoe") ?? -1) // -1
+```
+</Tab>
+<Tab title="Async in parallel">
+```ts
+import { parallel } from "std:task"
+
+async function double(n: int): Task<int> {
+    return n * 2
+}
+
+print(await parallel([double(2), double(21)])) // [4, 42]
+```
+</Tab>
+<Tab title="Extensions">
+```ts
+extension Greetings on str {
+    shout(): str { return this.toUpperCase() + "!" }
+}
+
+print("hello".shout()) // HELLO!
+```
+</Tab>
+</Tabs>
+<p class="text-sm text-muted-foreground mt-3">Like Go's playground or TypeScript's tabs, but without leaving the docs: every snippet runs as-is with <code>vn run</code>. What you see after <code>//</code> is what hits stdout.</p>
+</div>
+
+</div>
+</div>
+
+<div class="mx-auto max-w-6xl px-6 py-14">
+## Why Varn
+
+Three ideas borrowed from the greats — Rust, Go, TypeScript, Zig — applied without compromise:
+
+<CardGroup cols={3}>
+<Card title="Performance" href="/arquitectura/indice/" icon="zap">
+Register bytecode, typed TIR and an own JIT. No external runtime, no unpredictable GC: as predictable as Zig, as fast as Rust.
+</Card>
+<Card title="Reliability" href="/lenguaje/tipos/" icon="shield-check">
+Explicit nulls (`str?`), unions narrowed by `is`, exhaustive `match` and `Result` with prefix `try`. The compiler kills whole bug classes.
+</Card>
+<Card title="Productivity" href="/guias/cli/" icon="terminal">
+Familiar syntax, helpful errors, `vn run/check/test`, LSP and DAP. Go-like iteration with TypeScript-like tooling: `vn doctor` when stuck.
+</Card>
+</CardGroup>
+</div>
+
+<div class="border-y border-border bg-muted/50">
+<div class="mx-auto max-w-6xl px-6 py-14">
+## Build it in Varn
+
+Like "Build it in Rust" or "What's possible with Go": one language, many fronts.
+
+<CardGroup cols={2}>
+<Card title="Fast CLIs" href="/guias/cli/ejecutar/" icon="square-terminal">
+Frictionless `vn run`, typed args, single-binary distribution. Whip up a CLI tool, Rust-style.
+</Card>
+<Card title="Services & async" href="/lenguaje/async-concurrency/" icon="layers">
+`async`/`await`, `parallel`, typed channels, `std:http` and `std:task`. Built-in concurrency like Go, but with exhaustive types.
+</Card>
+<Card title="Shaped data" href="/lenguaje/standard-library/" icon="database">
+`Json.parse&lt;T&gt;` that validates the shape, `Csv`, `Base64`, embedded `sqlite`, `std:encoding` and `std:crypto`. No silent `undefined`.
+</Card>
+<Card title="Typed errors" href="/lenguaje/errores/" icon="bug">
+Typed `throw`/`catch`, `Result&lt;T, E&gt;` with prefix `try` and `match` over `Ok`/`Err`. Expected failures need no exceptions.
+</Card>
+</CardGroup>
+</div>
+</div>
+
+<div class="mx-auto max-w-6xl px-6 py-14 grid gap-10 md:grid-cols-2 md:items-start">
+<div>
+## From your `.vn` to the metal
+
+From source to registers, no black boxes. The same pipeline [architecture](/arquitectura/indice/) documents, in one line:
+
+```mermaid
+flowchart LR
+    src["tour.vn"] --> check["vn check · types"] --> tir["typed TIR"] --> bc["register bytecode"] --> vm["VM + JIT"]
+    vm --> run["runs"]
 ```
 
+<Steps>
+<Step title="Write">
+Save the hero example as `tour.vn`.
+</Step>
+<Step title="Check">
+`vn check tour.vn` for types only. `vn debug -p bytecode` shows each phase.
+</Step>
+<Step title="Run & test">
+`vn run tour.vn`, then `vn test` over your `*.test.vn`.
+</Step>
+</Steps>
+
+</div>
+
+<div>
+## Install in 30 seconds
+
+```bash
+git clone https://github.com/varn-lang/varn
+cd varn
+cargo build --profile quick --bin vn
+vn run tour.vn
+vn doctor
+```
+
+A real project looks like this (`vn init my-project`):
+
+<FileTree>
+
+- my-project/
+  - main.vn
+  - vn.toml
+  - .vn/.env
+
+</FileTree>
+
+Profiles, PATH and env vars (`VN_STD`, `VN_NO_JIT`, `VN_HOME`): [installation](/guias/instalacion/) and [environment](/guias/cli/entorno/).
+
 <CardGroup>
-  <Card title="Getting started" href="/guias/primeros-pasos/" icon="rocket">
-    From zero to `vn run`: installation, first program and tests.
-  </Card>
-  <Card title="Language" href="/lenguaje/indice/" icon="book-open">
-    Types, functions, classes, `match`, `async` and generators.
-  </Card>
-  <Card title="Architecture" href="/arquitectura/indice/" icon="cpu">
-    Compiler, TIR, VM and JIT internals.
-  </Card>
-  <Card title="Status: pre-1.0" href="/guias/estabilidad/" icon="info">
-    Unstable APIs; breaking changes are announced in the changelog.
-  </Card>
+<Card title="Getting started" href="/guias/primeros-pasos/" icon="rocket">
+From zero to `vn run`: installation, first program and tests.
+</Card>
+<Card title="CLI reference" href="/guias/cli/" icon="terminal">
+Every `vn` command, flag and variable.
+</Card>
+<Card title="Inspection" href="/guias/inspeccion/" icon="search">
+`vn debug -p …` to see each compiler phase.
+</Card>
 </CardGroup>
+</div>
+</div>
+
+<div class="border-t border-border">
+<div class="mx-auto max-w-6xl px-6 py-14 grid gap-10 md:grid-cols-2">
+<div>
+## Start wherever you want
+
+Three paths like TypeScript (Handbook / Playground / Download), but in Varn:
+
+<CardGroup>
+<Card title="Language" href="/lenguaje/indice/" icon="book-open">
+5-minute runnable tour + reference: types, functions, classes, `match`, `async`, generators.
+</Card>
+<Card title="Architecture" href="/arquitectura/indice/" icon="cpu">
+Compiler, TIR, VM, runtime, JIT and native ABI, layer by layer.
+</Card>
+<Card title="Status: pre-1.0" href="/guias/estabilidad/" icon="info">
+What may change before 1.0 and how each breaking change is announced.
+</Card>
+</CardGroup>
+</div>
+
+<div>
+## Quick questions
+
+<Accordion>
+<AccordionItem title="How is it different from TypeScript?">
+The surface reads almost the same; the semantics are unrelated: no `any`, no `undefined`, no coercions, with exhaustive `match`, real integers (`int`, `bigint`, `decimal`) and types the runtime respects. Familiar syntax, own foundations.
+</AccordionItem>
+<AccordionItem title="Can I use Varn in production?">
+Not yet the recommendation: it is **pre-1.0** and APIs may change. Great for experimenting and internal tooling; wait for 1.0 for production. See [stability](/guias/estabilidad/).
+</AccordionItem>
+<AccordionItem title="Do I need to know Rust?">
+No. You only need Rust installed to build `vn` from source; writing Varn feels like writing typed TypeScript.
+</AccordionItem>
+<AccordionItem title="How do I verify the examples run?">
+Every block is a `print()` program: save it to a `.vn` file and run `vn run file.vn`. The output after `//` should match.
+</AccordionItem>
+<AccordionItem title="Where do I report a bug?">
+In GitHub ([varn-lang/varn](https://github.com/varn-lang/varn)): issue with a minimal `.vn` repro and `vn doctor` output.
+</AccordionItem>
+</Accordion>
+
+:::note[Pre-1.0, no surprises]
+Syntax, std and CLI may change incompatibly until 1.0. Every such change bumps `minor` and ships with a migration in the CHANGELOG.
+:::
+</div>
+</div>
+</div>
+
+<div class="border-t border-border bg-muted/30">
+<div class="mx-auto max-w-6xl px-6 py-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground not-prose">
+<a href="/guias/primeros-pasos/" class="hover:underline">Getting started</a>
+<a href="/lenguaje/indice/" class="hover:underline">Language</a>
+<a href="/arquitectura/indice/" class="hover:underline">Architecture</a>
+<a href="/guias/cli/" class="hover:underline">CLI</a>
+<a href="/guias/estabilidad/" class="hover:underline">Stability</a>
+<a href="https://github.com/varn-lang/varn" class="hover:underline">GitHub ↗</a>
+<span class="ml-auto">Varn · pre-1.0 · docs built with Blume</span>
+</div>
+</div>

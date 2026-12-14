@@ -19,6 +19,15 @@ export default defineConfig({
       theme: { light: "one-light", dark: "one-dark-pro" },
     },
   },
+  theme: {
+    accent: "teal",
+    radius: "lg",
+    fonts: {
+      display: "space-grotesk",
+      body: "inter",
+      mono: "jetbrains-mono",
+    },
+  },
   github: {
     owner: "varn-lang",
     repo: "docs",

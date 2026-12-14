@@ -1,36 +1,257 @@
 ---
 title: Varn
 description: Sintaxis de alto nivel, rendimiento de bajo nivel. Documentación oficial del lenguaje Varn.
-mode: center
+mode: custom
 ---
 
-Sintaxis de alto nivel, rendimiento de bajo nivel. Un lenguaje estáticamente tipado con sintaxis familiar, compilado a bytecode de registros con VM propia y JIT.
+<div class="border-b border-border bg-muted/50">
+<div class="mx-auto max-w-6xl px-6 py-14 grid gap-10 md:grid-cols-2 md:items-center not-prose">
 
+<div>
+<div class="flex flex-wrap gap-2 mb-5">
+<Badge variant="accent" shape="pill" stroke>pre-1.0 · en desarrollo activo</Badge> <Badge shape="pill" stroke>v0.1.0</Badge> <Badge shape="pill" stroke>Tipado estático</Badge> <Badge shape="pill" stroke>VM propia + JIT</Badge>
+</div>
+
+<h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">Sintaxis de alto nivel, <span class="text-accent">rendimiento de bajo nivel.</span></h1>
+
+<p class="text-lg text-muted-foreground mb-6">Varn se escribe como TypeScript, pero se comporta como un sistema: compila a <strong class="text-foreground">bytecode de registros</strong> con TIR tipado, VM propia y JIT. Sin VM externa, sin GC impredecible. Lo que declaras es lo que corre.</p>
+
+<ul class="space-y-2 mb-8 text-[15px]">
+<li>✓ Enums con datos y métodos, <code>match</code> exhaustivo que el compilador exige</li>
+<li>✓ Nulos explícitos <code>str?</code> con <code>?.</code>, <code>??</code> y retorno temprano con <code>try</code></li>
+<li>✓ <code>async</code> real: <code>parallel</code>, canales tipados, extensiones sin boilerplate</li>
+</ul>
+
+<div class="flex flex-wrap items-center gap-3 mb-4">
+<a href="/guias/primeros-pasos/" style="text-decoration:none" class="inline-flex items-center gap-2 rounded-blume bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground hover:opacity-90">Empieza en 5 minutos →</a>
+<a href="/lenguaje/indice/" style="text-decoration:none" class="inline-flex items-center gap-2 rounded-blume border border-border bg-background px-6 py-3 text-sm font-semibold hover:bg-muted">Tour del lenguaje</a>
+<a href="https://github.com/varn-lang/varn" style="text-decoration:none" class="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold hover:underline">GitHub ↗</a>
+</div>
+
+<p class="text-sm text-muted-foreground"><a href="/guias/estabilidad/" class="underline">Versión 0.1.0, pre-1.0</a> · <code>vn doctor</code> verifica tu instalación · <a href="/arquitectura/indice/" class="underline">cómo funciona por dentro</a></p>
+</div>
+
+<div>
+<Tabs>
+<Tab title="Enums + match">
 ```ts
-enum Forma { Circulo(float), Rect(float, float) }
+enum Forma {
+    Circulo(radio: float),
+    Rect(ancho: float, alto: float);
 
-function area(f: Forma): float {
-    return match (f) {
-        Circulo(r) => 3.14159 * r * r,
-        Rect(w, h) => w * h,
+    area(): float {
+        return match (this) {
+            Circulo(radio) => 3.14159 * radio * radio,
+            Rect(ancho, alto) => ancho * alto
+        }
     }
 }
 
-print(area(Forma.Circulo(2.0))) // 12.56636
-print(area(Forma.Rect(3.0, 4.0))) // 12.0
+print(Forma.Circulo(2.0).area()) // 12.56636
+print(Forma.Rect(3.0, 4.0).area()) // 12.0
+```
+</Tab>
+<Tab title="Nulos sin miedo">
+```ts
+function buscar(ids: Map<str, int>, clave: str): int? {
+    let id: int = try ids.get(clave)
+    return id + 1000
+}
+
+const tabla = new Map([#["ana", 101]])
+print(buscar(tabla, "ana")) // 1101
+print(buscar(tabla, "zoe")) // null
+print(tabla.get("zoe") ?? -1) // -1
+```
+</Tab>
+<Tab title="Async en paralelo">
+```ts
+import { parallel } from "std:task"
+
+async function doble(n: int): Task<int> {
+    return n * 2
+}
+
+print(await parallel([doble(2), doble(21)])) // [4, 42]
+```
+</Tab>
+<Tab title="Extensiones">
+```ts
+extension Saludos on str {
+    gritar(): str { return this.toUpperCase() + "!" }
+}
+
+print("hola".gritar()) // HOLA!
+```
+</Tab>
+</Tabs>
+<p class="text-sm text-muted-foreground mt-3">Como el playground de Go o los tabs de TypeScript, pero sin salir de los docs: cada fragmento corre tal cual con <code>vn run</code>. Lo que ves tras <code>//</code> es lo que sale por consola.</p>
+</div>
+
+</div>
+</div>
+
+<div class="mx-auto max-w-6xl px-6 py-14">
+## Por qué Varn
+
+Tres ideas prestadas de los grandes — Rust, Go, TypeScript, Zig — aplicadas sin concesiones:
+
+<CardGroup cols={3}>
+<Card title="Rendimiento" href="/arquitectura/indice/" icon="zap">
+Bytecode de registros, TIR tipado y JIT propios. Sin runtime externo ni GC impredecible: predecible como Zig, rápido como Rust.
+</Card>
+<Card title="Fiabilidad" href="/lenguaje/tipos/" icon="shield-check">
+Nulos explícitos (`str?`), uniones estrechadas por `is`, `match` exhaustivo y `Result` con `try` prefijo. El compilador elimina clases enteras de bugs.
+</Card>
+<Card title="Productividad" href="/guias/cli/" icon="terminal">
+Sintaxis familiar, errores útiles, `vn run/check/test`, LSP y DAP. Iteración de Go con tooling de TypeScript: `vn doctor` cuando algo falla.
+</Card>
+</CardGroup>
+</div>
+
+<div class="border-y border-border bg-muted/50">
+<div class="mx-auto max-w-6xl px-6 py-14">
+## Constrúyelo en Varn
+
+Como el “Build it in Rust” o el “What’s possible with Go”: un lenguaje, varios frentes.
+
+<CardGroup cols={2}>
+<Card title="CLIs rápidas" href="/guias/cli/ejecutar/" icon="square-terminal">
+`vn run` sin fricción, args tipados, distribución en un binario. Whip up a CLI tool, al estilo Rust.
+</Card>
+<Card title="Servicios y async" href="/lenguaje/async-concurrency/" icon="layers">
+`async`/`await`, `parallel`, canales tipados, `std:http` y `std:task`. Concurrencia integrada como en Go, pero con tipos exhaustivos.
+</Card>
+<Card title="Datos con forma" href="/lenguaje/standard-library/" icon="database">
+`Json.parse&lt;T&gt;` que valida la forma, `Csv`, `Base64`, `sqlite` embebido, `std:encoding` y `std:crypto`. Nada de `undefined` silencioso.
+</Card>
+<Card title="Errores con tipos" href="/lenguaje/errores/" icon="bug">
+`throw`/`catch` tipado, `Result&lt;T, E&gt;` con `try` prefijo y `match` sobre `Ok`/`Err`. Los fallos esperados no necesitan excepciones.
+</Card>
+</CardGroup>
+</div>
+</div>
+
+<div class="mx-auto max-w-6xl px-6 py-14 grid gap-10 md:grid-cols-2 md:items-start">
+<div>
+## De tu `.vn` al metal
+
+Del fuente al registro, sin cajas negras. El mismo pipeline que documenta [arquitectura](/arquitectura/indice/), en una línea:
+
+```mermaid
+flowchart LR
+    src["tour.vn"] --> check["vn check · tipos"] --> tir["TIR tipado"] --> bc["bytecode de registros"] --> vm["VM + JIT"]
+    vm --> run["corre"]
 ```
 
+<Steps>
+<Step title="Escribe">
+Guarda el ejemplo del héroe como `tour.vn`.
+</Step>
+<Step title="Comprueba">
+`vn check tour.vn` solo tipos. `vn debug -p bytecode` enseña cada fase.
+</Step>
+<Step title="Corre y testea">
+`vn run tour.vn`, luego `vn test` sobre tus `*.test.vn`.
+</Step>
+</Steps>
+
+</div>
+
+<div>
+## Instálalo en 30 segundos
+
+```bash
+git clone https://github.com/varn-lang/varn
+cd varn
+cargo build --profile quick --bin vn
+vn run tour.vn
+vn doctor
+```
+
+Un proyecto real se ve así (`vn init mi-proyecto`):
+
+<FileTree>
+
+- mi-proyecto/
+  - main.vn
+  - vn.toml
+  - .vn/.env
+
+</FileTree>
+
+Perfiles, PATH y variables (`VN_STD`, `VN_NO_JIT`, `VN_HOME`): [instalación](/guias/instalacion/) y [entorno](/guias/cli/entorno/).
+
 <CardGroup>
-  <Card title="Primeros pasos" href="/guias/primeros-pasos/" icon="rocket">
-    De cero a `vn run`: instalación, primer programa y tests.
-  </Card>
-  <Card title="Lenguaje" href="/lenguaje/indice/" icon="book-open">
-    Tipos, funciones, clases, `match`, `async` y generadores.
-  </Card>
-  <Card title="Arquitectura" href="/arquitectura/indice/" icon="cpu">
-    Compilador, TIR, VM y JIT por dentro.
-  </Card>
-  <Card title="Estado: pre-1.0" href="/guias/estabilidad/" icon="info">
-    APIs inestables; los cambios incompatibles se anuncian en el changelog.
-  </Card>
+<Card title="Primeros pasos" href="/guias/primeros-pasos/" icon="rocket">
+De cero a `vn run`: instalación, primer programa y tests.
+</Card>
+<Card title="Referencia del CLI" href="/guias/cli/" icon="terminal">
+Todos los comandos de `vn`, flags y variables.
+</Card>
+<Card title="Inspección" href="/guias/inspeccion/" icon="search">
+`vn debug -p …` para ver cada fase del compilador.
+</Card>
 </CardGroup>
+</div>
+</div>
+
+<div class="border-t border-border">
+<div class="mx-auto max-w-6xl px-6 py-14 grid gap-10 md:grid-cols-2">
+<div>
+## Empieza por donde quieras
+
+Tres caminos como en TypeScript (Handbook / Playground / Download), pero en Varn:
+
+<CardGroup>
+<Card title="Lenguaje" href="/lenguaje/indice/" icon="book-open">
+Tour ejecutable de 5 minutos + referencia: tipos, funciones, clases, `match`, `async`, generadores.
+</Card>
+<Card title="Arquitectura" href="/arquitectura/indice/" icon="cpu">
+Compilador, TIR, VM, runtime, JIT y ABI nativo, capa por capa.
+</Card>
+<Card title="Estado: pre-1.0" href="/guias/estabilidad/" icon="info">
+Qué puede cambiar antes del 1.0 y cómo se anuncia cada breaking change.
+</Card>
+</CardGroup>
+</div>
+
+<div>
+## Preguntas rápidas
+
+<Accordion>
+<AccordionItem title="¿En qué se diferencia de TypeScript?">
+En la superficie se escribe casi igual; en la semántica, nada que ver: sin `any`, sin `undefined`, sin coerciones, con `match` exhaustivo, enteros de verdad (`int`, `bigint`, `decimal`) y tipos que el runtime respeta. Sintaxis familiar, cimientos propios.
+</AccordionItem>
+<AccordionItem title="¿Puedo usar Varn en producción?">
+Aún no es la recomendación: está en **pre-1.0** y las APIs pueden cambiar. Para experimentar y tooling interno va bien; para producción espera al 1.0. Mira [estabilidad](/guias/estabilidad/).
+</AccordionItem>
+<AccordionItem title="¿Necesito saber Rust?">
+No. Solo necesitas Rust instalado para compilar `vn` desde fuentes; escribir Varn es como escribir TypeScript tipado.
+</AccordionItem>
+<AccordionItem title="¿Cómo verifico que los ejemplos corren?">
+Cada bloque es un programa con `print()`: guárdalo en un `.vn` y corre `vn run archivo.vn`. Lo impreso tras `//` debe coincidir.
+</AccordionItem>
+<AccordionItem title="¿Dónde reporto un bug?">
+En GitHub ([varn-lang/varn](https://github.com/varn-lang/varn)): issue con repro mínimo en `.vn` y salida de `vn doctor`.
+</AccordionItem>
+</Accordion>
+
+:::note[Pre-1.0, sin sorpresas]
+Sintaxis, std y CLI pueden cambiar de forma incompatible hasta el 1.0. Todo cambio así sube la `minor` y se documenta con migración en el CHANGELOG.
+:::
+</div>
+</div>
+</div>
+
+<div class="border-t border-border bg-muted/30">
+<div class="mx-auto max-w-6xl px-6 py-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground not-prose">
+<a href="/guias/primeros-pasos/" class="hover:underline">Primeros pasos</a>
+<a href="/lenguaje/indice/" class="hover:underline">Lenguaje</a>
+<a href="/arquitectura/indice/" class="hover:underline">Arquitectura</a>
+<a href="/guias/cli/" class="hover:underline">CLI</a>
+<a href="/guias/estabilidad/" class="hover:underline">Estabilidad</a>
+<a href="https://github.com/varn-lang/varn" class="hover:underline">GitHub ↗</a>
+<span class="ml-auto">Varn · pre-1.0 · docs con Blume</span>
+</div>
+</div>
