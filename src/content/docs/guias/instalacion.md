@@ -51,6 +51,20 @@ Binario: `target/<perfil>/vn` (+`.exe` en Windows). CI cubre `x86_64-pc-windows-
 
 Cada release publica el binario por target (`vn-v$VERSION-$target.{tar.gz,zip}`) con `SHA256SUMS.txt` y tag `v$VERSION` (versión de `Cargo.toml`, hoy `0.1.0`).
 
+Instalación directa, con verificación de checksum:
+
+```powershell
+# Windows
+irm https://varn.twwk.cc/install.ps1 | iex
+```
+
+```bash
+# Linux
+curl -fsSL https://varn.twwk.cc/install.sh | sh
+```
+
+Ambos aceptan una versión concreta (`-Version v0.2.0` en PowerShell, `sh -s -- v0.2.0` en sh).
+
 `dist/` está en `.gitignore`: `dist/std.vnb` es la imagen de la std que construye `vn std-bundle`, no un asset de release.
 
 ## PATH
